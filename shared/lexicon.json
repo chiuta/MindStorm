@@ -1,0 +1,2113 @@
+{
+ "auto": {
+  "bg": {
+   "action": [
+    "задача",
+    "действие"
+   ],
+   "decision": [
+    "решение"
+   ],
+   "important": [
+    "важно",
+    "съществено"
+   ],
+   "principle": [
+    "принципно",
+    "принцип"
+   ],
+   "question": [
+    "въпрос"
+   ],
+   "risk": [
+    "риск"
+   ],
+   "starters": [
+    "кой",
+    "кога",
+    "как",
+    "защо",
+    "къде",
+    "какво"
+   ],
+   "trial": [
+    "идея за опит",
+    "пробна идея",
+    "опит",
+    "експеримент"
+   ],
+   "wholeWord": true
+  },
+  "crh": {
+   "action": [
+    "vazife"
+   ],
+   "decision": [
+    "qarar"
+   ],
+   "important": [
+    "mühim",
+    "ehemiyetli",
+    "esaslı"
+   ],
+   "principle": [
+    "prensip",
+    "prensipli"
+   ],
+   "question": [
+    "sual"
+   ],
+   "risk": [
+    "risk",
+    "tehlüke"
+   ],
+   "starters": [
+    "kim",
+    "qaçan",
+    "nasıl",
+    "neden",
+    "nerede",
+    "ne"
+   ],
+   "trial": [
+    "sınav fikiri",
+    "fikir",
+    "tecribe",
+    "deneme"
+   ],
+   "wholeWord": true
+  },
+  "cs": {
+   "action": [
+    "úkol",
+    "akce"
+   ],
+   "decision": [
+    "rozhodnutí"
+   ],
+   "important": [
+    "důležité",
+    "zásadní"
+   ],
+   "principle": [
+    "principiálně",
+    "zásada",
+    "princip"
+   ],
+   "question": [
+    "otázka"
+   ],
+   "risk": [
+    "riziko"
+   ],
+   "starters": [
+    "kdo",
+    "kdy",
+    "jak",
+    "proč",
+    "kde",
+    "který",
+    "co"
+   ],
+   "trial": [
+    "nápad k vyzkoušení",
+    "zkušební nápad",
+    "zkouška",
+    "experiment"
+   ],
+   "wholeWord": true
+  },
+  "de": {
+   "action": [
+    "aufgabe",
+    "aktion"
+   ],
+   "decision": [
+    "entscheidung",
+    "beschluss"
+   ],
+   "important": [
+    "wichtig",
+    "wesentlich"
+   ],
+   "principle": [
+    "grundsätzlich",
+    "prinzip"
+   ],
+   "question": [
+    "frage"
+   ],
+   "risk": [
+    "risiko"
+   ],
+   "starters": [
+    "wer",
+    "wann",
+    "wie",
+    "warum",
+    "wo",
+    "welche",
+    "was"
+   ],
+   "trial": [
+    "testidee",
+    "probeidee",
+    "versuch",
+    "experiment"
+   ],
+   "wholeWord": true
+  },
+  "el": {
+   "action": [
+    "ενέργεια",
+    "εργασία"
+   ],
+   "decision": [
+    "απόφαση"
+   ],
+   "important": [
+    "σημαντικό",
+    "ουσιώδες"
+   ],
+   "principle": [
+    "κατ αρχήν",
+    "αρχή"
+   ],
+   "question": [
+    "ερώτηση",
+    "ερώτημα"
+   ],
+   "risk": [
+    "κίνδυνος",
+    "ρίσκο"
+   ],
+   "starters": [
+    "ποιος",
+    "πότε",
+    "πώς",
+    "γιατί",
+    "πού",
+    "ποιο",
+    "τι"
+   ],
+   "trial": [
+    "ιδέα προς δοκιμή",
+    "δοκιμαστική ιδέα",
+    "δοκιμή",
+    "πείραμα"
+   ],
+   "wholeWord": true
+  },
+  "en": {
+   "action": [
+    "need to",
+    "needs to",
+    "will take care",
+    "by friday",
+    "by monday",
+    "by the end",
+    "deadline",
+    "task",
+    "action",
+    "responsible",
+    "i will",
+    "will do",
+    "takes over"
+   ],
+   "decision": [
+    "we decided",
+    "we decide",
+    "agreed",
+    "approved",
+    "decision",
+    "settled",
+    "let's go with"
+   ],
+   "important": [
+    "important",
+    "essential",
+    "critical",
+    "urgent",
+    "priority",
+    "mandatory",
+    "must",
+    "vital",
+    "major",
+    "key "
+   ],
+   "principle": [
+    "in principle",
+    "as a principle",
+    "principle",
+    "rule of",
+    "policy",
+    "values",
+    "strategy",
+    "always",
+    "never",
+    "direction"
+   ],
+   "question": [
+    "question",
+    "we don't know",
+    "not clear"
+   ],
+   "risk": [
+    "risk",
+    "danger",
+    "blocker",
+    "delay",
+    "problem",
+    "threat"
+   ],
+   "starters": [
+    "who",
+    "when",
+    "how",
+    "why",
+    "where",
+    "what",
+    "which",
+    "can we",
+    "should we",
+    "do we"
+   ],
+   "trial": [
+    "idea",
+    "we could try",
+    "let's try",
+    "what if",
+    "experiment",
+    "pilot",
+    "prototype",
+    "hypothesis",
+    "maybe we",
+    "test"
+   ],
+   "wholeWord": false
+  },
+  "eo": {
+   "action": [
+    "ago",
+    "tasko"
+   ],
+   "decision": [
+    "decido"
+   ],
+   "important": [
+    "grava",
+    "esenca"
+   ],
+   "principle": [
+    "principa",
+    "principo"
+   ],
+   "question": [
+    "demando"
+   ],
+   "risk": [
+    "risko"
+   ],
+   "starters": [
+    "kiu",
+    "kiam",
+    "kiel",
+    "kial",
+    "kie",
+    "kio"
+   ],
+   "trial": [
+    "ideo por provo",
+    "provo",
+    "eksperimento"
+   ],
+   "wholeWord": true
+  },
+  "es": {
+   "action": [
+    "acción",
+    "tarea"
+   ],
+   "decision": [
+    "decisión"
+   ],
+   "important": [
+    "importante",
+    "esencial"
+   ],
+   "principle": [
+    "de principio",
+    "principio"
+   ],
+   "question": [
+    "pregunta"
+   ],
+   "risk": [
+    "riesgo"
+   ],
+   "starters": [
+    "quién",
+    "cuándo",
+    "cómo",
+    "por qué",
+    "dónde",
+    "cuál",
+    "qué"
+   ],
+   "trial": [
+    "idea de prueba",
+    "idea a probar",
+    "prueba",
+    "experimento"
+   ],
+   "wholeWord": true
+  },
+  "fr": {
+   "action": [
+    "action",
+    "tâche"
+   ],
+   "decision": [
+    "décision",
+    "décidé"
+   ],
+   "important": [
+    "important",
+    "essentiel",
+    "crucial"
+   ],
+   "principle": [
+    "par principe",
+    "principe"
+   ],
+   "question": [
+    "question"
+   ],
+   "risk": [
+    "risque"
+   ],
+   "starters": [
+    "qui",
+    "quand",
+    "comment",
+    "pourquoi",
+    "où"
+   ],
+   "trial": [
+    "idée à tester",
+    "idée d'essai",
+    "essai",
+    "test"
+   ],
+   "wholeWord": true
+  },
+  "hr": {
+   "action": [
+    "zadatak",
+    "akcija"
+   ],
+   "decision": [
+    "odluka"
+   ],
+   "important": [
+    "važno",
+    "bitno",
+    "ključno"
+   ],
+   "principle": [
+    "načelno",
+    "načelo",
+    "princip"
+   ],
+   "question": [
+    "pitanje"
+   ],
+   "risk": [
+    "rizik"
+   ],
+   "starters": [
+    "tko",
+    "kada",
+    "kako",
+    "zašto",
+    "gdje",
+    "koji",
+    "što"
+   ],
+   "trial": [
+    "ideja za probu",
+    "probna ideja",
+    "proba",
+    "eksperiment"
+   ],
+   "wholeWord": true
+  },
+  "hu": {
+   "action": [
+    "feladat",
+    "teendő"
+   ],
+   "decision": [
+    "döntés",
+    "határozat"
+   ],
+   "important": [
+    "fontos",
+    "lényeges"
+   ],
+   "principle": [
+    "elvi",
+    "alapelv",
+    "elv"
+   ],
+   "question": [
+    "kérdés"
+   ],
+   "risk": [
+    "kockázat"
+   ],
+   "starters": [
+    "ki",
+    "mikor",
+    "hogyan",
+    "miért",
+    "hol",
+    "melyik",
+    "mi"
+   ],
+   "trial": [
+    "próbaötlet",
+    "ötlet",
+    "kísérlet",
+    "teszt"
+   ],
+   "wholeWord": true
+  },
+  "hy": {
+   "action": [
+    "առաջադրանք",
+    "գործողություն"
+   ],
+   "decision": [
+    "որոշում"
+   ],
+   "important": [
+    "կարևոր",
+    "էական"
+   ],
+   "principle": [
+    "սկզբունքային",
+    "սկզբունք"
+   ],
+   "question": [
+    "հարց"
+   ],
+   "risk": [
+    "ռիսկ",
+    "վտանգ"
+   ],
+   "starters": [
+    "ով",
+    "երբ",
+    "ինչպես",
+    "ինչու",
+    "որտեղ",
+    "ինչ"
+   ],
+   "trial": [
+    "փորձի գաղափար",
+    "փորձ",
+    "գաղափար փորձելու"
+   ],
+   "wholeWord": true
+  },
+  "it": {
+   "action": [
+    "azione",
+    "compito"
+   ],
+   "decision": [
+    "decisione"
+   ],
+   "important": [
+    "importante",
+    "essenziale"
+   ],
+   "principle": [
+    "di principio",
+    "principio"
+   ],
+   "question": [
+    "domanda"
+   ],
+   "risk": [
+    "rischio"
+   ],
+   "starters": [
+    "chi",
+    "quando",
+    "come",
+    "perché",
+    "dove",
+    "quale"
+   ],
+   "trial": [
+    "idea di prova",
+    "idea da provare",
+    "prova",
+    "esperimento"
+   ],
+   "wholeWord": true
+  },
+  "la": {
+   "action": [
+    "munus",
+    "actio"
+   ],
+   "decision": [
+    "decretum",
+    "sententia"
+   ],
+   "important": [
+    "magni momenti",
+    "maximi momenti",
+    "gravis"
+   ],
+   "principle": [
+    "ex principio",
+    "principium"
+   ],
+   "question": [
+    "quaestio"
+   ],
+   "risk": [
+    "periculum",
+    "discrimen"
+   ],
+   "starters": [
+    "quis",
+    "quando",
+    "quomodo",
+    "cur",
+    "ubi",
+    "quid"
+   ],
+   "trial": [
+    "idea experienda",
+    "experimentum",
+    "temptamentum"
+   ],
+   "wholeWord": true
+  },
+  "mk": {
+   "action": [
+    "задача",
+    "акција"
+   ],
+   "decision": [
+    "одлука"
+   ],
+   "important": [
+    "важно",
+    "битно",
+    "суштинско"
+   ],
+   "principle": [
+    "принципиелно",
+    "принцип"
+   ],
+   "question": [
+    "прашање"
+   ],
+   "risk": [
+    "ризик"
+   ],
+   "starters": [
+    "кој",
+    "кога",
+    "како",
+    "зошто",
+    "каде",
+    "што"
+   ],
+   "trial": [
+    "идеја за обид",
+    "пробна идеја",
+    "обид",
+    "експеримент"
+   ],
+   "wholeWord": true
+  },
+  "pl": {
+   "action": [
+    "zadanie",
+    "akcja"
+   ],
+   "decision": [
+    "decyzja"
+   ],
+   "important": [
+    "ważne",
+    "istotne",
+    "kluczowe"
+   ],
+   "principle": [
+    "zasadniczo",
+    "zasada",
+    "zasadnicze"
+   ],
+   "question": [
+    "pytanie"
+   ],
+   "risk": [
+    "ryzyko"
+   ],
+   "starters": [
+    "kto",
+    "kiedy",
+    "jak",
+    "dlaczego",
+    "gdzie",
+    "który",
+    "co"
+   ],
+   "trial": [
+    "pomysł do wypróbowania",
+    "pomysł na próbę",
+    "próba",
+    "eksperyment"
+   ],
+   "wholeWord": true
+  },
+  "pt": {
+   "action": [
+    "ação",
+    "tarefa"
+   ],
+   "decision": [
+    "decisão"
+   ],
+   "important": [
+    "importante",
+    "essencial"
+   ],
+   "principle": [
+    "de princípio",
+    "princípio"
+   ],
+   "question": [
+    "pergunta"
+   ],
+   "risk": [
+    "risco"
+   ],
+   "starters": [
+    "quem",
+    "quando",
+    "como",
+    "porquê",
+    "onde",
+    "qual"
+   ],
+   "trial": [
+    "ideia de teste",
+    "ideia a testar",
+    "teste",
+    "experiência"
+   ],
+   "wholeWord": true
+  },
+  "rmy": {
+   "action": [
+    "buti",
+    "akcija"
+   ],
+   "decision": [
+    "odluka"
+   ],
+   "important": [
+    "zuralo",
+    "baro",
+    "važno"
+   ],
+   "principle": [
+    "po principo",
+    "principo"
+   ],
+   "question": [
+    "pučipe"
+   ],
+   "risk": [
+    "rizik",
+    "pharipe"
+   ],
+   "starters": [
+    "kon",
+    "kana",
+    "sar",
+    "sostar",
+    "kaj",
+    "so"
+   ],
+   "trial": [
+    "misao vaš probuipe",
+    "probuipe",
+    "eksperimento"
+   ],
+   "wholeWord": true
+  },
+  "ro": {
+   "action": [
+    "trebuie sa",
+    "se ocupa",
+    "pana vineri",
+    "pana luni",
+    "pana la",
+    "termen",
+    "sarcina",
+    "actiune",
+    "responsabil",
+    "voi face",
+    "va face",
+    "preia"
+   ],
+   "decision": [
+    "am decis",
+    "decidem",
+    "s-a hotarat",
+    "hotarat",
+    "aprobat",
+    "decizie",
+    "suntem de acord",
+    "ramane asa"
+   ],
+   "important": [
+    "important",
+    "esential",
+    "critic",
+    "urgent",
+    "prioritar",
+    "obligatoriu",
+    "neaparat",
+    "vital",
+    "major",
+    "cheie"
+   ],
+   "principle": [
+    "in principiu",
+    "de principiu",
+    "principiul",
+    "regula",
+    "politica",
+    "valori",
+    "strategi",
+    "intotdeauna",
+    "niciodata",
+    "directia"
+   ],
+   "question": [
+    "intrebare",
+    "nu stim",
+    "nu e clar"
+   ],
+   "risk": [
+    "risc",
+    "pericol",
+    "blocaj",
+    "intarziere",
+    "problema",
+    "amenintare"
+   ],
+   "starters": [
+    "cine",
+    "cand",
+    "cum",
+    "de ce",
+    "unde",
+    "oare",
+    "cat ",
+    "cati",
+    "care"
+   ],
+   "trial": [
+    "idee",
+    "putem incerca",
+    "sa incercam",
+    "ce ar fi daca",
+    "ce-ar fi daca",
+    "experiment",
+    "pilot",
+    "prototip",
+    "ipoteza",
+    "poate ar",
+    "am putea",
+    "test"
+   ],
+   "wholeWord": false
+  },
+  "ru": {
+   "action": [
+    "задача",
+    "действие"
+   ],
+   "decision": [
+    "решение"
+   ],
+   "important": [
+    "важно",
+    "существенно"
+   ],
+   "principle": [
+    "принципиально",
+    "принцип"
+   ],
+   "question": [
+    "вопрос"
+   ],
+   "risk": [
+    "риск"
+   ],
+   "starters": [
+    "кто",
+    "когда",
+    "как",
+    "почему",
+    "где",
+    "какой",
+    "что"
+   ],
+   "trial": [
+    "идея для пробы",
+    "пробная идея",
+    "проба",
+    "эксперимент"
+   ],
+   "wholeWord": true
+  },
+  "rue": {
+   "action": [
+    "задача",
+    "дїя"
+   ],
+   "decision": [
+    "рішіня"
+   ],
+   "important": [
+    "важне",
+    "істотне"
+   ],
+   "principle": [
+    "принципово",
+    "принціп"
+   ],
+   "question": [
+    "питаня"
+   ],
+   "risk": [
+    "ризико"
+   ],
+   "starters": [
+    "хто",
+    "кедь",
+    "як",
+    "чом",
+    "де",
+    "яка",
+    "што"
+   ],
+   "trial": [
+    "ідея про спробу",
+    "спроба",
+    "експеримент"
+   ],
+   "wholeWord": true
+  },
+  "sk": {
+   "action": [
+    "úloha",
+    "akcia"
+   ],
+   "decision": [
+    "rozhodnutie"
+   ],
+   "important": [
+    "dôležité",
+    "zásadné"
+   ],
+   "principle": [
+    "zásadne",
+    "zásada",
+    "princíp"
+   ],
+   "question": [
+    "otázka"
+   ],
+   "risk": [
+    "riziko"
+   ],
+   "starters": [
+    "kto",
+    "kedy",
+    "ako",
+    "prečo",
+    "kde",
+    "ktorý",
+    "čo"
+   ],
+   "trial": [
+    "nápad na vyskúšanie",
+    "skúšobný nápad",
+    "skúška",
+    "experiment"
+   ],
+   "wholeWord": true
+  },
+  "sq": {
+   "action": [
+    "veprim",
+    "detyrë"
+   ],
+   "decision": [
+    "vendim"
+   ],
+   "important": [
+    "e rëndësishme",
+    "rëndësishme",
+    "thelbësore"
+   ],
+   "principle": [
+    "parimore",
+    "në parim",
+    "parim"
+   ],
+   "question": [
+    "pyetje"
+   ],
+   "risk": [
+    "rrezik"
+   ],
+   "starters": [
+    "kush",
+    "kur",
+    "si",
+    "pse",
+    "ku",
+    "cili",
+    "çfarë"
+   ],
+   "trial": [
+    "ide për provë",
+    "provë",
+    "eksperiment"
+   ],
+   "wholeWord": true
+  },
+  "sr": {
+   "action": [
+    "задатак",
+    "акција"
+   ],
+   "decision": [
+    "одлука"
+   ],
+   "important": [
+    "важно",
+    "битно",
+    "кључно"
+   ],
+   "principle": [
+    "начелно",
+    "начело",
+    "принцип"
+   ],
+   "question": [
+    "питање"
+   ],
+   "risk": [
+    "ризик"
+   ],
+   "starters": [
+    "ко",
+    "када",
+    "како",
+    "зашто",
+    "где",
+    "који",
+    "шта"
+   ],
+   "trial": [
+    "идеја за пробу",
+    "пробна идеја",
+    "проба",
+    "експеримент"
+   ],
+   "wholeWord": true
+  },
+  "tr": {
+   "action": [
+    "görev",
+    "eylem"
+   ],
+   "decision": [
+    "karar"
+   ],
+   "important": [
+    "önemli",
+    "kritik",
+    "esaslı"
+   ],
+   "principle": [
+    "ilkesel",
+    "prensip",
+    "ilke"
+   ],
+   "question": [
+    "soru"
+   ],
+   "risk": [
+    "risk",
+    "tehlike"
+   ],
+   "starters": [
+    "kim",
+    "ne zaman",
+    "nasıl",
+    "neden",
+    "nerede",
+    "hangi",
+    "ne"
+   ],
+   "trial": [
+    "deneme fikri",
+    "denenecek fikir",
+    "deneme",
+    "deney"
+   ],
+   "wholeWord": true
+  },
+  "uk": {
+   "action": [
+    "завдання",
+    "дія"
+   ],
+   "decision": [
+    "рішення"
+   ],
+   "important": [
+    "важливо",
+    "суттєво"
+   ],
+   "principle": [
+    "принципово",
+    "принцип"
+   ],
+   "question": [
+    "питання"
+   ],
+   "risk": [
+    "ризик"
+   ],
+   "starters": [
+    "хто",
+    "коли",
+    "як",
+    "чому",
+    "де",
+    "який",
+    "що"
+   ],
+   "trial": [
+    "ідея для спроби",
+    "спроба",
+    "експеримент"
+   ],
+   "wholeWord": true
+  },
+  "yi": {
+   "action": [
+    "אויפֿגאַבע",
+    "אַקציע"
+   ],
+   "decision": [
+    "באַשלוס"
+   ],
+   "important": [
+    "וויכטיק",
+    "עיקרדיק"
+   ],
+   "principle": [
+    "פּרינציפּיעל",
+    "פּרינציפּ"
+   ],
+   "question": [
+    "פֿראַגע"
+   ],
+   "risk": [
+    "ריזיקע",
+    "סכּנה"
+   ],
+   "starters": [
+    "ווער",
+    "ווען",
+    "ווי",
+    "פֿאַרוואָס",
+    "וווּ",
+    "וואָס"
+   ],
+   "trial": [
+    "אידעע צו פּרוּווּן",
+    "פּרוּוו",
+    "עקספּערימענט"
+   ],
+   "wholeWord": true
+  }
+ },
+ "voice": {
+  "bg": {
+   "action": [
+    "задача",
+    "действие"
+   ],
+   "decision": [
+    "решение"
+   ],
+   "important": [
+    "важно",
+    "съществено"
+   ],
+   "principle": [
+    "принципно",
+    "принцип"
+   ],
+   "question": [
+    "въпрос"
+   ],
+   "risk": [
+    "риск"
+   ],
+   "trial": [
+    "идея за опит",
+    "пробна идея",
+    "опит",
+    "експеримент"
+   ],
+   "triggers": [
+    "маркирай",
+    "отбележи",
+    "белязвай"
+   ]
+  },
+  "crh": {
+   "action": [
+    "vazife"
+   ],
+   "decision": [
+    "qarar"
+   ],
+   "important": [
+    "mühim",
+    "ehemiyetli",
+    "esaslı"
+   ],
+   "principle": [
+    "prensip",
+    "prensipli"
+   ],
+   "question": [
+    "sual"
+   ],
+   "risk": [
+    "risk",
+    "tehlüke"
+   ],
+   "trial": [
+    "sınav fikiri",
+    "fikir",
+    "tecribe",
+    "deneme"
+   ],
+   "triggers": [
+    "işaretle",
+    "etiket",
+    "not"
+   ]
+  },
+  "cs": {
+   "action": [
+    "úkol",
+    "akce"
+   ],
+   "decision": [
+    "rozhodnutí"
+   ],
+   "important": [
+    "důležité",
+    "zásadní"
+   ],
+   "principle": [
+    "principiálně",
+    "zásada",
+    "princip"
+   ],
+   "question": [
+    "otázka"
+   ],
+   "risk": [
+    "riziko"
+   ],
+   "trial": [
+    "nápad k vyzkoušení",
+    "zkušební nápad",
+    "zkouška",
+    "experiment"
+   ],
+   "triggers": [
+    "označ",
+    "označit",
+    "značka",
+    "poznamenej"
+   ]
+  },
+  "de": {
+   "action": [
+    "aufgabe",
+    "aktion"
+   ],
+   "decision": [
+    "entscheidung",
+    "beschluss"
+   ],
+   "important": [
+    "wichtig",
+    "wesentlich"
+   ],
+   "principle": [
+    "grundsätzlich",
+    "prinzip"
+   ],
+   "question": [
+    "frage"
+   ],
+   "risk": [
+    "risiko"
+   ],
+   "trial": [
+    "testidee",
+    "probeidee",
+    "versuch",
+    "experiment"
+   ],
+   "triggers": [
+    "markiere",
+    "markieren",
+    "markiert",
+    "notiere"
+   ]
+  },
+  "el": {
+   "action": [
+    "ενέργεια",
+    "εργασία"
+   ],
+   "decision": [
+    "απόφαση"
+   ],
+   "important": [
+    "σημαντικό",
+    "ουσιώδες"
+   ],
+   "principle": [
+    "κατ αρχήν",
+    "αρχή"
+   ],
+   "question": [
+    "ερώτηση",
+    "ερώτημα"
+   ],
+   "risk": [
+    "κίνδυνος",
+    "ρίσκο"
+   ],
+   "trial": [
+    "ιδέα προς δοκιμή",
+    "δοκιμαστική ιδέα",
+    "δοκιμή",
+    "πείραμα"
+   ],
+   "triggers": [
+    "σημείωσε",
+    "σημείωση",
+    "επισήμανε",
+    "επισήμανση"
+   ]
+  },
+  "en": {
+   "action": [
+    "action",
+    "task"
+   ],
+   "decision": [
+    "decision"
+   ],
+   "important": [
+    "very important",
+    "important",
+    "essential"
+   ],
+   "principle": [
+    "in principle",
+    "principle"
+   ],
+   "question": [
+    "question"
+   ],
+   "risk": [
+    "risk"
+   ],
+   "trial": [
+    "trial idea",
+    "test idea",
+    "trial",
+    "experiment"
+   ],
+   "triggers": [
+    "mark",
+    "tag",
+    "flag"
+   ]
+  },
+  "eo": {
+   "action": [
+    "ago",
+    "tasko"
+   ],
+   "decision": [
+    "decido"
+   ],
+   "important": [
+    "grava",
+    "esenca"
+   ],
+   "principle": [
+    "principa",
+    "principo"
+   ],
+   "question": [
+    "demando"
+   ],
+   "risk": [
+    "risko"
+   ],
+   "trial": [
+    "ideo por provo",
+    "provo",
+    "eksperimento"
+   ],
+   "triggers": [
+    "markuru",
+    "marku",
+    "notu"
+   ]
+  },
+  "es": {
+   "action": [
+    "acción",
+    "tarea"
+   ],
+   "decision": [
+    "decisión"
+   ],
+   "important": [
+    "importante",
+    "esencial"
+   ],
+   "principle": [
+    "de principio",
+    "principio"
+   ],
+   "question": [
+    "pregunta"
+   ],
+   "risk": [
+    "riesgo"
+   ],
+   "trial": [
+    "idea de prueba",
+    "idea a probar",
+    "prueba",
+    "experimento"
+   ],
+   "triggers": [
+    "marca",
+    "marcar",
+    "anota"
+   ]
+  },
+  "fr": {
+   "action": [
+    "action",
+    "tâche"
+   ],
+   "decision": [
+    "décision",
+    "décidé"
+   ],
+   "important": [
+    "important",
+    "essentiel",
+    "crucial"
+   ],
+   "principle": [
+    "par principe",
+    "principe"
+   ],
+   "question": [
+    "question"
+   ],
+   "risk": [
+    "risque"
+   ],
+   "trial": [
+    "idée à tester",
+    "idée d'essai",
+    "essai",
+    "test"
+   ],
+   "triggers": [
+    "marque",
+    "marquer",
+    "note"
+   ]
+  },
+  "hr": {
+   "action": [
+    "zadatak",
+    "akcija"
+   ],
+   "decision": [
+    "odluka"
+   ],
+   "important": [
+    "važno",
+    "bitno",
+    "ključno"
+   ],
+   "principle": [
+    "načelno",
+    "načelo",
+    "princip"
+   ],
+   "question": [
+    "pitanje"
+   ],
+   "risk": [
+    "rizik"
+   ],
+   "trial": [
+    "ideja za probu",
+    "probna ideja",
+    "proba",
+    "eksperiment"
+   ],
+   "triggers": [
+    "označi",
+    "oznaka",
+    "zabilježi"
+   ]
+  },
+  "hu": {
+   "action": [
+    "feladat",
+    "teendő"
+   ],
+   "decision": [
+    "döntés",
+    "határozat"
+   ],
+   "important": [
+    "fontos",
+    "lényeges"
+   ],
+   "principle": [
+    "elvi",
+    "alapelv",
+    "elv"
+   ],
+   "question": [
+    "kérdés"
+   ],
+   "risk": [
+    "kockázat"
+   ],
+   "trial": [
+    "próbaötlet",
+    "ötlet",
+    "kísérlet",
+    "teszt"
+   ],
+   "triggers": [
+    "jelöld",
+    "jelölés",
+    "jegyezd"
+   ]
+  },
+  "hy": {
+   "action": [
+    "առաջադրանք",
+    "գործողություն"
+   ],
+   "decision": [
+    "որոշում"
+   ],
+   "important": [
+    "կարևոր",
+    "էական"
+   ],
+   "principle": [
+    "սկզբունքային",
+    "սկզբունք"
+   ],
+   "question": [
+    "հարց"
+   ],
+   "risk": [
+    "ռիսկ",
+    "վտանգ"
+   ],
+   "trial": [
+    "փորձի գաղափար",
+    "փորձ",
+    "գաղափար փորձելու"
+   ],
+   "triggers": [
+    "նշիր",
+    "նշել",
+    "նշում"
+   ]
+  },
+  "it": {
+   "action": [
+    "azione",
+    "compito"
+   ],
+   "decision": [
+    "decisione"
+   ],
+   "important": [
+    "importante",
+    "essenziale"
+   ],
+   "principle": [
+    "di principio",
+    "principio"
+   ],
+   "question": [
+    "domanda"
+   ],
+   "risk": [
+    "rischio"
+   ],
+   "trial": [
+    "idea di prova",
+    "idea da provare",
+    "prova",
+    "esperimento"
+   ],
+   "triggers": [
+    "segna",
+    "segnala",
+    "marca"
+   ]
+  },
+  "la": {
+   "action": [
+    "munus",
+    "actio"
+   ],
+   "decision": [
+    "decretum",
+    "sententia"
+   ],
+   "important": [
+    "magni momenti",
+    "maximi momenti",
+    "gravis"
+   ],
+   "principle": [
+    "ex principio",
+    "principium"
+   ],
+   "question": [
+    "quaestio"
+   ],
+   "risk": [
+    "periculum",
+    "discrimen"
+   ],
+   "trial": [
+    "idea experienda",
+    "experimentum",
+    "temptamentum"
+   ],
+   "triggers": [
+    "nota",
+    "signa"
+   ]
+  },
+  "mk": {
+   "action": [
+    "задача",
+    "акција"
+   ],
+   "decision": [
+    "одлука"
+   ],
+   "important": [
+    "важно",
+    "битно",
+    "суштинско"
+   ],
+   "principle": [
+    "принципиелно",
+    "принцип"
+   ],
+   "question": [
+    "прашање"
+   ],
+   "risk": [
+    "ризик"
+   ],
+   "trial": [
+    "идеја за обид",
+    "пробна идеја",
+    "обид",
+    "експеримент"
+   ],
+   "triggers": [
+    "означи",
+    "означување",
+    "забележи"
+   ]
+  },
+  "pl": {
+   "action": [
+    "zadanie",
+    "akcja"
+   ],
+   "decision": [
+    "decyzja"
+   ],
+   "important": [
+    "ważne",
+    "istotne",
+    "kluczowe"
+   ],
+   "principle": [
+    "zasadniczo",
+    "zasada",
+    "zasadnicze"
+   ],
+   "question": [
+    "pytanie"
+   ],
+   "risk": [
+    "ryzyko"
+   ],
+   "trial": [
+    "pomysł do wypróbowania",
+    "pomysł na próbę",
+    "próba",
+    "eksperyment"
+   ],
+   "triggers": [
+    "oznacz",
+    "oznaczyć",
+    "zaznacz",
+    "znacznik"
+   ]
+  },
+  "pt": {
+   "action": [
+    "ação",
+    "tarefa"
+   ],
+   "decision": [
+    "decisão"
+   ],
+   "important": [
+    "importante",
+    "essencial"
+   ],
+   "principle": [
+    "de princípio",
+    "princípio"
+   ],
+   "question": [
+    "pergunta"
+   ],
+   "risk": [
+    "risco"
+   ],
+   "trial": [
+    "ideia de teste",
+    "ideia a testar",
+    "teste",
+    "experiência"
+   ],
+   "triggers": [
+    "marca",
+    "marcar",
+    "anota"
+   ]
+  },
+  "rmy": {
+   "action": [
+    "buti",
+    "akcija"
+   ],
+   "decision": [
+    "odluka"
+   ],
+   "important": [
+    "zuralo",
+    "baro",
+    "važno"
+   ],
+   "principle": [
+    "po principo",
+    "principo"
+   ],
+   "question": [
+    "pučipe"
+   ],
+   "risk": [
+    "rizik",
+    "pharipe"
+   ],
+   "trial": [
+    "misao vaš probuipe",
+    "probuipe",
+    "eksperimento"
+   ],
+   "triggers": [
+    "markin",
+    "ramon"
+   ]
+  },
+  "ro": {
+   "action": [
+    "actiune",
+    "sarcina"
+   ],
+   "decision": [
+    "decizie"
+   ],
+   "important": [
+    "foarte important",
+    "important",
+    "esential"
+   ],
+   "principle": [
+    "de principiu",
+    "principiu"
+   ],
+   "question": [
+    "intrebare"
+   ],
+   "risk": [
+    "risc"
+   ],
+   "trial": [
+    "idee de proba",
+    "de proba",
+    "proba",
+    "experiment"
+   ],
+   "triggers": [
+    "marcaj",
+    "marcheaza",
+    "noteaza",
+    "eticheta"
+   ]
+  },
+  "ru": {
+   "action": [
+    "задача",
+    "действие"
+   ],
+   "decision": [
+    "решение"
+   ],
+   "important": [
+    "важно",
+    "существенно"
+   ],
+   "principle": [
+    "принципиально",
+    "принцип"
+   ],
+   "question": [
+    "вопрос"
+   ],
+   "risk": [
+    "риск"
+   ],
+   "trial": [
+    "идея для пробы",
+    "пробная идея",
+    "проба",
+    "эксперимент"
+   ],
+   "triggers": [
+    "отметь",
+    "пометь",
+    "маркер",
+    "отметить"
+   ]
+  },
+  "rue": {
+   "action": [
+    "задача",
+    "дїя"
+   ],
+   "decision": [
+    "рішіня"
+   ],
+   "important": [
+    "важне",
+    "істотне"
+   ],
+   "principle": [
+    "принципово",
+    "принціп"
+   ],
+   "question": [
+    "питаня"
+   ],
+   "risk": [
+    "ризико"
+   ],
+   "trial": [
+    "ідея про спробу",
+    "спроба",
+    "експеримент"
+   ],
+   "triggers": [
+    "означ",
+    "познач",
+    "означіть"
+   ]
+  },
+  "sk": {
+   "action": [
+    "úloha",
+    "akcia"
+   ],
+   "decision": [
+    "rozhodnutie"
+   ],
+   "important": [
+    "dôležité",
+    "zásadné"
+   ],
+   "principle": [
+    "zásadne",
+    "zásada",
+    "princíp"
+   ],
+   "question": [
+    "otázka"
+   ],
+   "risk": [
+    "riziko"
+   ],
+   "trial": [
+    "nápad na vyskúšanie",
+    "skúšobný nápad",
+    "skúška",
+    "experiment"
+   ],
+   "triggers": [
+    "označ",
+    "označiť",
+    "značka",
+    "poznač"
+   ]
+  },
+  "sq": {
+   "action": [
+    "veprim",
+    "detyrë"
+   ],
+   "decision": [
+    "vendim"
+   ],
+   "important": [
+    "e rëndësishme",
+    "rëndësishme",
+    "thelbësore"
+   ],
+   "principle": [
+    "parimore",
+    "në parim",
+    "parim"
+   ],
+   "question": [
+    "pyetje"
+   ],
+   "risk": [
+    "rrezik"
+   ],
+   "trial": [
+    "ide për provë",
+    "provë",
+    "eksperiment"
+   ],
+   "triggers": [
+    "shëno",
+    "shënim"
+   ]
+  },
+  "sr": {
+   "action": [
+    "задатак",
+    "акција"
+   ],
+   "decision": [
+    "одлука"
+   ],
+   "important": [
+    "важно",
+    "битно",
+    "кључно"
+   ],
+   "principle": [
+    "начелно",
+    "начело",
+    "принцип"
+   ],
+   "question": [
+    "питање"
+   ],
+   "risk": [
+    "ризик"
+   ],
+   "trial": [
+    "идеја за пробу",
+    "пробна идеја",
+    "проба",
+    "експеримент"
+   ],
+   "triggers": [
+    "означи",
+    "означити",
+    "забележи",
+    "ознака"
+   ]
+  },
+  "tr": {
+   "action": [
+    "görev",
+    "eylem"
+   ],
+   "decision": [
+    "karar"
+   ],
+   "important": [
+    "önemli",
+    "kritik",
+    "esaslı"
+   ],
+   "principle": [
+    "ilkesel",
+    "prensip",
+    "ilke"
+   ],
+   "question": [
+    "soru"
+   ],
+   "risk": [
+    "risk",
+    "tehlike"
+   ],
+   "trial": [
+    "deneme fikri",
+    "denenecek fikir",
+    "deneme",
+    "deney"
+   ],
+   "triggers": [
+    "işaretle",
+    "etiketle",
+    "not"
+   ]
+  },
+  "uk": {
+   "action": [
+    "завдання",
+    "дія"
+   ],
+   "decision": [
+    "рішення"
+   ],
+   "important": [
+    "важливо",
+    "суттєво"
+   ],
+   "principle": [
+    "принципово",
+    "принцип"
+   ],
+   "question": [
+    "питання"
+   ],
+   "risk": [
+    "ризик"
+   ],
+   "trial": [
+    "ідея для спроби",
+    "спроба",
+    "експеримент"
+   ],
+   "triggers": [
+    "познач",
+    "позначити",
+    "відміть",
+    "мітка"
+   ]
+  },
+  "yi": {
+   "action": [
+    "אויפֿגאַבע",
+    "אַקציע"
+   ],
+   "decision": [
+    "באַשלוס"
+   ],
+   "important": [
+    "וויכטיק",
+    "עיקרדיק"
+   ],
+   "principle": [
+    "פּרינציפּיעל",
+    "פּרינציפּ"
+   ],
+   "question": [
+    "פֿראַגע"
+   ],
+   "risk": [
+    "ריזיקע",
+    "סכּנה"
+   ],
+   "trial": [
+    "אידעע צו פּרוּווּן",
+    "פּרוּוו",
+    "עקספּערימענט"
+   ],
+   "triggers": [
+    "צייכן",
+    "מאַרקיר"
+   ]
+  }
+ }
+}

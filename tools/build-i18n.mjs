@@ -66,11 +66,15 @@ const readme = (c) => {
 for (const [c] of LANGS) writeFileSync(join(root, c === 'en' ? 'README.md' : `README.${c}.md`), readme(c));
 
 // 3. presentation page
-const site = Object.fromEntries(LANGS.map(([c]) => [c, Object.fromEntries(Object.entries(data[c]).filter(([k]) => k.startsWith('s_')).map(([k, v]) => [k, k === 's_langs' ? langsText(v) : v]))]));
+const SITE_APP = ['imp_important', 'imp_principle', 'imp_trial', 'kind_decision', 'kind_decision_pl', 'kind_action', 'kind_action_pl', 'kind_risk', 'kind_note', 'rep_by_importance', 'rep_transcript', 'exp_md', 'exp_zip'];
+const tiers = Object.fromEntries([...VOSK.map((c) => [c, 'live']), ...WHISPER.map((c) => [c, 'near']), ...APPROX.map((c) => [c, 'approx'])]);
+const site = Object.fromEntries(LANGS.map(([c]) => [c, Object.fromEntries(Object.entries(data[c]).filter(([k]) => k.startsWith('s_') || SITE_APP.includes(k)).map(([k, v]) => [k, k === 's_langs' ? langsText(v) : v]))]));
 if (new Set([...VOSK, ...WHISPER, ...APPROX]).size !== LANGS.length) { console.error('coverage lists do not cover all languages'); process.exit(1); }
 const tpl = readFileSync(join(root, 'tools/site.template.html'), 'utf8');
 const html = tpl
   .replace('/*__LANGS__*/', JSON.stringify(LANGS))
+  .replace('/*__TIERS__*/', JSON.stringify(tiers))
+  .replace('/*__LANGCODES__*/', JSON.stringify(LANGS.map((l) => l[0])))
   .replace('/*__RTL__*/', JSON.stringify([...RTL]))
   .replace('/*__I18N__*/', JSON.stringify(site).replace(/</g, '\\u003c'))
   .replaceAll('__REPO__', REPO);
