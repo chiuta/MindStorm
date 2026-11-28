@@ -21,6 +21,13 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;text-decoration:none;color:var(--ink)}
 .logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5E35B1,#7c4dff);display:grid;place-items:center;font-style:normal;color:var(--gold);box-shadow:0 6px 20px var(--glow)}
 .navr{display:flex;gap:10px;align-items:center}
+.links{display:flex;gap:4px;align-items:center}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px;opacity:.85;white-space:nowrap}
+.links a:hover{background:var(--card);opacity:1}
+@media(max-width:860px){.links a:nth-child(n+3){display:none}.links a{padding:8px 8px;font-size:14px}}
+@media(max-width:560px){.links{display:none}}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:72px}
 select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:15px;max-width:48vw}
 select option{color:#111}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:15px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s;border:1px solid transparent}
@@ -101,7 +108,7 @@ footer{padding:44px 0 64px;text-align:center;color:var(--mut);font-size:14px;bor
 <body>
 <header class="top"><div class="wrap"><nav>
   <a class="logo" href="#"><i>⚡</i>MINDSTORM</a>
-  <div class="navr"><a class="btn pri sm" href="#plat" data-k="s_dl"></a><select id="lang" aria-label="Language"></select></div>
+  <div class="navr"><div class="links"><a href="#feat" data-k="s_h_feat"></a><a href="#how" data-k="s_h_how"></a><a href="#cov" data-k="s_h_cov"></a><a href="#plat" data-k="s_h_plat"></a></div><select id="lang" aria-label="Language"></select></div>
 </nav></div></header>
 <div class="wrap">
 
@@ -162,7 +169,7 @@ footer{padding:44px 0 64px;text-align:center;color:var(--mut);font-size:14px;bor
   </div>
 </section>
 
-<section class="rv">
+<section class="rv" id="feat">
   <h2 data-k="s_h_feat"></h2>
   <div class="grid">
     <div class="card"><div class="ic">🎙️</div><h3 data-k="s_f1t"></h3><p data-k="s_f1d"></p></div>
@@ -176,7 +183,7 @@ footer{padding:44px 0 64px;text-align:center;color:var(--mut);font-size:14px;bor
   </div>
 </section>
 
-<section class="rv">
+<section class="rv" id="how">
   <h2 data-k="s_h_how"></h2>
   <div class="steps">
     <div class="step"><span data-k="s_step1"></span></div>
@@ -185,7 +192,7 @@ footer{padding:44px 0 64px;text-align:center;color:var(--mut);font-size:14px;bor
   </div>
 </section>
 
-<section class="rv">
+<section class="rv" id="cov">
   <h2 data-k="s_h_cov"></h2>
   <div class="legend"><span style="--c:#1de9b6" data-k="s_leg_live"></span><span style="--c:#ffc107" data-k="s_leg_near"></span><span style="--c:#ff5c8a" data-k="s_leg_approx"></span></div>
   <div class="cov" id="langs"></div>
