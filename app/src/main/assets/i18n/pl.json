@@ -100,5 +100,7 @@
  "view_time": "Najnowsze najpierw",
  "who_speaks": "Kto mówi?",
  "model_whisper": "Whisper (offline, transkrybuje po każdej pauzie, prawie na żywo)",
- "model_approx": "Dla tego języka nie ma modelu; używany jest najbliższy: %1$s."
+ "model_approx": "Dla tego języka nie ma modelu; używany jest najbliższy: %1$s.",
+ "set_refine": "Maksymalna jakość po nagraniu",
+ "set_refine_hint": "Po zatrzymaniu całe nagranie jest transkrybowane ponownie najlepszym zainstalowanym modelem Whisper (wolniej, dokładniej), a tekst na żywo zostaje poprawiony. Dźwięk jest przechowywany do końca."
 }

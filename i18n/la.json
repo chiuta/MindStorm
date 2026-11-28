@@ -130,5 +130,7 @@
   "s_mt": "Versiones praeter octo linguas fundamentales (ro, en, fr, it, es, pt, de, hu) machinales sunt neque adhuc a nativis recognitae. Correctiones gratae sunt.",
   "s_foot": "Licentia MIT · Alexio · trom.tf",
   "model_whisper": "Whisper (sine rete, post singulas intermissiones transcribit, paene in vivo)",
-  "model_approx": "Pro hac lingua exemplar non est; proxima adhibetur: %1$s."
+  "model_approx": "Pro hac lingua exemplar non est; proxima adhibetur: %1$s.",
+  "set_refine": "Summa qualitas post recordationem",
+  "set_refine_hint": "Cum desinis, tota recordatio denuo transcribitur optimo exemplari Whisper instituto (tardius, accuratius) et textus in vivo corrigitur. Sonus servatur donec perficiatur."
 }

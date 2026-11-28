@@ -243,7 +243,7 @@ fun SessionScreen(onBack: () -> Unit) {
             text = { OutlinedTextField(text, { text = it }, modifier = Modifier.fillMaxWidth()) },
             confirmButton = {
                 TextButton(enabled = text.isNotBlank(), onClick = {
-                    Repo.updateNote(n.id) { it.copy(text = text.trim()) }
+                    Repo.updateNote(n.id) { it.copy(text = text.trim(), source = if (it.source == "typed") "typed" else "edited") }
                     editing = null
                 }) { Text(I18n.t("save")) }
             },

@@ -130,5 +130,7 @@
   "s_mt": "Translations other than the core eight (ro, en, fr, it, es, pt, de, hu) are machine translations, not yet reviewed by native speakers. Corrections are welcome.",
   "s_foot": "MIT licence · Alexio · trom.tf",
   "model_whisper": "Whisper (offline, transcribes after each pause, near-live)",
-  "model_approx": "No model exists for this language; the closest one is used instead: %1$s."
+  "model_approx": "No model exists for this language; the closest one is used instead: %1$s.",
+  "set_refine": "Maximum quality after recording",
+  "set_refine_hint": "When you stop, the whole recording is transcribed again with the best installed Whisper model (slower, more accurate) and the live text is corrected. The audio is kept until it finishes."
 }

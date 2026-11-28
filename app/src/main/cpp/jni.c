@@ -25,7 +25,7 @@ JNIEXPORT void JNICALL FN(freeModel)(JNIEnv *env, jclass cls, jlong ctx) {
 }
 
 /** Întoarce numărul de segmente, sau -1 la eroare. */
-JNIEXPORT jint JNICALL FN(transcribe)(JNIEnv *env, jclass cls, jlong ctx, jint threads, jstring lang, jfloatArray audio, jboolean fast) {
+JNIEXPORT jint JNICALL FN(transcribe)(JNIEnv *env, jclass cls, jlong ctx, jint threads, jstring lang, jfloatArray audio, jint mode) {
     (void) cls;
     struct whisper_context *c = (struct whisper_context *) ctx;
     if (c == NULL) return -1;
@@ -33,7 +33,7 @@ JNIEXPORT jint JNICALL FN(transcribe)(JNIEnv *env, jclass cls, jlong ctx, jint t
     jfloat *data = (*env)->GetFloatArrayElements(env, audio, NULL);
     const jsize n = (*env)->GetArrayLength(env, audio);
 
-    struct whisper_full_params p = whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
+    struct whisper_full_params p = whisper_full_default_params(mode == 2 ? WHISPER_SAMPLING_BEAM_SEARCH : WHISPER_SAMPLING_GREEDY);
     p.print_realtime = false;
     p.print_progress = false;
     p.print_timestamps = false;
@@ -45,7 +45,13 @@ JNIEXPORT jint JNICALL FN(transcribe)(JNIEnv *env, jclass cls, jlong ctx, jint t
     p.no_context = true;
     p.single_segment = false;
     p.temperature_inc = 0.0f; // fără reîncercări cu temperatură: întârzie fără să ajute pe enunțuri scurte
-    if (fast) {
+    if (mode == 2) {
+        // Calitate maximă: beam search cu 5 căi, reîncercări cu temperatură, context între ferestre.
+        p.beam_search.beam_size = 5;
+        p.temperature_inc = 0.2f;
+        p.no_context = false;
+    }
+    if (mode == 1) {
         // Mod „enunț în direct": un singur segment, fără momente, iar encoderul vede doar cât durează
         // fraza (cadre de 20 ms), nu 30 s. Aproximativ de 2-3 ori mai repede.
         p.single_segment = true;
@@ -74,4 +80,11 @@ JNIEXPORT jlong JNICALL FN(segmentStart)(JNIEnv *env, jclass cls, jlong ctx, jin
     (void) env;
     (void) cls;
     return (jlong) whisper_full_get_segment_t0((struct whisper_context *) ctx, i);
+}
+
+/** Sfârșitul segmentului, în sutimi de secundă. */
+JNIEXPORT jlong JNICALL FN(segmentEnd)(JNIEnv *env, jclass cls, jlong ctx, jint i) {
+    (void) env;
+    (void) cls;
+    return (jlong) whisper_full_get_segment_t1((struct whisper_context *) ctx, i);
 }

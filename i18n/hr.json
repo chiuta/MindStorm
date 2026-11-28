@@ -130,5 +130,7 @@
   "s_mt": "Prijevodi izvan osam osnovnih jezika (ro, en, fr, it, es, pt, de, hu) strojni su i još ih nisu pregledali izvorni govornici. Ispravci su dobrodošli.",
   "s_foot": "MIT licencija · Alexio · trom.tf",
   "model_whisper": "Whisper (izvanmrežno, prepisuje nakon svake stanke, gotovo uživo)",
-  "model_approx": "Za ovaj jezik nema modela; koristi se najbliži: %1$s."
+  "model_approx": "Za ovaj jezik nema modela; koristi se najbliži: %1$s.",
+  "set_refine": "Maksimalna kvaliteta nakon snimanja",
+  "set_refine_hint": "Pri zaustavljanju cijela se snimka ponovno prepisuje najboljim instaliranim modelom Whisper (sporije, točnije), a tekst uživo se ispravlja. Zvuk se čuva do završetka."
 }

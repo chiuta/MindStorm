@@ -26,6 +26,11 @@ class Prefs(ctx: Context) {
         get() = sp.getString("keep_audio", "never") ?: "never"
         set(v) = sp.edit().putString("keep_audio", v).apply()
 
+    /** După înregistrare: o trecere Whisper de calitate maximă peste tot audio-ul, care corectează textul din direct. */
+    var refine: Boolean
+        get() = sp.getBoolean("refine", false)
+        set(v) = sp.edit().putBoolean("refine", v).apply()
+
     var voiceCommands: Boolean
         get() = sp.getBoolean("voice_cmds", true)
         set(v) = sp.edit().putBoolean("voice_cmds", v).apply()

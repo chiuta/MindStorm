@@ -130,5 +130,7 @@
   "s_mt": "Le traduzioni oltre le otto principali (ro, en, fr, it, es, pt, de, hu) sono automatiche e non ancora riviste da madrelingua. Le correzioni sono benvenute.",
   "s_foot": "Licenza MIT · Alexio · trom.tf",
   "model_whisper": "Whisper (offline, trascrive dopo ogni pausa, quasi in diretta)",
-  "model_approx": "Per questa lingua non esiste un modello; si usa la più vicina: %1$s."
+  "model_approx": "Per questa lingua non esiste un modello; si usa la più vicina: %1$s.",
+  "set_refine": "Qualità massima dopo la registrazione",
+  "set_refine_hint": "Allo stop, l'intera registrazione viene trascritta di nuovo con il miglior modello Whisper installato (più lento, più preciso) e il testo in diretta viene corretto. L'audio resta fino al termine."
 }

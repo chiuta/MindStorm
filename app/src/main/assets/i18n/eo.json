@@ -100,5 +100,7 @@
  "view_time": "Plej novaj unue",
  "who_speaks": "Kiu parolas?",
  "model_whisper": "Whisper (senrete, transskribas post ĉiu paŭzo, preskaŭ rekte)",
- "model_approx": "Por ĉi tiu lingvo ne ekzistas modelo; oni uzas la plej proksiman: %1$s."
+ "model_approx": "Por ĉi tiu lingvo ne ekzistas modelo; oni uzas la plej proksiman: %1$s.",
+ "set_refine": "Maksimuma kvalito post la registrado",
+ "set_refine_hint": "Kiam vi haltigas, la tuta registrado denove estas transskribata per la plej bona instalita Whisper-modelo (pli malrapide, pli precize) kaj la viva teksto estas korektata. La sono restas ĝis la fino."
 }

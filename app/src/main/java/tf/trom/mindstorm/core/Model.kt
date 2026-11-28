@@ -62,6 +62,8 @@ data class Session(
     val audioFiles: List<String> = emptyList(),
     /** Fișiere WAV care așteaptă transcrierea. */
     val pendingAudio: List<String> = emptyList(),
+    /** Înregistrări care așteaptă trecerea de calitate maximă, ca nume|decalaj-în-ms. */
+    val refineQueue: List<String> = emptyList(),
 ) {
     fun speakerName(id: String?): String? = participants.firstOrNull { it.id == id }?.name
 

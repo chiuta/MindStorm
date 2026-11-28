@@ -44,6 +44,7 @@ class RecordingService : Service() {
     private var sessionId = ""
     private var baseMs = 0L
     private var t0 = 0L
+    private var refineOn = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -94,6 +95,9 @@ class RecordingService : Service() {
         }
         sessionId = id
         baseMs = session.recordedMs
+        // Trecere de calitate maximă după înregistrare: doar cu motor în direct, Whisper instalat și limbă cunoscută de Whisper.
+        refineOn = Repo.prefs.refine && (engine == "vosk" || engine == "wlive") && WhisperLib.available() &&
+            Models.whisperInstalled(this) != null && Recog.whisperCode(session.lang) != null
         t0 = SystemClock.elapsedRealtime()
         running = true
         Rec.update { RecUi(running = true, loading = engine == "vosk" || engine == "wlive", sessionId = id) }
@@ -256,24 +260,27 @@ class RecordingService : Service() {
                 runCatching { wav?.close() }
             }
             val total = SystemClock.elapsedRealtime() - t0
-            applyRetention(id, wavName, live, total, errKey == null)
+            applyRetention(id, wavName, live, total, errKey == null, refineOn)
+            if (refineOn && wavName != null) runCatching { Transcriber.refineSession(applicationContext, id) }
             main.post { endService(errKey) }
         }, "mindstorm-audio")
         worker?.start()
     }
 
     /** Textul rămâne; audio-ul se șterge sau se păstrează după setare. */
-    private fun applyRetention(id: String, wavName: String?, live: Boolean, totalMs: Long, ok: Boolean) {
+    private fun applyRetention(id: String, wavName: String?, live: Boolean, totalMs: Long, ok: Boolean, refine: Boolean = false) {
         val keep = Repo.prefs.keepAudio
         val file = wavName?.let { File(Repo.audioDir(id), it) }
         val exists = file != null && file.exists() && file.length() > WavWriter.HEADER
-        if (file != null && (!exists || (live && keep == "never"))) file.delete()
+        val forRefine = refine && live && exists
+        if (file != null && (!exists || (live && keep == "never" && !forRefine))) file.delete()
         val dur = if (ok || totalMs > 0) totalMs.coerceAtLeast(0) else 0
         Repo.updateById(id) { s ->
             var next = s.copy(recordedMs = s.recordedMs + dur)
             if (wavName != null) {
-                val dropped = !exists || (live && keep == "never")
+                val dropped = !exists || (live && keep == "never" && !forRefine)
                 next = next.copy(
+                    refineQueue = if (forRefine) next.refineQueue + "$wavName|$baseMs" else next.refineQueue,
                     pendingAudio = if (dropped || live) next.pendingAudio - wavName else (next.pendingAudio - wavName) + wavName,
                     audioFiles = if (dropped || !live) next.audioFiles - wavName else (next.audioFiles - wavName) + wavName,
                 )
@@ -423,6 +430,95 @@ object Transcriber {
         }, "mindstorm-transcribe").start()
     }
 
+    /**
+     * Trecerea de calitate maximă (Whisper, beam search, cel mai bun model instalat) peste înregistrările din
+     * `refineQueue`; textul nou îl corectează pe cel din direct. Se apelează pe un fir de lucru.
+     */
+    fun refineSession(app: Context, sessionId: String) {
+        Repo.init(app)
+        val s = Repo.load(sessionId) ?: return
+        if (s.refineQueue.isEmpty()) return
+        val model = Models.whisperInstalled(app)
+        val code = Recog.whisperCode(s.lang)
+        Rec.update { it.copy(transcribing = true, progress = 0, partial = "") }
+        var wctx = 0L
+        try {
+            if (model != null && code != null && WhisperLib.available()) wctx = WhisperLib.initModel(model.absolutePath)
+            for (entry in s.refineQueue) {
+                val name = entry.substringBefore('|')
+                val offset = entry.substringAfter('|', "0").toLongOrNull() ?: 0L
+                val f = File(Repo.audioDir(sessionId), name)
+                try {
+                    if (wctx != 0L && f.exists()) refineFile(wctx, f, sessionId, offset, code!!)
+                } catch (e: Throwable) {
+                    // păstrăm textul din direct; audio-ul se tratează mai jos
+                }
+                val keep = Repo.prefs.keepAudio
+                if (keep == "never") f.delete()
+                Repo.updateById(sessionId) {
+                    it.copy(
+                        refineQueue = it.refineQueue - entry,
+                        audioFiles = if (keep == "never") it.audioFiles - name else it.audioFiles,
+                    )
+                }
+            }
+        } finally {
+            if (wctx != 0L) runCatching { WhisperLib.freeModel(wctx) }
+            Rec.update { it.copy(transcribing = false, progress = 100) }
+        }
+    }
+
+    private const val BLOCK = 16000 * 300 // blocuri de 5 minute, tăiate la cea mai liniștită clipă din ultimele 15 s
+
+    private fun refineFile(ctx: Long, f: File, sessionId: String, offsetMs: Long, code: String) {
+        val threads = Runtime.getRuntime().availableProcessors().coerceIn(2, 6)
+        val raws = ArrayList<Triple<Long, Long, String>>()
+        var durMs = 0L
+        WavReader(f).use { r ->
+            val total = r.totalSamples.coerceAtLeast(1)
+            durMs = total * 1000 / 16000
+            val acc = FloatArray(BLOCK)
+            val pcm = ShortArray(4000)
+            var fill = 0
+            var eof = false
+            var pos = 0L
+            var last = ""
+            while (true) {
+                while (!eof && fill < BLOCK) {
+                    val n = r.read(pcm)
+                    if (n <= 0) {
+                        eof = true
+                        break
+                    }
+                    val take = minOf(n, BLOCK - fill)
+                    for (i in 0 until take) acc[fill + i] = pcm[i] / 32768f
+                    fill += take
+                }
+                if (fill == 0) break
+                val cut = if (eof) fill else tf.trom.mindstorm.core.Refine.cutPoint(acc, fill, 16000 * 15)
+                var sum = 0.0
+                for (i in 0 until cut) sum += acc[i] * acc[i]
+                if (Math.sqrt(sum / cut) >= 0.004) {
+                    val audio = acc.copyOf(maxOf(cut, 16000))
+                    val n = WhisperLib.transcribe(ctx, threads, code, audio, 2)
+                    val base = offsetMs + pos * 1000 / 16000
+                    for (i in 0 until maxOf(n, 0)) {
+                        val t = WhisperLib.segmentText(ctx, i).trim()
+                        if (t.isEmpty() || noise.matches(t) || t == last) continue
+                        last = t
+                        raws.add(Triple(base + WhisperLib.segmentStart(ctx, i) * 10, base + WhisperLib.segmentEnd(ctx, i) * 10, t))
+                    }
+                }
+                System.arraycopy(acc, cut, acc, 0, fill - cut)
+                fill -= cut
+                pos += cut
+                Rec.update { it.copy(progress = (pos * 100 / total).toInt().coerceIn(0, 99)) }
+                if (eof && fill == 0) break
+            }
+        }
+        if (raws.isNotEmpty()) Repo.applyRefine(sessionId, offsetMs, offsetMs + durMs, raws)
+    }
+
     private const val CHUNK = 16000 * 30 // Whisper lucrează pe ferestre de 30 s
     private val noise = Regex("^[\\[(*♪].*[\\])*♪]$")
 
@@ -451,7 +547,7 @@ object Transcriber {
                 // liniștea nu se trimite la model: Whisper „halucinează" text pe liniște
                 if (rms >= 0.004) {
                     val audio = buf.copyOf(maxOf(fill, 16000)) // minim o secundă
-                    val n = WhisperLib.transcribe(ctx, threads, code, audio, false)
+                    val n = WhisperLib.transcribe(ctx, threads, code, audio, if (Repo.prefs.refine) 2 else 0)
                     for (i in 0 until maxOf(n, 0)) {
                         val t = WhisperLib.segmentText(ctx, i).trim()
                         if (t.isEmpty() || noise.matches(t)) continue

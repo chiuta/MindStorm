@@ -100,5 +100,7 @@
  "view_time": "Më të rejat së pari",
  "who_speaks": "Kush po flet?",
  "model_whisper": "Whisper (pa internet, transkripton pas çdo pauze, gati drejtpërdrejt)",
- "model_approx": "Për këtë gjuhë nuk ka model; përdoret më e afërta: %1$s."
+ "model_approx": "Për këtë gjuhë nuk ka model; përdoret më e afërta: %1$s.",
+ "set_refine": "Cilësia maksimale pas regjistrimit",
+ "set_refine_hint": "Kur ndalon, i gjithë regjistrimi transkriptohet sërish me modelin më të mirë Whisper të instaluar (më ngadalë, më saktë) dhe teksti drejtpërdrejt korrigjohet. Audioja ruhet deri në fund."
 }

@@ -60,6 +60,7 @@ fun SettingsScreen(onBack: () -> Unit) {
     var keep by remember { mutableStateOf(p.keepAudio) }
     var voice by remember { mutableStateOf(p.voiceCommands) }
     var auto by remember { mutableStateOf(p.autoTag) }
+    var refine by remember { mutableStateOf(p.refine) }
     var carta by remember { mutableStateOf(p.cartaPath) }
     var progress by remember { mutableStateOf<Int?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
@@ -163,6 +164,13 @@ fun SettingsScreen(onBack: () -> Unit) {
                         }) { Text("${w.file} — " + I18n.t("model_get", w.mb)) }
                     }
                 }
+            }
+            if (WhisperLib.available()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(I18n.t("set_refine"), Modifier.weight(1f))
+                    Switch(refine, { refine = it; p.refine = it })
+                }
+                Text(I18n.t("set_refine_hint"), style = MaterialTheme.typography.bodySmall)
             }
             message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
 

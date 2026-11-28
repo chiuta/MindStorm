@@ -100,5 +100,7 @@
  "view_time": "Legújabb elöl",
  "who_speaks": "Ki beszél?",
  "model_whisper": "Whisper (offline, minden szünet után átírja, majdnem élőben)",
- "model_approx": "Ehhez a nyelvhez nincs modell; a legközelebbit használja: %1$s."
+ "model_approx": "Ehhez a nyelvhez nincs modell; a legközelebbit használja: %1$s.",
+ "set_refine": "Maximális minőség a felvétel után",
+ "set_refine_hint": "Leállításkor a teljes felvétel újra átírásra kerül a legjobb telepített Whisper-modellel (lassabb, pontosabb), és az élő szöveg javul. A hang a befejezésig megmarad."
 }

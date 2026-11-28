@@ -130,5 +130,7 @@
   "s_mt": "E prevodurja avral e oxto bazna čhiba (ro, en, fr, it, es, pt, de, hu) si mašinaqe the ašti na dikhle le manušenge so vakeren len sar dajaki čhib. Ladžano si e ispravke.",
   "s_foot": "MIT licenca · Alexio · trom.tf",
   "model_whisper": "Whisper (bi internetosko, transkribil palal sakoi pauza, zoralo sigo)",
-  "model_approx": "Vaš custi čhib nane model; hasnil pes i maj paše: %1$s."
+  "model_approx": "Vaš custi čhib nane model; hasnil pes i maj paše: %1$s.",
+  "set_refine": "Maj mištö kvaliteto palal o regiscripe",
+  "set_refine_hint": "Kana ačhes, sa o regiscripe transkribilpe nevones le maj mištone instalime Whisper modelosa (maj goni, maj sigure) the o texto andro sigo korigil pe. O avaz ačhol dži kaj te mekhel."
 }

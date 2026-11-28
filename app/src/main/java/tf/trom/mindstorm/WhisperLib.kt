@@ -34,11 +34,14 @@ object WhisperLib {
 
     /**
      * Transcrie 16 kHz mono float; întoarce numărul de segmente sau -1.
-     * [fast]: un enunț scurt, un singur segment, context audio redus (pentru transcrierea în direct).
+     * [mode]: 0 normal (greedy), 1 enunț scurt în direct (context audio redus), 2 calitate maximă (beam search).
      */
-    @JvmStatic external fun transcribe(ctx: Long, threads: Int, lang: String, audio: FloatArray, fast: Boolean): Int
+    @JvmStatic external fun transcribe(ctx: Long, threads: Int, lang: String, audio: FloatArray, mode: Int): Int
     @JvmStatic external fun segmentText(ctx: Long, index: Int): String
 
     /** Începutul segmentului, în sutimi de secundă. */
     @JvmStatic external fun segmentStart(ctx: Long, index: Int): Long
+
+    /** Sfârșitul segmentului, în sutimi de secundă. */
+    @JvmStatic external fun segmentEnd(ctx: Long, index: Int): Long
 }

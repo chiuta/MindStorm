@@ -269,4 +269,28 @@ class LogicTest {
         assertTrue(long.size >= 2)
         assertTrue(long.all { it.samples.size <= 16000 * 26 })
     }
+
+    @Test
+    fun refineReplacesProvisionalNotesAndKeepsHumanWork() {
+        fun n(id: String, at: Long, t: String, imp: Importance = Importance.NONE, src: String = "voice") =
+            Note(id = id, atMs = at, text = t, importance = imp, source = src)
+        val old = listOf(n("a", 4000, "draft one"), n("b", 9000, "draft two", Importance.IMPORTANT), n("c", 31000, "kept", src = "edited"), n("d", 80000, "far"))
+        val fresh = listOf(
+            tf.trom.mindstorm.core.Refine.Fresh(0, 10000, "Final A", null, null),
+            tf.trom.mindstorm.core.Refine.Fresh(25000, 35000, "Final B", null, null),
+            tf.trom.mindstorm.core.Refine.Fresh(50000, 55000, "Final C", Importance.PRINCIPLE, null),
+        )
+        val r = tf.trom.mindstorm.core.Refine.merge(old, fresh, 1L)
+        assertEquals(listOf("Final A", "kept", "Final C", "far"), r.map { it.text })
+        assertEquals(Importance.IMPORTANT, r[0].importance)
+        assertEquals(Importance.PRINCIPLE, r[2].importance)
+    }
+
+    @Test
+    fun refineCutsAtTheQuietestMoment() {
+        val a = FloatArray(16000 * 60) { 0.2f }
+        for (i in 16000 * 50 until 16000 * 50 + 3200) a[i] = 0f
+        val cut = tf.trom.mindstorm.core.Refine.cutPoint(a, a.size, 16000 * 15)
+        assertTrue(cut in 16000 * 50..16000 * 50 + 3200)
+    }
 }

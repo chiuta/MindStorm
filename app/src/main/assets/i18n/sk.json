@@ -100,5 +100,7 @@
  "view_time": "Najnovšie prvé",
  "who_speaks": "Kto hovorí?",
  "model_whisper": "Whisper (offline, prepisuje po každej pauze, takmer naživo)",
- "model_approx": "Pre tento jazyk model neexistuje; použije sa najbližší: %1$s."
+ "model_approx": "Pre tento jazyk model neexistuje; použije sa najbližší: %1$s.",
+ "set_refine": "Maximálna kvalita po nahrávaní",
+ "set_refine_hint": "Po zastavení sa celá nahrávka prepíše znova najlepším nainštalovaným modelom Whisper (pomalšie, presnejšie) a text naživo sa opraví. Zvuk sa uchováva do dokončenia."
 }

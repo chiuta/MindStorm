@@ -21,6 +21,7 @@ object SessionJson {
         o.put("recordedMs", s.recordedMs)
         o.put("audioFiles", JSONArray(s.audioFiles))
         o.put("pendingAudio", JSONArray(s.pendingAudio))
+        o.put("refineQueue", JSONArray(s.refineQueue))
         val ps = JSONArray()
         for (p in s.participants) ps.put(JSONObject().put("id", p.id).put("name", p.name))
         o.put("participants", ps)
@@ -72,6 +73,7 @@ object SessionJson {
             recordedMs = o.optLong("recordedMs", 0L),
             audioFiles = o.optJSONArray("audioFiles").strings(),
             pendingAudio = o.optJSONArray("pendingAudio").strings(),
+            refineQueue = o.optJSONArray("refineQueue").strings(),
         )
     }
 

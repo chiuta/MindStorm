@@ -8,6 +8,7 @@ import tf.trom.mindstorm.core.Importance
 import tf.trom.mindstorm.core.Kind
 import tf.trom.mindstorm.core.Note
 import tf.trom.mindstorm.core.Participant
+import tf.trom.mindstorm.core.Refine
 import tf.trom.mindstorm.core.Session
 import tf.trom.mindstorm.core.SessionStore
 import tf.trom.mindstorm.core.Util
@@ -62,7 +63,7 @@ object Repo {
     /** WAV-uri neînregistrate în nicio ședință (rămase după o cădere): se șterg, ca audio să nu persiste pe nedrept. */
     private fun purgeOrphanAudio() {
         for (s in sessions.value) {
-            val known = (s.audioFiles + s.pendingAudio).toSet()
+            val known = (s.audioFiles + s.pendingAudio + s.refineQueue.map { it.substringBefore('|') }).toSet()
             store.dir(s.id).listFiles { f -> f.extension == "wav" && f.name !in known }?.forEach { it.delete() }
         }
     }
@@ -168,6 +169,40 @@ object Repo {
             createdAt = System.currentTimeMillis(), source = source,
         )
         updateById(sessionId) { it.copy(notes = it.notes + note) }
+    }
+
+    /**
+     * Trecerea de calitate maximă: textul nou al înregistrării [rangeStart, rangeEnd] înlocuiește notele
+     * vocale provizorii (păstrându-le importanța, felul, steaua, vorbitorul); notele tastate sau
+     * corectate de mână nu se ating.
+     */
+    fun applyRefine(sessionId: String, rangeStart: Long, rangeEnd: Long, raws: List<Triple<Long, Long, String>>) {
+        val lang = load(sessionId)?.lang ?: return
+        val fresh = raws.mapNotNull { (a, b, raw) ->
+            var text = raw.trim()
+            if (text.isEmpty()) return@mapNotNull null
+            var imp: Importance? = null
+            var kind: Kind? = null
+            if (prefs.voiceCommands) {
+                val r = VoiceCommands.parse(text, lang)
+                if (r.isCommand) {
+                    if (r.forPrevious) return@mapNotNull null
+                    imp = r.importance
+                    kind = r.kind
+                    text = r.text
+                }
+            }
+            if (imp == null && kind == null && prefs.autoTag) {
+                val g = AutoTagger.suggest(text, lang)
+                imp = g.importance
+                kind = g.kind
+            }
+            Refine.Fresh(a, b, text, imp, kind)
+        }
+        updateById(sessionId) { ses ->
+            val (cand, rest) = ses.notes.partition { it.source != "typed" && it.atMs in (rangeStart - 2000)..(rangeEnd + 3000) }
+            ses.copy(notes = (rest + Refine.merge(cand, fresh, System.currentTimeMillis())).sortedBy { it.atMs })
+        }
     }
 
     /** Momentul curent al ședinței, pentru note tastate. */

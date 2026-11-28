@@ -130,5 +130,7 @@
   "s_mt": "Překlady mimo osm základních jazyků (ro, en, fr, it, es, pt, de, hu) jsou strojové a zatím je nezkontrolovali rodilí mluvčí. Opravy vítáme.",
   "s_foot": "Licence MIT · Alexio · trom.tf",
   "model_whisper": "Whisper (offline, přepisuje po každé pauze, téměř naživo)",
-  "model_approx": "Pro tento jazyk model neexistuje; použije se nejbližší: %1$s."
+  "model_approx": "Pro tento jazyk model neexistuje; použije se nejbližší: %1$s.",
+  "set_refine": "Maximální kvalita po nahrávání",
+  "set_refine_hint": "Po zastavení se celá nahrávka přepíše znovu nejlepším nainstalovaným modelem Whisper (pomaleji, přesněji) a text naživo se opraví. Zvuk se uchovává do dokončení."
 }

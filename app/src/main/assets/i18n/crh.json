@@ -100,5 +100,7 @@
  "view_time": "Evel eñ yañılar",
  "who_speaks": "Kim laf ete?",
  "model_whisper": "Whisper (internetsiz, her fasıldan soñ metinge çevire, deñ-degil kanlı)",
- "model_approx": "Bu til içün model yoq; eñ yaqını qullanıla: %1$s."
+ "model_approx": "Bu til içün model yoq; eñ yaqını qullanıla: %1$s.",
+ "set_refine": "Yazuvdan soñ añ yuqarı keyfiyet",
+ "set_refine_hint": "Toqtatqanda, bütün yazuv eñ yahşı kurulğan Whisper modeli ile yañıdan metinge çevrile (yavaş, ama añ doğru) ve kanlı metin tüzetile. Ses bitkenge qadar saqlana."
 }

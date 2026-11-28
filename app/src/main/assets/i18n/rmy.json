@@ -100,5 +100,7 @@
  "view_time": "Neve angle",
  "who_speaks": "Kon vakerel?",
  "model_whisper": "Whisper (bi internetosko, transkribil palal sakoi pauza, zoralo sigo)",
- "model_approx": "Vaš custi čhib nane model; hasnil pes i maj paše: %1$s."
+ "model_approx": "Vaš custi čhib nane model; hasnil pes i maj paše: %1$s.",
+ "set_refine": "Maj mištö kvaliteto palal o regiscripe",
+ "set_refine_hint": "Kana ačhes, sa o regiscripe transkribilpe nevones le maj mištone instalime Whisper modelosa (maj goni, maj sigure) the o texto andro sigo korigil pe. O avaz ačhol dži kaj te mekhel."
 }

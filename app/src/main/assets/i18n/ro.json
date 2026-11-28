@@ -100,5 +100,7 @@
  "view_time": "Cele mai noi întâi",
  "who_speaks": "Cine vorbește?",
  "model_whisper": "Whisper (offline, transcrie după fiecare pauză, aproape în direct)",
- "model_approx": "Pentru această limbă nu există model; se folosește cea mai apropiată: %1$s."
+ "model_approx": "Pentru această limbă nu există model; se folosește cea mai apropiată: %1$s.",
+ "set_refine": "Calitate maximă după înregistrare",
+ "set_refine_hint": "La oprire, întreaga înregistrare se transcrie din nou cu cel mai bun model Whisper instalat (mai lent, mai exact), iar textul din direct se corectează. Audio se păstrează până se termină."
 }

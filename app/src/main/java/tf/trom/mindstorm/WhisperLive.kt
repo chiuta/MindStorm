@@ -75,7 +75,7 @@ class WhisperLive(
     private fun run(job: Job) {
         // Whisper cere cel puțin o secundă de audio: completăm cu liniște.
         val audio = if (job.audio.size < 16000) job.audio.copyOf(16000) else job.audio
-        val n = WhisperLib.transcribe(ctx, threads, code, audio, true)
+        val n = WhisperLib.transcribe(ctx, threads, code, audio, 1)
         if (n <= 0) return
         val sb = StringBuilder()
         for (i in 0 until n) {
