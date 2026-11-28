@@ -1,0 +1,45 @@
+# MINDSTORM
+
+> Vorbești. Scrie. Ordonezi ideile. Păstrezi cuvintele.
+
+[English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+
+<div>
+
+MINDSTORM este o aplicație Android privată pentru ședințe între asociați: înregistrează și transcrie pe telefon, te lasă să ordonezi fiecare idee după cât contează — important, de principiu, idee de probă — și exportă un raport curat direct în biblioteca ta CartaColibri.
+
+**[Descarcă APK-ul](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Cod sursă](https://github.com/chiuta/MINDSTORM)
+
+## Ce face
+
+- **Vorbești, scrie** — Recunoașterea vocală offline transformă discuția în text pe măsură ce are loc, chiar și cu ecranul stins.
+- **Cuvintele sunt documentul** — Sunetul se șterge după transcriere, dacă nu alegi să-l păstrezi. Ce s-a spus rămâne text.
+- **Ordonezi după ce contează** — Marchezi ideile ca importante, de principiu sau de probă; etichetezi decizii, acțiuni, întrebări și riscuri — cu degetul sau cu vocea.
+- **Cine ce a spus** — Adaugi participanții și atingi cine vorbește; vezi notele pe vorbitori, pe importanță sau pe tip.
+- **Direct în CartaColibri** — Un raport Markdown cu etichete, plus fișierul de import pe care îl citește CartaColibri: ședințele devin documente căutabile și citabile.
+- **Privată și deschisă** — Fără cont, fără cloud, fără reclame, fără urmărire. Licență MIT, scrisă de la zero.
+
+## Cum funcționează
+
+1. Creezi o ședință, adaugi participanții și confirmi că știu că discuția este înregistrată.
+2. Apeși Înregistrează. Atingi numele celui care vorbește pe măsură ce discuția se mută; marchezi ce contează.
+3. Exporți raportul: îl trimiți sau îl salvezi într-un folder sincronizat cu CartaColibri.
+
+## 27 de limbi
+
+Toată interfața, această pagină și documentația există în 27 de limbi. Transcrierea offline în direct cere un model vocal: gata făcut pentru română, engleză, franceză, italiană, spaniolă, portugheză, germană, rusă, ucraineană, turcă, cehă și poloneză; pentru celelalte limbi folosești recunoscătorul telefonului, imporți un model sau tastezi notițele.
+
+## Confidențialitate
+
+Totul rămâne pe telefon. Singura folosire a rețelei este descărcarea opțională a unui model vocal. Tu alegi când exporți și unde.
+
+## Clean-room
+
+MINDSTORM a fost scrisă de la zero, după descrieri publice de formate și API-uri. Nu conține cod, texte sau date din alte aplicații de notițe sau de înregistrare.
+
+*Traducerile în afara celor opt de bază (ro, en, fr, it, es, pt, de, hu) sunt traduceri automate, încă nerevizuite de vorbitori nativi. Corecturile sunt binevenite.*
+
+---
+Licență MIT · Alexio · trom.tf
+
+</div>

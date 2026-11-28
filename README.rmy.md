@@ -1,0 +1,45 @@
+# MINDSTORM
+
+> Tu vakeres. Voj rakhel. Tu urederes e misaja. O lava ačhon.
+
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · **Romani** · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+
+<div>
+
+MINDSTORM si privatno Android aplikacija vaš o sastipe maškar ortaci: regiscril the transkribil ando telefono, mekhel te urederes sakon misao pale zuralipe — zuralo, po principo, misao vaš te probuines — the eksportil curdo izvešćajo direktno ande ti biblioteka CartaColibri.
+
+**[Lel tele o APK](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Kodo](https://github.com/chiuta/MINDSTORM)
+
+## So kerel
+
+- **Tu vakeres, voj rakhel** — O pinjaripe vakeripnasko bi internetosko kerel e vakeripe lil sar džal, the kana o ekrano si phandlo.
+- **O lava si o protokolo** — O glaso našavel pes pale transkripcija, ako na kames te ikhales les. So phendilo ačhel sar lil.
+- **Ureder pale zuralipe** — Markin e misaja sar zurale, po principo vaj vaš probuipe; markin odluke, butja, pučipa the rizikurja — le anglencar vaj le glasosa.
+- **Kon so phendja** — Thov participantija the čhiv e anglen kon vakerel; dikh e notice pale vakerdo, zuralipe vaj felo.
+- **Direktno ande CartaColibri** — Markdown izvešćajo le etiketenca the fajli vaš import so ladžarel CartaColibri: ti sastipe ovena dokumentija so šaj te rodes the te citirines.
+- **Privatno the putardo** — Bi akaunto, bi oblako, bi reklame, bi dikhipe. MIT licenca, ghelo ramome katar o jekh.
+
+## Sar kerel buti
+
+1. Ker sastipe, thov participantija the zurar kaj džanen e regiscripe.
+2. Pritisni Regiscrin. Čhiv o navo le vakerdoskoro sar džal o vakeripe; markin so si zuralo.
+3. Eksportin o izvešćajo: del les vaj ikhal les ando direktorijumo savo sinhronizil CartaColibrisa.
+
+## 27 čhiba
+
+Sa o interfejso, kadi strana the e dokumentacija si pe 27 čhiba. O sigo transkripto bi internetosko mangel vakeripnasko model: si gata vaš rumunikani, angliko, fransuzikani, italijanikani, španjolikani, portugalikani, nemcikani, rusikani, ukrajinikani, turcikani, čehikani the poljikani; vaš avre čhiba hasnin o pinjaripnaskoro le telefonosko, importin model vaj ramo notici.
+
+## Privatnost
+
+Sa ačhel ando telefono. O internet hasnil pes samo vaš te lel tele vakeripnasko model, ako kames. Tu hares kana the kaj te eksportines.
+
+## Clean-room
+
+MINDSTORM ghelo ramome katar o jekh pale o publikune dikhipe le formatenge the API. Ande leste nane kodo, lila vaj podaci katar avre aplikaciji vaš notici vaj regiscrajipe.
+
+*E prevodurja avral e oxto bazna čhiba (ro, en, fr, it, es, pt, de, hu) si mašinaqe the ašti na dikhle le manušenge so vakeren len sar dajaki čhib. Ladžano si e ispravke.*
+
+---
+MIT licenca · Alexio · trom.tf
+
+</div>

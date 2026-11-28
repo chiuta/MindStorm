@@ -1,0 +1,11 @@
+MINDSTORM — third-party components
+
+Vosk API (com.alphacephei:vosk-android) — Apache License 2.0
+  https://github.com/alphacep/vosk-api
+  Speech models are downloaded by the user on demand from alphacephei.com
+  and keep their own licences (mostly Apache-2.0); they are not bundled.
+
+JNA (net.java.dev.jna:jna) — Apache License 2.0 / LGPL-2.1
+  https://github.com/java-native-access/jna
+
+AndroidX, Jetpack Compose, Kotlin, kotlinx.coroutines — Apache License 2.0.

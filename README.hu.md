@@ -1,0 +1,45 @@
+# MINDSTORM
+
+> Beszél. Ír. Rendezi az ötleteket. Megőrzi a szavakat.
+
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar** · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+
+<div>
+
+A MINDSTORM privát Android-alkalmazás társak közötti megbeszélésekhez: a telefonon rögzít és ír át, minden ötletet súly szerint rendezhet — fontos, elvi, kipróbálandó — és tiszta jelentést exportál közvetlenül a CartaColibri-könyvtárába.
+
+**[APK letöltése](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Forráskód](https://github.com/chiuta/MINDSTORM)
+
+## Mit tud
+
+- **Beszél, ő ír** — Az offline hangfelismerés a beszélgetést közben szöveggé alakítja, kikapcsolt képernyővel is.
+- **A szavak a jegyzőkönyv** — A hang az átírás után törlődik, hacsak nem őrzi meg. Ami elhangzott, szövegként marad.
+- **Rendezés fontosság szerint** — Jelölje az ötleteket fontosnak, elvinek vagy kipróbálandónak; címkézze a döntéseket, teendőket, kérdéseket és kockázatokat — érintéssel vagy hanggal.
+- **Ki mit mondott** — Adja hozzá a résztvevőket, és érintse meg, ki beszél; nézze a jegyzeteket beszélő, fontosság vagy típus szerint.
+- **Közvetlenül a CartaColibribe** — Markdown-jelentés címkékkel, plusz a CartaColibri által olvasott importfájl: az ülései kereshető, idézhető dokumentumok lesznek.
+- **Privát és nyílt** — Nincs fiók, nincs felhő, nincs reklám, nincs követés. MIT-licenc, teljesen önállóan írva.
+
+## Hogyan működik
+
+1. Hozzon létre ülést, adja hozzá a résztvevőket, és erősítse meg, hogy tudnak a rögzítésről.
+2. Nyomja meg a Felvételt. Érintse meg a beszélő nevét, ahogy a beszélgetés halad; jelölje meg a fontosat.
+3. Exportálja a jelentést: ossza meg, vagy mentse a CartaColibrivel szinkronizált mappába.
+
+## 27 nyelv
+
+A teljes felület, ez az oldal és a dokumentáció 27 nyelven létezik. Az élő offline átíráshoz hangmodell kell: kész van románra, angolra, franciára, olaszra, spanyolra, portugálra, németre, oroszra, ukránra, törökre, csehre és lengyelre; más nyelvekhez használja a telefon felismerőjét, importáljon modellt, vagy gépelje a jegyzeteket.
+
+## Adatvédelem
+
+Minden a telefonon marad. A hálózatot csak egy hangmodell nem kötelező letöltésére használja. Ön dönti el, mikor és hová exportál.
+
+## Clean-room
+
+A MINDSTORM-ot nulláról írtuk, formátumok és API-k nyilvános leírásai alapján. Nem tartalmaz kódot, szöveget vagy adatot más jegyzet- vagy felvevőalkalmazásokból.
+
+*A nyolc alapnyelven (ro, en, fr, it, es, pt, de, hu) kívüli fordítások gépiek, anyanyelvi beszélők még nem nézték át. A javításokat szívesen fogadjuk.*
+
+---
+MIT-licenc · Alexio · trom.tf
+
+</div>

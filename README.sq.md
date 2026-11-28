@@ -1,0 +1,45 @@
+# MINDSTORM
+
+> Flisni. Shkruan. Rendisni idetë. Ruani fjalët.
+
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · **Shqip** · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+
+<div>
+
+MINDSTORM është një aplikacion privat Android për mbledhjet mes ortakëve: regjistron dhe transkripton në telefon, ju lë të rendisni çdo ide sipas peshës — e rëndësishme, parimore, ide për provë — dhe eksporton një raport të pastër drejt e në bibliotekën tuaj CartaColibri.
+
+**[Shkarko APK-në](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Kodi burimor](https://github.com/chiuta/MINDSTORM)
+
+## Çfarë bën
+
+- **Ju flisni, ajo shkruan** — Njohja e të folurit pa internet e kthen bisedën në tekst ndërsa ndodh, edhe me ekranin e fikur.
+- **Fjalët janë procesverbali** — Zëri fshihet pas transkriptimit, përveç nëse zgjidhni ta ruani. Ç'u tha mbetet tekst.
+- **Rendit sipas rëndësisë** — Shënoni idetë si të rëndësishme, parimore ose për provë; etiketoni vendimet, veprimet, pyetjet dhe rreziqet — me prekje ose me zë.
+- **Kush çfarë tha** — Shtoni pjesëmarrësit dhe prekni kush flet; shikoni shënimet sipas folësit, rëndësisë ose llojit.
+- **Drejt e në CartaColibri** — Një raport Markdown me etiketa dhe skedari i importit që lexon CartaColibri: mbledhjet tuaja bëhen dokumente të kërkueshme dhe të citueshme.
+- **Private dhe e hapur** — Pa llogari, pa re, pa reklama, pa gjurmim. Licencë MIT, shkruar nga e para.
+
+## Si funksionon
+
+1. Krijoni një mbledhje, shtoni pjesëmarrësit dhe konfirmoni që e dinë se biseda regjistrohet.
+2. Shtypni Regjistro. Prekni emrin e folësit ndërsa biseda vazhdon; shënoni çka ka rëndësi.
+3. Eksportoni raportin: ndajeni ose ruajeni në një dosje të sinkronizuar me CartaColibri.
+
+## 27 gjuhë
+
+E gjithë ndërfaqja, kjo faqe dhe dokumentacioni ekzistojnë në 27 gjuhë. Transkriptimi drejtpërdrejt pa internet kërkon një model të folurit: gati për rumanishten, anglishten, frëngjishten, italishten, spanjishten, portugalishten, gjermanishten, rusishten, ukrainasen, turqishten, çekishten dhe polonishten; për gjuhët e tjera përdorni njohësin e telefonit, importoni një model ose shkruani shënimet.
+
+## Privatësia
+
+Gjithçka mbetet në telefon. Rrjeti përdoret vetëm për shkarkimin opsional të një modeli të folurit. Ju zgjidhni kur dhe ku të eksportoni.
+
+## Clean-room
+
+MINDSTORM u shkrua nga e para sipas përshkrimeve publike të formateve dhe API-ve. Nuk përmban kod, tekste a të dhëna nga aplikacione të tjera shënimesh a regjistrimi.
+
+*Përkthimet jashtë tetë gjuhëve bazë (ro, en, fr, it, es, pt, de, hu) janë automatike dhe ende nuk i kanë parë folës amtarë. Korrigjimet janë të mirëpritura.*
+
+---
+Licencë MIT · Alexio · trom.tf
+
+</div>

@@ -1,0 +1,45 @@
+# MINDSTORM
+
+> Parli. Scrive. Ordini le idee. Conservi le parole.
+
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+
+<div>
+
+MINDSTORM è un'app Android privata per le riunioni tra soci: registra e trascrive sul telefono, ti lascia ordinare ogni idea per quanto conta — importante, di principio, da provare — ed esporta un rapporto pulito direttamente nella tua biblioteca CartaColibri.
+
+**[Scarica l'APK](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Codice sorgente](https://github.com/chiuta/MINDSTORM)
+
+## Cosa fa
+
+- **Parli, scrive** — Il riconoscimento vocale offline trasforma la discussione in testo mentre avviene, anche a schermo spento.
+- **Le parole sono il documento** — L'audio viene eliminato dopo la trascrizione, salvo che tu scelga di conservarlo. Ciò che è stato detto resta testo.
+- **Ordina per ciò che conta** — Segna le idee come importanti, di principio o da provare; etichetta decisioni, azioni, domande e rischi — con il tocco o con la voce.
+- **Chi ha detto cosa** — Aggiungi i partecipanti e tocca chi parla; vedi le note per interlocutore, per importanza o per tipo.
+- **Direttamente in CartaColibri** — Un rapporto Markdown con etichette, più il file di importazione che CartaColibri legge: le riunioni diventano documenti ricercabili e citabili.
+- **Privata e aperta** — Nessun account, nessun cloud, nessuna pubblicità, nessun tracciamento. Licenza MIT, scritta da zero.
+
+## Come funziona
+
+1. Crea una riunione, aggiungi i partecipanti, conferma che sanno che la discussione è registrata.
+2. Premi Registra. Tocca il nome di chi parla mentre la discussione si sposta; segna ciò che conta.
+3. Esporta il rapporto: condividilo o salvalo in una cartella sincronizzata con CartaColibri.
+
+## 27 lingue
+
+Tutta l'interfaccia, questa pagina e la documentazione esistono in 27 lingue. La trascrizione offline in diretta richiede un modello vocale: pronto per rumeno, inglese, francese, italiano, spagnolo, portoghese, tedesco, russo, ucraino, turco, ceco e polacco; per le altre lingue usa il riconoscimento del telefono, importa un modello o scrivi le note.
+
+## Riservatezza
+
+Tutto resta sul telefono. L'unico uso della rete è il download facoltativo di un modello vocale. Scegli tu quando esportare e dove.
+
+## Clean-room
+
+MINDSTORM è stata scritta da zero a partire da descrizioni pubbliche di formati e API. Non contiene codice, testi o dati di altre app di appunti o di registrazione.
+
+*Le traduzioni oltre le otto principali (ro, en, fr, it, es, pt, de, hu) sono automatiche e non ancora riviste da madrelingua. Le correzioni sono benvenute.*
+
+---
+Licenza MIT · Alexio · trom.tf
+
+</div>

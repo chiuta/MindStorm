@@ -1,0 +1,45 @@
+# MINDSTORM
+
+> Mówisz. Ona pisze. Porządkujesz pomysły. Zachowujesz słowa.
+
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · **Polski** · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+
+<div>
+
+MINDSTORM to prywatna aplikacja na Androida do spotkań wspólników: nagrywa i przepisuje w telefonie, pozwala uporządkować każdy pomysł według wagi — ważne, zasadnicze, do wypróbowania — i eksportuje czysty raport prosto do Twojej biblioteki CartaColibri.
+
+**[Pobierz APK](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Kod źródłowy](https://github.com/chiuta/MINDSTORM)
+
+## Co robi
+
+- **Mówisz, ona pisze** — Rozpoznawanie mowy offline zamienia rozmowę w tekst na bieżąco, nawet przy wyłączonym ekranie.
+- **Słowa są protokołem** — Dźwięk jest usuwany po transkrypcji, chyba że zdecydujesz go zachować. Co powiedziano, zostaje jako tekst.
+- **Porządek według wagi** — Oznaczaj pomysły jako ważne, zasadnicze lub do wypróbowania; etykietuj decyzje, zadania, pytania i ryzyka — dotykiem lub głosem.
+- **Kto co powiedział** — Dodaj uczestników i dotknij tego, kto mówi; przeglądaj notatki według mówcy, ważności lub rodzaju.
+- **Prosto do CartaColibri** — Raport w Markdownie z etykietami oraz plik importu, który czyta CartaColibri: spotkania stają się dokumentami do przeszukiwania i cytowania.
+- **Prywatna i otwarta** — Bez konta, bez chmury, bez reklam, bez śledzenia. Licencja MIT, napisana od zera.
+
+## Jak to działa
+
+1. Utwórz spotkanie, dodaj uczestników i potwierdź, że wiedzą o nagrywaniu.
+2. Naciśnij Nagrywaj. Dotykaj nazwiska mówiącego, gdy rozmowa się przesuwa; oznaczaj to, co ważne.
+3. Wyeksportuj raport: udostępnij go albo zapisz w folderze synchronizowanym z CartaColibri.
+
+## 27 języków
+
+Cały interfejs, ta strona i dokumentacja istnieją w 27 językach. Transkrypcja na żywo offline wymaga modelu mowy: gotowy dla rumuńskiego, angielskiego, francuskiego, włoskiego, hiszpańskiego, portugalskiego, niemieckiego, rosyjskiego, ukraińskiego, tureckiego, czeskiego i polskiego; dla innych języków użyj rozpoznawania telefonu, zaimportuj model lub pisz notatki.
+
+## Prywatność
+
+Wszystko zostaje w telefonie. Sieć służy tylko do opcjonalnego pobrania modelu mowy. Ty wybierasz, kiedy i gdzie eksportować.
+
+## Clean-room
+
+MINDSTORM napisano od zera na podstawie publicznych opisów formatów i API. Nie zawiera kodu, tekstów ani danych z innych aplikacji do notatek lub nagrywania.
+
+*Tłumaczenia poza ośmioma językami podstawowymi (ro, en, fr, it, es, pt, de, hu) są maszynowe i nie sprawdzili ich jeszcze rodzimi użytkownicy. Poprawki mile widziane.*
+
+---
+Licencja MIT · Alexio · trom.tf
+
+</div>

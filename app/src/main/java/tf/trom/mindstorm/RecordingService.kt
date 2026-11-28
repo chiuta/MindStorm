@@ -1,0 +1,360 @@
+package tf.trom.mindstorm
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.content.pm.ServiceInfo
+import android.graphics.drawable.Icon
+import android.media.AudioFormat
+import android.media.AudioRecord
+import android.media.MediaRecorder
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.SystemClock
+import androidx.core.content.ContextCompat
+import org.json.JSONObject
+import org.vosk.Model
+import org.vosk.Recognizer
+import tf.trom.mindstorm.core.WavReader
+import tf.trom.mindstorm.core.WavWriter
+import java.io.File
+
+/**
+ * Înregistrare în prim-plan (merge cu ecranul stins). Trei motoare:
+ *  - "vosk": microfon -> Vosk offline, text în direct; audio-ul se păstrează doar dacă ai cerut;
+ *  - "system": recunoscătorul vocal al telefonului (ideal pe dispozitiv), fără audio salvat;
+ *  - "record": doar înregistrează (WAV), transcrierea se face mai târziu, tot offline.
+ */
+class RecordingService : Service() {
+    @Volatile private var running = false
+    private var worker: Thread? = null
+    private var system: SystemStt? = null
+    private val main = Handler(Looper.getMainLooper())
+    private var sessionId = ""
+    private var baseMs = 0L
+    private var t0 = 0L
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        Repo.init(this)
+        when (intent?.action) {
+            ACTION_START -> begin(intent.getStringExtra(EXTRA_SESSION).orEmpty())
+            ACTION_STOP -> finish()
+            else -> stopSelf()
+        }
+        return START_NOT_STICKY
+    }
+
+    private fun begin(id: String) {
+        // startForeground trebuie apelat repede după startForegroundService, chiar dacă renunțăm apoi.
+        startForeground(NOTIF_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+        val session = Repo.load(id)
+        if (running || session == null) {
+            if (!running) stopSelf()
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            fail("err_no_perm")
+            return
+        }
+        val engine = Repo.prefs.engine
+        val model: File? = if (engine == "vosk") Models.installed(this, session.lang) else null
+        if (engine == "vosk" && model == null) {
+            fail("err_no_model")
+            return
+        }
+        sessionId = id
+        baseMs = session.recordedMs
+        t0 = SystemClock.elapsedRealtime()
+        running = true
+        Rec.update { RecUi(running = true, loading = engine == "vosk", sessionId = id) }
+
+        if (engine == "system") startSystem(session.lang) else startAudio(session.lang, engine == "vosk", model)
+    }
+
+    private fun fail(errKey: String) {
+        Rec.update { RecUi(error = errKey) }
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    // ---------------------------------------------------------------- recunoscătorul sistemului
+
+    private fun startSystem(lang: String) {
+        val stt = SystemStt(
+            this, lang,
+            onPartial = { p -> Rec.update { it.copy(partial = p) } },
+            onFinal = { t ->
+                Rec.update { it.copy(partial = "") }
+                Repo.onUtterance(sessionId, t, baseMs + (SystemClock.elapsedRealtime() - t0))
+            },
+            onFatal = { key -> main.post { running = false; closeSystem(); fail(key) } },
+        )
+        system = stt
+        if (!stt.start()) {
+            running = false
+            fail("err_system")
+            return
+        }
+        Rec.update { it.copy(loading = false) }
+        tick()
+    }
+
+    private fun tick() {
+        if (!running) return
+        Rec.update { it.copy(elapsedMs = SystemClock.elapsedRealtime() - t0) }
+        main.postDelayed({ tick() }, 500)
+    }
+
+    private fun closeSystem() {
+        system?.stop()
+        system = null
+    }
+
+    // ---------------------------------------------------------------- microfon (Vosk / doar audio)
+
+    @SuppressLint("MissingPermission") // permisiunea se verifică în begin()
+    private fun startAudio(lang: String, live: Boolean, modelDir: File?) {
+        val id = sessionId
+        worker = Thread({
+            var wav: WavWriter? = null
+            var rec: AudioRecord? = null
+            var model: Model? = null
+            var recog: Recognizer? = null
+            var wavName: String? = null
+            var errKey: String? = null
+            try {
+                if (live && modelDir != null) {
+                    model = Model(modelDir.absolutePath)
+                    recog = Recognizer(model, RATE.toFloat())
+                }
+                val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+                rec = AudioRecord(
+                    MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
+                    AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 16384),
+                )
+                if (rec.state != AudioRecord.STATE_INITIALIZED) {
+                    errKey = "err_mic"
+                } else {
+                    wavName = "audio-${System.currentTimeMillis()}.wav"
+                    wav = WavWriter(File(Repo.audioDir(id), wavName), RATE)
+                    t0 = SystemClock.elapsedRealtime()
+                    rec.startRecording()
+                    Rec.update { it.copy(loading = false) }
+                    val buf = ShortArray(4096)
+                    while (running) {
+                        val n = rec.read(buf, 0, buf.size)
+                        if (n < 0) {
+                            errKey = "err_mic"
+                            break
+                        }
+                        if (n == 0) continue
+                        wav.write(buf, n)
+                        val el = SystemClock.elapsedRealtime() - t0
+                        if (recog != null) {
+                            if (recog.acceptWaveForm(buf, n)) {
+                                val text = JSONObject(recog.result).optString("text")
+                                Rec.update { it.copy(partial = "", elapsedMs = el) }
+                                if (text.isNotBlank()) Repo.onUtterance(id, text, baseMs + el)
+                            } else {
+                                val p = JSONObject(recog.partialResult).optString("partial")
+                                Rec.update { it.copy(partial = p, elapsedMs = el) }
+                            }
+                        } else {
+                            Rec.update { it.copy(elapsedMs = el) }
+                        }
+                    }
+                    rec.stop()
+                    if (recog != null) {
+                        val text = JSONObject(recog.finalResult).optString("text")
+                        if (text.isNotBlank()) Repo.onUtterance(id, text, baseMs + (SystemClock.elapsedRealtime() - t0))
+                    }
+                }
+            } catch (e: Throwable) {
+                errKey = errKey ?: if (model == null && live) "err_no_model" else "err_mic"
+            } finally {
+                runCatching { rec?.release() }
+                runCatching { recog?.close() }
+                runCatching { model?.close() }
+                runCatching { wav?.close() }
+            }
+            val total = SystemClock.elapsedRealtime() - t0
+            applyRetention(id, wavName, live, total, errKey == null)
+            main.post { endService(errKey) }
+        }, "mindstorm-audio")
+        worker?.start()
+    }
+
+    /** Textul rămâne; audio-ul se șterge sau se păstrează după setare. */
+    private fun applyRetention(id: String, wavName: String?, live: Boolean, totalMs: Long, ok: Boolean) {
+        val keep = Repo.prefs.keepAudio
+        val file = wavName?.let { File(Repo.audioDir(id), it) }
+        val exists = file != null && file.exists() && file.length() > WavWriter.HEADER
+        if (!exists) file?.delete()
+        val dur = if (ok || totalMs > 0) totalMs.coerceAtLeast(0) else 0
+        Repo.updateById(id) { s ->
+            var next = s.copy(recordedMs = s.recordedMs + dur)
+            if (exists && wavName != null) {
+                next = when {
+                    !live -> next.copy(pendingAudio = next.pendingAudio + wavName)
+                    keep == "never" -> { file?.delete(); next }
+                    else -> next.copy(audioFiles = next.audioFiles + wavName)
+                }
+            }
+            next
+        }
+    }
+
+    // ---------------------------------------------------------------- oprire
+
+    private fun finish() {
+        if (!running) {
+            stopSelf()
+            return
+        }
+        running = false
+        if (system != null) {
+            val total = SystemClock.elapsedRealtime() - t0
+            closeSystem()
+            applyRetention(sessionId, null, true, total, true)
+            endService(null)
+        }
+        // pentru motoarele cu microfon, firul de lucru termină singur și apelează endService
+    }
+
+    private fun endService(errKey: String?) {
+        running = false
+        Rec.update { RecUi(error = errKey) }
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    override fun onDestroy() {
+        running = false
+        closeSystem()
+        super.onDestroy()
+    }
+
+    // ---------------------------------------------------------------- notificare
+
+    private fun notification(): Notification {
+        val nm = getSystemService(NotificationManager::class.java)
+        if (nm.getNotificationChannel(CHANNEL) == null) {
+            nm.createNotificationChannel(NotificationChannel(CHANNEL, "MINDSTORM", NotificationManager.IMPORTANCE_LOW))
+        }
+        val open = PendingIntent.getActivity(
+            this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE,
+        )
+        val stop = PendingIntent.getService(
+            this, 1, Intent(this, RecordingService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE,
+        )
+        return Notification.Builder(this, CHANNEL)
+            .setContentTitle(I18n.t("notif_title"))
+            .setContentText(I18n.t("notif_text"))
+            .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+            .setContentIntent(open)
+            .setOngoing(true)
+            .addAction(
+                Notification.Action.Builder(
+                    Icon.createWithResource(this, android.R.drawable.ic_media_pause), I18n.t("rec_stop"), stop,
+                ).build(),
+            )
+            .build()
+    }
+
+    companion object {
+        const val ACTION_START = "tf.trom.mindstorm.START"
+        const val ACTION_STOP = "tf.trom.mindstorm.STOP"
+        const val EXTRA_SESSION = "session"
+        private const val CHANNEL = "recording"
+        private const val NOTIF_ID = 17
+        private const val RATE = 16000
+
+        fun start(ctx: Context, sessionId: String) {
+            ctx.startForegroundService(
+                Intent(ctx, RecordingService::class.java).setAction(ACTION_START).putExtra(EXTRA_SESSION, sessionId),
+            )
+        }
+
+        fun stop(ctx: Context) {
+            ctx.startService(Intent(ctx, RecordingService::class.java).setAction(ACTION_STOP))
+        }
+    }
+}
+
+/** Transcrie mai târziu înregistrările în așteptare (WAV), offline, cu modelul Vosk al limbii ședinței. */
+object Transcriber {
+    fun run(ctx: Context, sessionId: String) {
+        val app = ctx.applicationContext
+        Repo.init(app)
+        if (Rec.ui.value.transcribing) return
+        val s = Repo.load(sessionId) ?: return
+        val model = Models.installed(app, s.lang)
+        if (model == null) {
+            Rec.update { it.copy(error = "err_no_model") }
+            return
+        }
+        Rec.update { it.copy(transcribing = true, progress = 0, error = null) }
+        Thread({
+            var err: String? = null
+            try {
+                val m = Model(model.absolutePath)
+                try {
+                    for (name in s.pendingAudio) {
+                        val f = File(Repo.audioDir(sessionId), name)
+                        if (!f.exists()) {
+                            Repo.updateById(sessionId) { it.copy(pendingAudio = it.pendingAudio - name) }
+                            continue
+                        }
+                        transcribeFile(m, f, sessionId)
+                        val keep = Repo.prefs.keepAudio
+                        if (keep == "never") f.delete()
+                        Repo.updateById(sessionId) {
+                            it.copy(
+                                pendingAudio = it.pendingAudio - name,
+                                audioFiles = if (keep == "never") it.audioFiles else it.audioFiles + name,
+                            )
+                        }
+                    }
+                } finally {
+                    m.close()
+                }
+            } catch (e: Throwable) {
+                err = "err_no_model"
+            }
+            Rec.update { it.copy(transcribing = false, progress = 100, error = err) }
+        }, "mindstorm-transcribe").start()
+    }
+
+    private fun transcribeFile(m: Model, f: File, sessionId: String) {
+        Recognizer(m, 16000f).use { r ->
+            WavReader(f).use { w ->
+                val buf = ShortArray(4096)
+                var pos = 0L
+                val total = w.totalSamples.coerceAtLeast(1)
+                while (true) {
+                    val n = w.read(buf)
+                    if (n <= 0) break
+                    pos += n
+                    if (r.acceptWaveForm(buf, n)) {
+                        val t = JSONObject(r.result).optString("text")
+                        if (t.isNotBlank()) Repo.onUtterance(sessionId, t, pos * 1000 / 16000)
+                    }
+                    Rec.update { it.copy(progress = (pos * 100 / total).toInt().coerceIn(0, 99)) }
+                }
+                val t = JSONObject(r.finalResult).optString("text")
+                if (t.isNotBlank()) Repo.onUtterance(sessionId, t, pos * 1000 / 16000)
+            }
+        }
+    }
+}

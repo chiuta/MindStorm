@@ -1,0 +1,45 @@
+# MINDSTORM
+
+> Vi parolas. Ĝi skribas. Vi ordigas la ideojn. La vortoj restas.
+
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · **Esperanto** · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+
+<div>
+
+MINDSTORM estas privata Android-aplikaĵo por kunsidoj inter partneroj: ĝi registras kaj transskribas en la telefono, lasas vin ordigi ĉiun ideon laŭ pezo — grava, principa, ideo por provo — kaj eksportas puran raporton rekte en vian bibliotekon CartaColibri.
+
+**[Elŝuti la APK-on](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Fontkodo](https://github.com/chiuta/MINDSTORM)
+
+## Kion ĝi faras
+
+- **Vi parolas, ĝi skribas** — Senreta parolrekono ŝanĝas la diskuton en tekston dum ĝi okazas, eĉ kun elŝaltita ekrano.
+- **La vortoj estas la protokolo** — La sono estas forigata post transskribo, krom se vi elektas konservi ĝin. Kio estis dirita restas kiel teksto.
+- **Ordigo laŭ graveco** — Markuru ideojn kiel gravajn, principajn aŭ por provo; etikedu decidojn, taskojn, demandojn kaj riskojn — per tuŝo aŭ voĉo.
+- **Kiu kion diris** — Aldonu partoprenantojn kaj tuŝu kiu parolas; rigardu la notojn laŭ parolanto, graveco aŭ speco.
+- **Rekte en CartaColibri** — Markdown-raporto kun etikedoj kaj importa dosiero, kiun CartaColibri legas: viaj kunsidoj fariĝas serĉeblaj, citeblaj dokumentoj.
+- **Privata kaj malferma** — Sen konto, sen nubo, sen reklamoj, sen spurado. MIT-licenco, verkita de nulo.
+
+## Kiel ĝi funkcias
+
+1. Kreu kunsidon, aldonu partoprenantojn kaj konfirmu, ke ili scias pri la registrado.
+2. Premu Registri. Tuŝu la nomon de la parolanto dum la konversacio; markuru la gravan.
+3. Eksportu la raporton: kunhavigu ĝin aŭ konservu en dosierujo sinkronigata kun CartaColibri.
+
+## 27 lingvoj
+
+La tuta interfaco, ĉi tiu paĝo kaj la dokumentaro ekzistas en 27 lingvoj. Rekta senreta transskribo bezonas parolmodelon: preta por la rumana, angla, franca, itala, hispana, portugala, germana, rusa, ukraina, turka, ĉeĥa kaj pola; por aliaj lingvoj uzu la rekonilon de la telefono, importu modelon aŭ tajpu notojn.
+
+## Privateco
+
+Ĉio restas en la telefono. La reto estas uzata nur por la nedeviga elŝuto de parolmodelo. Vi decidas kiam kaj kien eksporti.
+
+## Clean-room
+
+MINDSTORM estis verkita de nulo laŭ publikaj priskriboj de formatoj kaj API-oj. Ĝi ne enhavas kodon, tekstojn aŭ datumojn el aliaj aplikaĵoj por notoj aŭ registrado.
+
+*Tradukoj ekster la ok bazaj lingvoj (ro, en, fr, it, es, pt, de, hu) estas maŝinaj kaj ankoraŭ ne kontrolitaj de denaskaj parolantoj. Korektoj estas bonvenaj.*
+
+---
+MIT-licenco · Alexio · trom.tf
+
+</div>

@@ -1,0 +1,45 @@
+# MINDSTORM
+
+> Hovoríte. Píše. Triedite nápady. Zachováte slová.
+
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · **Slovenčina** · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+
+<div>
+
+MINDSTORM je súkromná aplikácia pre Android na rokovania medzi spoločníkmi: nahráva a prepisuje v telefóne, nechá vás roztriediť každý nápad podľa významu — dôležité, zásadné, na vyskúšanie — a exportuje čistú správu priamo do vašej knižnice CartaColibri.
+
+**[Stiahnuť APK](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Zdrojový kód](https://github.com/chiuta/MINDSTORM)
+
+## Čo robí
+
+- **Hovoríte, ona píše** — Rozpoznávanie reči offline mení rozhovor na text, keď prebieha, aj pri vypnutej obrazovke.
+- **Slová sú záznam** — Zvuk sa po prepise zmaže, pokiaľ sa ho nerozhodnete ponechať. Čo odznelo, zostane ako text.
+- **Triedenie podľa významu** — Označte nápady ako dôležité, zásadné alebo na vyskúšanie; označte rozhodnutia, úlohy, otázky a riziká — dotykom alebo hlasom.
+- **Kto čo povedal** — Pridajte účastníkov a ťuknite na toho, kto hovorí; poznámky zobrazte podľa rečníka, dôležitosti alebo druhu.
+- **Priamo do CartaColibri** — Správa v Markdowne so štítkami a importný súbor, ktorý číta CartaColibri: z rokovaní sa stanú dokumenty, v ktorých sa dá hľadať a ktoré sa dajú citovať.
+- **Súkromná a otvorená** — Bez účtu, bez cloudu, bez reklám, bez sledovania. Licencia MIT, napísané od nuly.
+
+## Ako to funguje
+
+1. Vytvorte rokovanie, pridajte účastníkov a potvrďte, že o nahrávaní vedia.
+2. Stlačte Nahrávať. Ťukajte na meno hovoriaceho, ako sa rozhovor posúva; označujte dôležité.
+3. Exportujte správu: zdieľajte ju alebo ju uložte do priečinka synchronizovaného s CartaColibri.
+
+## 27 jazykov
+
+Celé rozhranie, táto stránka aj dokumentácia existujú v 27 jazykoch. Živý prepis offline potrebuje rečový model: hotový pre rumunčinu, angličtinu, francúzštinu, taliančinu, španielčinu, portugalčinu, nemčinu, ruštinu, ukrajinčinu, turečtinu, češtinu a poľštinu; pre iné jazyky použite rozpoznávač telefónu, importujte model alebo píšte poznámky.
+
+## Súkromie
+
+Všetko zostáva v telefóne. Sieť sa používa len na nepovinné stiahnutie rečového modelu. Vy rozhodujete, kedy a kam exportovať.
+
+## Clean-room
+
+MINDSTORM bol napísaný od nuly podľa verejných opisov formátov a API. Neobsahuje kód, texty ani údaje z iných aplikácií na poznámky alebo nahrávanie.
+
+*Preklady mimo ôsmich základných jazykov (ro, en, fr, it, es, pt, de, hu) sú strojové a zatiaľ ich nekontrolovali rodení hovoriaci. Opravy vítame.*
+
+---
+Licencia MIT · Alexio · trom.tf
+
+</div>

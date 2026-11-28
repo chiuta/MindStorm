@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">MINDSTORM</string>
+    <style name="Theme.Mindstorm" parent="android:Theme.Material.NoActionBar" />
+    <color name="ic_launcher_background">#5E35B1</color>
+</resources>

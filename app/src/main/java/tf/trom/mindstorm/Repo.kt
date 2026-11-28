@@ -1,0 +1,180 @@
+package tf.trom.mindstorm
+
+import android.content.Context
+import kotlinx.coroutines.flow.MutableStateFlow
+import tf.trom.mindstorm.core.AutoTagger
+import tf.trom.mindstorm.core.Importance
+import tf.trom.mindstorm.core.Kind
+import tf.trom.mindstorm.core.Note
+import tf.trom.mindstorm.core.Participant
+import tf.trom.mindstorm.core.Session
+import tf.trom.mindstorm.core.SessionStore
+import tf.trom.mindstorm.core.Util
+import tf.trom.mindstorm.core.VoiceCommands
+import java.io.File
+
+/** Starea înregistrării, citită de interfață și scrisă de serviciu. */
+data class RecUi(
+    val running: Boolean = false,
+    val loading: Boolean = false,
+    val sessionId: String? = null,
+    val partial: String = "",
+    val elapsedMs: Long = 0,
+    /** Cheie de traducere a unei erori, sau null. */
+    val error: String? = null,
+    val transcribing: Boolean = false,
+    val progress: Int = 0,
+)
+
+object Rec {
+    val ui = MutableStateFlow(RecUi())
+
+    fun update(f: (RecUi) -> RecUi) {
+        ui.value = f(ui.value)
+    }
+}
+
+/** Singurul loc care citește/scrie ședințe; sigur pentru fire (serviciul scrie din alt fir). */
+object Repo {
+    private lateinit var store: SessionStore
+    lateinit var prefs: Prefs
+        private set
+
+    val sessions = MutableStateFlow<List<Session>>(emptyList())
+    val current = MutableStateFlow<Session?>(null)
+
+    /** Participantul care vorbește acum (atribuit notelor noi). */
+    val speaker = MutableStateFlow<String?>(null)
+
+    @Synchronized
+    fun init(ctx: Context) {
+        if (::store.isInitialized) return
+        val app = ctx.applicationContext
+        store = SessionStore(File(app.filesDir, "sessions"))
+        prefs = Prefs(app)
+        sessions.value = store.list()
+        purgeOldAudio()
+    }
+
+    fun audioDir(id: String): File = store.dir(id).apply { mkdirs() }
+
+    @Synchronized
+    fun load(id: String): Session? = if (current.value?.id == id) current.value else store.load(id)
+
+    fun open(id: String) {
+        current.value = store.load(id)
+        speaker.value = null
+    }
+
+    fun close() {
+        current.value = null
+    }
+
+    @Synchronized
+    fun create(title: String, place: String, names: List<String>, lang: String, consent: Boolean): Session {
+        val s = Session(
+            id = Util.newId(), title = Util.cleanName(title).ifEmpty { Util.isoDate(System.currentTimeMillis()) },
+            place = Util.cleanName(place), createdAt = System.currentTimeMillis(), lang = lang,
+            participants = names.map { Participant(Util.newId(), it) }, consent = consent,
+        )
+        store.save(s)
+        sessions.value = store.list()
+        return s
+    }
+
+    @Synchronized
+    fun delete(id: String) {
+        store.delete(id)
+        if (current.value?.id == id) current.value = null
+        sessions.value = store.list()
+    }
+
+    /** Aplică o modificare ședinței [id] și o scrie pe disc. */
+    @Synchronized
+    fun updateById(id: String, f: (Session) -> Session) {
+        val base = (if (current.value?.id == id) current.value else store.load(id)) ?: return
+        val next = f(base)
+        store.save(next)
+        if (current.value?.id == id) current.value = next
+        sessions.value = store.list()
+    }
+
+    fun update(f: (Session) -> Session) {
+        current.value?.id?.let { updateById(it, f) }
+    }
+
+    fun updateNote(noteId: String, f: (Note) -> Note) =
+        update { s -> s.copy(notes = s.notes.map { if (it.id == noteId) f(it) else it }) }
+
+    fun deleteNote(noteId: String) = update { s -> s.copy(notes = s.notes.filterNot { it.id == noteId }) }
+
+    fun addParticipant(name: String) {
+        val n = Util.cleanName(name)
+        if (n.isEmpty()) return
+        update { s ->
+            if (s.participants.any { Util.fold(it.name) == Util.fold(n) }) s
+            else s.copy(participants = s.participants + Participant(Util.newId(), n))
+        }
+    }
+
+    /**
+     * O replică nouă (vorbită sau tastată): aplică comenzile vocale, apoi clasarea automată și
+     * o adaugă ca notă a vorbitorului curent.
+     */
+    fun onUtterance(sessionId: String, raw: String, atMs: Long, source: String = "voice") {
+        val s = load(sessionId) ?: return
+        var text = raw.trim()
+        if (text.isEmpty()) return
+        var imp = Importance.NONE
+        var kind = Kind.NOTE
+        var explicit = false
+        if (prefs.voiceCommands && source == "voice") {
+            val r = VoiceCommands.parse(text, s.lang)
+            if (r.isCommand) {
+                if (r.forPrevious) {
+                    updateById(sessionId) { ses ->
+                        val last = ses.notes.maxByOrNull { it.createdAt }
+                        if (last == null) ses else ses.copy(notes = ses.notes.map {
+                            if (it.id == last.id) it.copy(importance = r.importance ?: it.importance, kind = r.kind ?: it.kind) else it
+                        })
+                    }
+                    return
+                }
+                imp = r.importance ?: Importance.NONE
+                kind = r.kind ?: Kind.NOTE
+                text = r.text
+                explicit = true
+            }
+        }
+        if (!explicit && prefs.autoTag) {
+            val g = AutoTagger.suggest(text, s.lang)
+            imp = g.importance
+            kind = g.kind
+        }
+        val sp = speaker.value?.takeIf { id -> s.participants.any { it.id == id } }
+        val note = Note(
+            id = Util.newId(), atMs = atMs, text = text, speakerId = sp, importance = imp, kind = kind,
+            createdAt = System.currentTimeMillis(), source = source,
+        )
+        updateById(sessionId) { it.copy(notes = it.notes + note) }
+    }
+
+    /** Momentul curent al ședinței, pentru note tastate. */
+    fun nowMs(sessionId: String): Long {
+        val base = load(sessionId)?.recordedMs ?: 0L
+        val r = Rec.ui.value
+        return if (r.running && r.sessionId == sessionId) base + r.elapsedMs else base
+    }
+
+    /** Audio păstrat „7 zile": șterge fișierele mai vechi la pornirea aplicației. */
+    private fun purgeOldAudio() {
+        if (prefs.keepAudio != "week") return
+        val limit = System.currentTimeMillis() - 7L * 24 * 3600 * 1000
+        for (s in sessions.value) {
+            val old = s.audioFiles.filter { File(store.dir(s.id), it).let { f -> f.exists() && f.lastModified() < limit } }
+            if (old.isEmpty()) continue
+            old.forEach { File(store.dir(s.id), it).delete() }
+            updateById(s.id) { it.copy(audioFiles = it.audioFiles - old.toSet()) }
+        }
+    }
+}

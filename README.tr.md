@@ -1,0 +1,45 @@
+# MINDSTORM
+
+> Siz konuşursunuz. O yazar. Fikirleri sıralarsınız. Sözleri saklarsınız.
+
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · **Türkçe** · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+
+<div>
+
+MINDSTORM, ortaklar arasındaki toplantılar için özel bir Android uygulamasıdır: telefonda kaydeder ve yazıya döker, her fikri önemine göre — önemli, ilkesel, denenecek fikir — sıralamanıza izin verir ve temiz bir raporu doğrudan CartaColibri kitaplığınıza aktarır.
+
+**[APK'yı indir](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Kaynak kodu](https://github.com/chiuta/MINDSTORM)
+
+## Ne yapar
+
+- **Siz konuşun, o yazsın** — Çevrimdışı konuşma tanıma, ekran kapalıyken bile görüşmeyi gerçekleştiği anda metne çevirir.
+- **Sözler kayıttır** — Saklamayı seçmediğiniz sürece ses, yazıya döküldükten sonra silinir. Söylenenler metin olarak kalır.
+- **Önemine göre sırala** — Fikirleri önemli, ilkesel veya denenecek olarak işaretleyin; kararları, görevleri, soruları ve riskleri etiketleyin — dokunarak ya da sesle.
+- **Kim ne dedi** — Katılımcıları ekleyin ve konuşana dokunun; notları konuşmacıya, öneme veya türe göre görün.
+- **Doğrudan CartaColibri'ye** — Etiketli bir Markdown raporu ve CartaColibri'nin okuduğu içe aktarma dosyası: toplantılarınız aranabilir, alıntılanabilir belgelere dönüşür.
+- **Özel ve açık** — Hesap yok, bulut yok, reklam yok, izleme yok. MIT lisansı, sıfırdan yazıldı.
+
+## Nasıl çalışır
+
+1. Bir toplantı oluşturun, katılımcıları ekleyin ve kayıttan haberdar olduklarını onaylayın.
+2. Kaydet'e basın. Görüşme ilerledikçe konuşanın adına dokunun; önemli olanı işaretleyin.
+3. Raporu dışa aktarın: paylaşın veya CartaColibri ile eşitlenen bir klasöre kaydedin.
+
+## 27 dil
+
+Arayüzün tamamı, bu sayfa ve belgeler 27 dilde bulunur. Canlı çevrimdışı döküm bir konuşma modeli ister: Rumence, İngilizce, Fransızca, İtalyanca, İspanyolca, Portekizce, Almanca, Rusça, Ukraynaca, Türkçe, Çekçe ve Lehçe için hazırdır; diğer diller için telefonun tanıyıcısını kullanın, bir model içe aktarın veya notlarınızı yazın.
+
+## Gizlilik
+
+Her şey telefonda kalır. Ağ yalnızca isteğe bağlı konuşma modeli indirmek için kullanılır. Ne zaman ve nereye aktaracağınızı siz seçersiniz.
+
+## Clean-room
+
+MINDSTORM, biçimlerin ve API'lerin herkese açık tanımlarından sıfırdan yazıldı. Başka not alma veya kayıt uygulamalarından kod, metin ya da veri içermez.
+
+*Sekiz temel dil (ro, en, fr, it, es, pt, de, hu) dışındaki çeviriler makine çevirisidir ve henüz anadili konuşanlarca gözden geçirilmemiştir. Düzeltmeler memnuniyetle karşılanır.*
+
+---
+MIT lisansı · Alexio · trom.tf
+
+</div>

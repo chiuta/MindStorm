@@ -1,0 +1,41 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: i18n check and generated files up to date
+        run: |
+          node tools/build-i18n.mjs
+          git diff --exit-code -- README*.md docs app/src/main/assets
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Unit tests
+        run: gradle --no-daemon testDebugUnitTest
+      - name: Release APK
+        run: gradle --no-daemon assembleRelease
+      - name: Name APK
+        run: cp app/build/outputs/apk/release/app-release.apk MINDSTORM.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: MINDSTORM-apk, path: MINDSTORM.apk }
+      - name: Publish release
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          gh release view "v$V" >/dev/null 2>&1 \
+            && gh release upload "v$V" MINDSTORM.apk --clobber \
+            || gh release create "v$V" MINDSTORM.apk --title "MINDSTORM $V" --notes-file CHANGELOG.md
