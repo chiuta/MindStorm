@@ -133,7 +133,14 @@ object Repo {
      * O replică nouă (vorbită sau tastată): aplică comenzile vocale, apoi clasarea automată și
      * o adaugă ca notă a vorbitorului curent.
      */
-    fun onUtterance(sessionId: String, raw: String, atMs: Long, source: String = "voice") {
+    private class Mark(
+        val session: String, val noteId: String, val oldImp: Importance, val oldKind: Kind,
+        val imp: Importance?, val kind: Kind?, val at: Long,
+    )
+
+    @Volatile private var mark: Mark? = null
+
+    fun onUtterance(sessionId: String, raw: String, atMs: Long, source: String = "voice", useSpeaker: Boolean = true) {
         val s = load(sessionId) ?: return
         var text = raw.trim()
         if (text.isEmpty()) return
@@ -144,8 +151,13 @@ object Repo {
             val r = VoiceCommands.parse(text, s.lang)
             if (r.isCommand) {
                 if (r.forPrevious) {
+                    // „important" singur: se aplică notei dinainte, dar dacă urmează o frază în 4 s,
+                    // se mută pe ea (pauza dintre comandă și frază nu schimbă înțelesul).
+                    val last = s.notes.maxByOrNull { it.createdAt }
+                    if (last != null) {
+                        mark = Mark(sessionId, last.id, last.importance, last.kind, r.importance, r.kind, System.currentTimeMillis())
+                    }
                     updateById(sessionId) { ses ->
-                        val last = ses.notes.maxByOrNull { it.createdAt }
                         if (last == null) ses else ses.copy(notes = ses.notes.map {
                             if (it.id == last.id) it.copy(importance = r.importance ?: it.importance, kind = r.kind ?: it.kind) else it
                         })
@@ -158,12 +170,22 @@ object Repo {
                 explicit = true
             }
         }
+        val pm = mark
+        mark = null
+        if (pm != null && pm.session == sessionId && !explicit && source == "voice" && System.currentTimeMillis() - pm.at <= 4000) {
+            updateById(sessionId) { ses ->
+                ses.copy(notes = ses.notes.map { if (it.id == pm.noteId) it.copy(importance = pm.oldImp, kind = pm.oldKind) else it })
+            }
+            imp = pm.imp ?: imp
+            kind = pm.kind ?: kind
+            explicit = true
+        }
         if (!explicit && prefs.autoTag) {
             val g = AutoTagger.suggest(text, s.lang)
             imp = g.importance
             kind = g.kind
         }
-        val sp = speaker.value?.takeIf { id -> s.participants.any { it.id == id } }
+        val sp = if (useSpeaker) speaker.value?.takeIf { id -> s.participants.any { it.id == id } } else null
         val note = Note(
             id = Util.newId(), atMs = atMs, text = text, speakerId = sp, importance = imp, kind = kind,
             createdAt = System.currentTimeMillis(), source = source,

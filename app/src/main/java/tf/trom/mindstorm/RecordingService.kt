@@ -551,7 +551,7 @@ object Transcriber {
                     for (i in 0 until maxOf(n, 0)) {
                         val t = WhisperLib.segmentText(ctx, i).trim()
                         if (t.isEmpty() || noise.matches(t)) continue
-                        Repo.onUtterance(sessionId, t, offsetMs + pos * 1000 / 16000 + WhisperLib.segmentStart(ctx, i) * 10)
+                        Repo.onUtterance(sessionId, t, offsetMs + pos * 1000 / 16000 + WhisperLib.segmentStart(ctx, i) * 10, useSpeaker = false)
                     }
                 }
                 pos += fill
@@ -573,12 +573,12 @@ object Transcriber {
                     pos += n
                     if (r.acceptWaveForm(buf, n)) {
                         val t = JSONObject(r.result).optString("text")
-                        if (t.isNotBlank()) Repo.onUtterance(sessionId, t, offsetMs + pos * 1000 / 16000)
+                        if (t.isNotBlank()) Repo.onUtterance(sessionId, t, offsetMs + pos * 1000 / 16000, useSpeaker = false)
                     }
                     Rec.update { it.copy(progress = (pos * 100 / total).toInt().coerceIn(0, 99)) }
                 }
                 val t = JSONObject(r.finalResult).optString("text")
-                if (t.isNotBlank()) Repo.onUtterance(sessionId, t, offsetMs + pos * 1000 / 16000)
+                if (t.isNotBlank()) Repo.onUtterance(sessionId, t, offsetMs + pos * 1000 / 16000, useSpeaker = false)
             }
         }
     }

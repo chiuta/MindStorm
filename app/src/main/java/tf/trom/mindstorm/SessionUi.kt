@@ -209,6 +209,18 @@ fun SessionScreen(onBack: () -> Unit) {
                     }
                 }
             }
+            if (session.refineQueue.isNotEmpty() && !rec.running) {
+                item {
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(I18n.t("set_refine"))
+                            Button(enabled = !rec.transcribing, onClick = { Thread { Transcriber.refineSession(ctx.applicationContext, session.id) }.start() }) {
+                                Text(if (rec.transcribing) I18n.t("transcribing") + " ${rec.progress}%" else I18n.t("transcribe_now"))
+                            }
+                        }
+                    }
+                }
+            }
             // --- criteriul de ordonare
             item {
                 ScrollChips {

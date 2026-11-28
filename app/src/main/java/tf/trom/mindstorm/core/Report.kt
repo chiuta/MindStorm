@@ -55,7 +55,7 @@ object Report {
                 Importance.NONE -> {}
             }
         }
-        s.notes.map { it.kind }.distinct().forEach {
+        s.notes.map { it.kind }.distinct().sortedBy { it.ordinal }.forEach {
             when (it) {
                 Kind.DECISION -> t.add("decision")
                 Kind.ACTION -> t.add("action")
@@ -123,6 +123,16 @@ object Report {
         if (s.place.isNotBlank()) sb.append(l.place).append(": ").append(s.place).append('\n')
         if (s.participants.isNotEmpty()) sb.append(l.participants).append(": ").append(s.participants.joinToString(", ") { it.name }).append('\n')
         sb.append(summaryLine(s, l)).append("\n\n")
+        fun plain(title: String, notes: List<Note>) {
+            if (notes.isEmpty()) return
+            sb.append("[").append(title).append("]\n")
+            notes.forEach { sb.append("  ").append(Util.clock(it.atMs)).append(' ').append(oneLine(it.text)).append('\n') }
+            sb.append('\n')
+        }
+        plain(l.decisions, s.decisions)
+        plain(l.actions, s.actions)
+        plain(l.questions, s.notes.filter { it.kind == Kind.QUESTION })
+        plain(l.risks, s.notes.filter { it.kind == Kind.RISK })
         for (imp in Importance.entries.sortedBy { it.rank }) {
             val list = s.notes.filter { it.importance == imp }
             if (list.isEmpty()) continue
@@ -142,7 +152,7 @@ object Report {
         sb.append("<style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1c1b1f}")
         sb.append("h1{color:#5e35b1}h2{border-bottom:2px solid #d1c4e9;padding-bottom:.2rem}.t{color:#5e35b1;font-weight:600}")
         sb.append("li{margin:.25rem 0}.m{color:#625b71}</style></head><body>")
-        sb.append("<h1>").append(esc(s.title)).append("</h1><p class=\"m\">").append(Util.isoDate(s.createdAt))
+        sb.append("<h1><bdi>").append(esc(s.title)).append("</bdi></h1><p class=\"m\">").append(Util.isoDate(s.createdAt))
         if (s.place.isNotBlank()) sb.append(" · ").append(esc(s.place))
         if (s.participants.isNotEmpty()) sb.append(" · ").append(esc(s.participants.joinToString(", ") { it.name }))
         sb.append("</p><p>").append(esc(summaryLine(s, l))).append("</p>")
@@ -153,7 +163,7 @@ object Report {
                 val who = s.speakerName(it.speakerId)
                 sb.append("<li><span class=\"t\">").append(Util.clock(it.atMs)).append("</span>")
                 if (who != null) sb.append(" <span class=\"m\">").append(esc(who)).append("</span>")
-                sb.append(" — ").append(if (it.starred) "★ " else "").append(esc(oneLine(it.text))).append("</li>")
+                sb.append(" — ").append(if (it.starred) "★ " else "").append("<bdi>").append(esc(oneLine(it.text))).append("</bdi></li>")
             }
             sb.append("</ul>")
         }

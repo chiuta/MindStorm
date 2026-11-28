@@ -36,7 +36,7 @@ class Prefs(ctx: Context) {
         set(v) = sp.edit().putBoolean("voice_cmds", v).apply()
 
     var autoTag: Boolean
-        get() = sp.getBoolean("auto_tag", true)
+        get() = sp.getBoolean("auto_tag", false)
         set(v) = sp.edit().putBoolean("auto_tag", v).apply()
 
     /** Calea folderului-părinte pe calculator, pentru `cartacolibri-export.json`. */
