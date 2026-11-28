@@ -6,7 +6,7 @@
 
 <div>
 
-O MINDSTORM é uma aplicação Android privada para reuniões entre sócios: grava e transcreve no telemóvel, deixa ordenar cada ideia pelo que importa — importante, de princípio, de teste — e exporta um relatório limpo diretamente para a sua biblioteca CartaColibri.
+O MINDSTORM é uma aplicação Android/iOS privada para reuniões entre sócios: grava e transcreve no telemóvel, deixa ordenar cada ideia pelo que importa — importante, de princípio, de teste — e exporta um relatório limpo diretamente para a sua biblioteca CartaColibri.
 
 **[Transferir o APK](https://github.com/chiuta/MindStorm/releases/latest)** · [Código-fonte](https://github.com/chiuta/MindStorm)
 

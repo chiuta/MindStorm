@@ -6,7 +6,7 @@
 
 <div>
 
-MINDSTORM è un'app Android privata per le riunioni tra soci: registra e trascrive sul telefono, ti lascia ordinare ogni idea per quanto conta — importante, di principio, da provare — ed esporta un rapporto pulito direttamente nella tua biblioteca CartaColibri.
+MINDSTORM è un'app Android/iOS privata per le riunioni tra soci: registra e trascrive sul telefono, ti lascia ordinare ogni idea per quanto conta — importante, di principio, da provare — ed esporta un rapporto pulito direttamente nella tua biblioteca CartaColibri.
 
 **[Scarica l'APK](https://github.com/chiuta/MindStorm/releases/latest)** · [Codice sorgente](https://github.com/chiuta/MindStorm)
 

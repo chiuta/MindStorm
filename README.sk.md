@@ -6,7 +6,7 @@
 
 <div>
 
-MINDSTORM je súkromná aplikácia pre Android na rokovania medzi spoločníkmi: nahráva a prepisuje v telefóne, nechá vás roztriediť každý nápad podľa významu — dôležité, zásadné, na vyskúšanie — a exportuje čistú správu priamo do vašej knižnice CartaColibri.
+MINDSTORM je súkromná aplikácia pre Android/iOS na rokovania medzi spoločníkmi: nahráva a prepisuje v telefóne, nechá vás roztriediť každý nápad podľa významu — dôležité, zásadné, na vyskúšanie — a exportuje čistú správu priamo do vašej knižnice CartaColibri.
 
 **[Stiahnuť APK](https://github.com/chiuta/MindStorm/releases/latest)** · [Zdrojový kód](https://github.com/chiuta/MindStorm)
 

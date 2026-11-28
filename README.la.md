@@ -6,7 +6,7 @@
 
 <div>
 
-MINDSTORM est applicatio Android privata pro conventibus sociorum: in telephono recordatur et transcribit, sinit unamquamque ideam pondere ordinare — magni momenti, ex principio, idea experienda — et relationem mundam directe in bibliothecam tuam CartaColibri exportat.
+MINDSTORM est applicatio Android/iOS privata pro conventibus sociorum: in telephono recordatur et transcribit, sinit unamquamque ideam pondere ordinare — magni momenti, ex principio, idea experienda — et relationem mundam directe in bibliothecam tuam CartaColibri exportat.
 
 **[APK descarca](https://github.com/chiuta/MindStorm/releases/latest)** · [Codex fontis](https://github.com/chiuta/MindStorm)
 

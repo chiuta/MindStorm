@@ -29,6 +29,8 @@ jobs:
       - name: Verifică versiunea Node (>= 24)
         run: node -e "if (+process.versions.node.split('.')[0] < 24) { console.error('Node prea vechi'); process.exit(1) }"
       - run: node tools/build-i18n.mjs
+      - run: node tools/build-ios-strings.mjs
+      - run: python3 tools/build-lexicon.py --check
       - name: Fișierele generate sunt la zi
         run: git diff --exit-code --stat || { echo "Rulează node tools/build-i18n.mjs și fă commit."; exit 1; }
 

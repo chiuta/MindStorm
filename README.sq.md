@@ -6,7 +6,7 @@
 
 <div>
 
-MINDSTORM është një aplikacion privat Android për mbledhjet mes ortakëve: regjistron dhe transkripton në telefon, ju lë të rendisni çdo ide sipas peshës — e rëndësishme, parimore, ide për provë — dhe eksporton një raport të pastër drejt e në bibliotekën tuaj CartaColibri.
+MINDSTORM është një aplikacion privat Android/iOS për mbledhjet mes ortakëve: regjistron dhe transkripton në telefon, ju lë të rendisni çdo ide sipas peshës — e rëndësishme, parimore, ide për provë — dhe eksporton një raport të pastër drejt e në bibliotekën tuaj CartaColibri.
 
 **[Shkarko APK-në](https://github.com/chiuta/MindStorm/releases/latest)** · [Kodi burimor](https://github.com/chiuta/MindStorm)
 
