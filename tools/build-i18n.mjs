@@ -38,7 +38,7 @@ for (const [c] of LANGS) {
 }
 
 // 2. READMEs
-const REPO = 'https://github.com/chiuta/MINDSTORM';
+const REPO = 'https://github.com/chiuta/MindStorm';
 const switcher = (cur) => LANGS.map(([c, n]) => c === cur ? `**${n}**` : `[${n}](${c === 'en' ? 'README.md' : `README.${c}.md`})`).join(' · ');
 const readme = (c) => {
   const t = data[c];

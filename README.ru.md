@@ -8,7 +8,7 @@
 
 MINDSTORM — частное приложение для Android для встреч партнёров: записывает и расшифровывает на телефоне, позволяет разложить каждую идею по значимости — важно, принципиально, идея для пробы — и выгружает аккуратный отчёт прямо в вашу библиотеку CartaColibri.
 
-**[Скачать APK](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Исходный код](https://github.com/chiuta/MINDSTORM)
+**[Скачать APK](https://github.com/chiuta/MindStorm/releases/latest)** · [Исходный код](https://github.com/chiuta/MindStorm)
 
 ## Что она умеет
 

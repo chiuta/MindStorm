@@ -8,7 +8,7 @@
 
 MINDSTORM si privatno Android aplikacija vaš o sastipe maškar ortaci: regiscril the transkribil ando telefono, mekhel te urederes sakon misao pale zuralipe — zuralo, po principo, misao vaš te probuines — the eksportil curdo izvešćajo direktno ande ti biblioteka CartaColibri.
 
-**[Lel tele o APK](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Kodo](https://github.com/chiuta/MINDSTORM)
+**[Lel tele o APK](https://github.com/chiuta/MindStorm/releases/latest)** · [Kodo](https://github.com/chiuta/MindStorm)
 
 ## So kerel
 

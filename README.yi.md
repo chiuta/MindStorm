@@ -8,7 +8,7 @@
 
 MINDSTORM איז אַ פּריוואַטע Android־אַפּ פֿאַר זיצונגען צווישן פּאַרטנערס: זי נעמט אויף און טראַנסקריבירט אינעם טעלעפֿאָן, לאָזט אײַך סאָרטירן יעדע אידעע לויט וויכטיקייט — וויכטיק, פּרינציפּיעל, אַן אידעע צו פּרוּווּן — און עקספּאָרטירט אַ ריין באַריכט גלײַך אין אײַער CartaColibri־ביבליאָטעק.
 
-**[אַראָפּלאָדן דעם APK](https://github.com/chiuta/MINDSTORM/releases/latest)** · [מקור־קאָד](https://github.com/chiuta/MINDSTORM)
+**[אַראָפּלאָדן דעם APK](https://github.com/chiuta/MindStorm/releases/latest)** · [מקור־קאָד](https://github.com/chiuta/MindStorm)
 
 ## וואָס זי טוט
 

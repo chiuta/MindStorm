@@ -8,7 +8,7 @@
 
 A MINDSTORM privát Android-alkalmazás társak közötti megbeszélésekhez: a telefonon rögzít és ír át, minden ötletet súly szerint rendezhet — fontos, elvi, kipróbálandó — és tiszta jelentést exportál közvetlenül a CartaColibri-könyvtárába.
 
-**[APK letöltése](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Forráskód](https://github.com/chiuta/MINDSTORM)
+**[APK letöltése](https://github.com/chiuta/MindStorm/releases/latest)** · [Forráskód](https://github.com/chiuta/MindStorm)
 
 ## Mit tud
 

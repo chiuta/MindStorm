@@ -8,7 +8,7 @@
 
 MINDSTORM је приватна Android апликација за састанке међу ортацима: снима и транскрибује на телефону, дозвољава да сваку идеју сврстате по тежини — важно, начелно, идеја за пробу — и извози уредан извештај директно у вашу библиотеку CartaColibri.
 
-**[Преузми APK](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Изворни код](https://github.com/chiuta/MINDSTORM)
+**[Преузми APK](https://github.com/chiuta/MindStorm/releases/latest)** · [Изворни код](https://github.com/chiuta/MindStorm)
 
 ## Шта ради
 

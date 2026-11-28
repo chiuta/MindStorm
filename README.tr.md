@@ -8,7 +8,7 @@
 
 MINDSTORM, ortaklar arasındaki toplantılar için özel bir Android uygulamasıdır: telefonda kaydeder ve yazıya döker, her fikri önemine göre — önemli, ilkesel, denenecek fikir — sıralamanıza izin verir ve temiz bir raporu doğrudan CartaColibri kitaplığınıza aktarır.
 
-**[APK'yı indir](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Kaynak kodu](https://github.com/chiuta/MINDSTORM)
+**[APK'yı indir](https://github.com/chiuta/MindStorm/releases/latest)** · [Kaynak kodu](https://github.com/chiuta/MindStorm)
 
 ## Ne yapar
 

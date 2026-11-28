@@ -8,7 +8,7 @@
 
 MINDSTORM — şerikler arasındaki toplaşuvlar içün hususiy Android programması: telefonda yaza ve metinge çevire, er fikirni ağırlığına köre — mühim, prensipli, sınav fikiri — tizmege imkân bere ve temiz raportnı doğrudan CartaColibri kitaphañızğa eksport ete.
 
-**[APK-nı yükle](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Çıqış kodı](https://github.com/chiuta/MINDSTORM)
+**[APK-nı yükle](https://github.com/chiuta/MindStorm/releases/latest)** · [Çıqış kodı](https://github.com/chiuta/MindStorm)
 
 ## Ne yapa
 

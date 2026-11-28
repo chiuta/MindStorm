@@ -8,7 +8,7 @@
 
 MINDSTORM este o aplicație Android privată pentru ședințe între asociați: înregistrează și transcrie pe telefon, te lasă să ordonezi fiecare idee după cât contează — important, de principiu, idee de probă — și exportă un raport curat direct în biblioteca ta CartaColibri.
 
-**[Descarcă APK-ul](https://github.com/chiuta/MINDSTORM/releases/latest)** · [Cod sursă](https://github.com/chiuta/MINDSTORM)
+**[Descarcă APK-ul](https://github.com/chiuta/MindStorm/releases/latest)** · [Cod sursă](https://github.com/chiuta/MindStorm)
 
 ## Ce face
 
