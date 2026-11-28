@@ -41,13 +41,21 @@ object AutoTagger {
         questionStarters = listOf("who", "when", "how", "why", "where", "what", "which", "can we", "should we", "do we"),
     )
 
+    private fun fromLexicon(x: Lexicon.Entry): Rules {
+        fun f(l: List<String>) = l.map { Util.fold(it) }
+        return Rules(
+            important = f(x.important), principle = f(x.principle), trial = f(x.trial), decision = f(x.decision),
+            action = f(x.action), question = f(x.question), risk = f(x.risk),
+            // cuvinte întregi: „ki" nu trebuie să prindă „kicsi"
+            questionStarters = f(x.starters).map { "$it " },
+        )
+    }
+
+    private val table: Map<String, Rules> = Lexicon.all.mapValues { fromLexicon(it.value) } + mapOf("ro" to ro, "en" to en)
+
     fun suggest(text: String, lang: String): Suggestion {
-        val rules = when (lang.take(2).lowercase()) {
-            "ro" -> ro
-            "en" -> en
-            else -> return Suggestion(Importance.NONE, Kind.NOTE)
-        }
-        val t = " " + Util.fold(text).replace(Regex("[^a-z0-9' -]+"), " ").replace(Regex("\\s+"), " ").trim() + " "
+        val rules = Lexicon.pick(table, lang) ?: return Suggestion(Importance.NONE, Kind.NOTE)
+        val t = " " + Util.fold(text).replace(Regex("[^\\p{L}\\p{N}' -]+"), " ").replace(Regex("\\s+"), " ").trim() + " "
         fun has(list: List<String>) = list.any { t.contains(" $it") }
 
         val importance = when {

@@ -193,4 +193,33 @@ class LogicTest {
         assertEquals("1:02:03", Util.clock(3_723_000))
         assertEquals(listOf("Ana", "Bogdan", "Cezar"), Util.splitNames("Ana, Bogdan;\nCezar, ana"))
     }
+
+    @Test fun voiceCommandsExistForAll27Languages() {
+        val all = listOf(
+            "ro", "en", "fr", "it", "es", "pt", "de", "hu", "bg", "crh", "cs", "el", "eo", "hr", "hy", "la",
+            "mk", "pl", "rmy", "ru", "rue", "sk", "sq", "sr", "tr", "uk", "yi",
+        )
+        assertEquals(27, VoiceCommands.languages.size)
+        for (l in all) {
+            val ex = VoiceCommands.example(l)
+            assertTrue("example for $l", ex.isNotEmpty())
+            val r = VoiceCommands.parse("$ex hello world", l)
+            assertEquals(l, Importance.IMPORTANT, r.importance)
+            assertEquals(l, "hello world", r.text)
+        }
+    }
+
+    @Test fun threeLetterLanguageCodesAreNotTruncated() {
+        assertTrue(VoiceCommands.example("rue") != VoiceCommands.example("ru"))
+        assertTrue(VoiceCommands.example("crh").isNotEmpty())
+        assertTrue(VoiceCommands.example("rmy").isNotEmpty())
+    }
+
+    @Test fun autoTagWorksBeyondRomanianAndEnglish() {
+        assertEquals(Kind.RISK, AutoTagger.suggest("Il y a un risque de retard", "fr").kind)
+        assertEquals(Kind.DECISION, AutoTagger.suggest("Wir haben eine Entscheidung getroffen", "de").kind)
+        assertEquals(Importance.IMPORTANT, AutoTagger.suggest("Это очень важно", "ru").importance)
+        assertEquals(Kind.QUESTION, AutoTagger.suggest("Хто відповідальний?", "uk").kind)
+        assertEquals(Importance.NONE, AutoTagger.suggest("hello", "xx").importance)
+    }
 }

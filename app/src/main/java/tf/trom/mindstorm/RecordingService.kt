@@ -73,7 +73,9 @@ class RecordingService : Service() {
             fail("err_no_perm")
             return
         }
-        val engine = Repo.prefs.engine
+        var engine = Repo.prefs.engine
+        // Limbile fără model offline în listă (și fără model importat) trec automat pe recunoscătorul telefonului.
+        if (engine == "vosk" && Models.entry(session.lang) == null && Models.installed(this, session.lang) == null) engine = "system"
         val model: File? = if (engine == "vosk") Models.installed(this, session.lang) else null
         if (engine == "vosk" && model == null) {
             fail("err_no_model")

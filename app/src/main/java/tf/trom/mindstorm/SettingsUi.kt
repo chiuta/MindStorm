@@ -150,7 +150,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                 Switch(voice, { voice = it; p.voiceCommands = it })
             }
             Text(
-                I18n.t("set_voice_hint") + if (recLang !in VoiceCommands.languages) "\n" + I18n.t("set_voice_lang") else "",
+                I18n.t("set_voice_hint", VoiceCommands.example(recLang)),
                 style = MaterialTheme.typography.bodySmall,
             )
             Row(verticalAlignment = Alignment.CenterVertically) {

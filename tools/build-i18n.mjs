@@ -17,7 +17,7 @@ const RTL = new Set(['yi']);
 const load = (c) => JSON.parse(readFileSync(join(root, 'i18n', c + '.json'), 'utf8'));
 const data = Object.fromEntries(LANGS.map(([c]) => [c, load(c)]));
 const ref = data.en, keys = Object.keys(ref);
-const ph = (s) => (s.match(/%\d\$d|%%/g) || []).sort().join(',');
+const ph = (s) => (s.match(/%\d\$[ds]|%%/g) || []).sort().join(',');
 let bad = 0;
 for (const [c] of LANGS) {
   const d = data[c];

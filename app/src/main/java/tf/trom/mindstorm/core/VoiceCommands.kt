@@ -27,12 +27,24 @@ object VoiceCommands {
 
     private class Phrase(val words: List<String>, val label: Label)
 
-    private class Dict(val triggers: Set<String>, phrases: List<Pair<String, Label>>) {
+    private class Dict(triggersRaw: Collection<String>, phrases: List<Pair<String, Label>>) {
+        val triggers: Set<String> = triggersRaw.map { Util.foldWord(it) }.toSet()
         // frazele lungi primele: „idee de proba" înainte de „proba"
-        val phrases: List<Phrase> = phrases.map { Phrase(it.first.split(' '), it.second) }.sortedByDescending { it.words.size }
+        val phrases: List<Phrase> = phrases
+            .map { p -> Phrase(p.first.split(' ').map { Util.foldWord(it) }.filter { it.isNotEmpty() }, p.second) }
+            .sortedByDescending { it.words.size }
+        /** Exemplu de comandă pentru afișare: cuvântul-declanșator și prima etichetă de importanță. */
+        val example: String = triggersRaw.first() + " " + phrases.first { it.second is Imp }.first
     }
 
-    private val dicts: Map<String, Dict> = mapOf(
+    private fun fromLexicon(x: Lexicon.Entry) = Dict(
+        x.triggers,
+        x.important.map { it to Imp(Importance.IMPORTANT) } + x.principle.map { it to Imp(Importance.PRINCIPLE) } +
+            x.trial.map { it to Imp(Importance.TRIAL) } + x.decision.map { it to K(Kind.DECISION) } +
+            x.action.map { it to K(Kind.ACTION) } + x.question.map { it to K(Kind.QUESTION) } + x.risk.map { it to K(Kind.RISK) },
+    )
+
+    private val dicts: Map<String, Dict> = Lexicon.all.mapValues { fromLexicon(it.value) } + mapOf(
         "ro" to Dict(
             setOf("marcaj", "marcheaza", "noteaza", "eticheta"),
             listOf(
@@ -73,12 +85,15 @@ object VoiceCommands {
         ),
     )
 
-    /** Limbile pentru care există comenzi vocale. */
+    /** Limbile pentru care există comenzi vocale (toate cele 27). */
     val languages: Set<String> get() = dicts.keys
+
+    /** Un exemplu de comandă în limba [lang], pentru setări (de ex. „marque important"). */
+    fun example(lang: String): String = Lexicon.pick(dicts, lang)?.example ?: ""
 
     fun parse(raw: String, lang: String): Result {
         val plain = Result(null, null, raw.trim(), false)
-        val dict = dicts[lang.take(2).lowercase()] ?: return plain
+        val dict = Lexicon.pick(dicts, lang) ?: return plain
         val words = raw.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
         if (words.isEmpty()) return plain
         val norm = words.map { Util.foldWord(it) }
