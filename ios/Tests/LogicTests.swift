@@ -12,10 +12,10 @@ final class LogicTests: XCTestCase {
     }
 
     func testVoiceCommandEnglish() {
-        let r = VoiceCommands.parse("important buy milk", "en")
+        let r = VoiceCommands.parse("mark trial idea ship a pilot", "en")
         XCTAssertTrue(r.isCommand)
-        XCTAssertEqual(r.importance, .important)
-        XCTAssertEqual(r.text, "buy milk")
+        XCTAssertEqual(r.importance, .trial)
+        XCTAssertEqual(r.text, "ship a pilot")
     }
 
     func testPlainSentenceIsNotCommand() {
