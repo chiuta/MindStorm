@@ -5,8 +5,7 @@ options:
   createIntermediateGroups: true
 packages:
   whisper:
-    url: https://github.com/ggml-org/whisper.cpp
-    exactVersion: 1.9.6
+    path: Packages/Whisper
 settings:
   base:
     SWIFT_VERSION: "5.0"
