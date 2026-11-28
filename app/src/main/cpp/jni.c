@@ -12,6 +12,7 @@ JNIEXPORT jlong JNICALL FN(initModel)(JNIEnv *env, jclass cls, jstring path) {
     const char *p = (*env)->GetStringUTFChars(env, path, NULL);
     struct whisper_context_params cp = whisper_context_default_params();
     cp.use_gpu = false;
+    cp.flash_attn = true;
     struct whisper_context *ctx = whisper_init_from_file_with_params(p, cp);
     (*env)->ReleaseStringUTFChars(env, path, p);
     return (jlong) ctx;
@@ -24,7 +25,7 @@ JNIEXPORT void JNICALL FN(freeModel)(JNIEnv *env, jclass cls, jlong ctx) {
 }
 
 /** Întoarce numărul de segmente, sau -1 la eroare. */
-JNIEXPORT jint JNICALL FN(transcribe)(JNIEnv *env, jclass cls, jlong ctx, jint threads, jstring lang, jfloatArray audio) {
+JNIEXPORT jint JNICALL FN(transcribe)(JNIEnv *env, jclass cls, jlong ctx, jint threads, jstring lang, jfloatArray audio, jboolean fast) {
     (void) cls;
     struct whisper_context *c = (struct whisper_context *) ctx;
     if (c == NULL) return -1;
@@ -43,6 +44,18 @@ JNIEXPORT jint JNICALL FN(transcribe)(JNIEnv *env, jclass cls, jlong ctx, jint t
     p.n_threads = threads;
     p.no_context = true;
     p.single_segment = false;
+    p.temperature_inc = 0.0f; // fără reîncercări cu temperatură: întârzie fără să ajute pe enunțuri scurte
+    if (fast) {
+        // Mod „enunț în direct": un singur segment, fără momente, iar encoderul vede doar cât durează
+        // fraza (cadre de 20 ms), nu 30 s. Aproximativ de 2-3 ori mai repede.
+        p.single_segment = true;
+        p.no_timestamps = true;
+        int frames = n / 320;
+        int ctx = ((int) (frames * 1.25) + 128 + 63) / 64 * 64;
+        if (ctx < 512) ctx = 512;
+        if (ctx > 1500) ctx = 1500;
+        p.audio_ctx = ctx;
+    }
 
     int rc = whisper_full(c, p, data, n);
     (*env)->ReleaseFloatArrayElements(env, audio, data, JNI_ABORT);

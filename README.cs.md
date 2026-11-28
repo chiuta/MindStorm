@@ -27,7 +27,7 @@ MINDSTORM je soukromá aplikace pro Android pro jednání mezi společníky: nah
 
 ## 27 jazyků
 
-Celé rozhraní, tato stránka i dokumentace existují ve 27 jazycích. Přepis offline naživo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Po nahrávání (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Přibližně přes nejbližší jazyk: Qırımtatarca, Romani, Русиньскый. Rozpoznávání řeči telefonu a psané poznámky fungují ve všech jazycích.
+Celé rozhraní, tato stránka i dokumentace existují ve 27 jazycích. Přepis offline naživo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Téměř naživo, po každé pauze (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Přibližně přes nejbližší jazyk: Qırımtatarca, Romani, Русиньскый. Rozpoznávání řeči telefonu a psané poznámky fungují ve všech jazycích.
 
 ## Soukromí
 

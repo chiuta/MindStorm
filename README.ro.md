@@ -27,7 +27,7 @@ MINDSTORM este o aplicație Android privată pentru ședințe între asociați: 
 
 ## 27 de limbi
 
-Întreaga interfață, această pagină și documentația există în 27 de limbi. Transcriere offline, în direct (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. După înregistrare (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Aproximativ, prin cea mai apropiată limbă: Qırımtatarca, Romani, Русиньскый. Recunoașterea vocală a telefonului și notele scrise merg în toate limbile.
+Întreaga interfață, această pagină și documentația există în 27 de limbi. Transcriere offline, în direct (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Aproape în direct, după fiecare pauză (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Aproximativ, prin cea mai apropiată limbă: Qırımtatarca, Romani, Русиньскый. Recunoașterea vocală a telefonului și notele scrise merg în toate limbile.
 
 ## Confidențialitate
 

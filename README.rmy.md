@@ -27,7 +27,7 @@ MINDSTORM si privatno Android aplikacija vaš o sastipe maškar ortaci: regiscri
 
 ## 27 čhiba
 
-Sa o interfejso, kadi strana the e dokumentacija si pe 27 čhiba. Transkripto bi internetosko sigo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Palal o regiscripe (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Cirdo, pal i maj paše čhib: Qırımtatarca, Romani, Русиньскый. O pinjaripe vakeripnasko le telefonosko the e ramome notici kerel buti ande sakon čhib.
+Sa o interfejso, kadi strana the e dokumentacija si pe 27 čhiba. Transkripto bi internetosko sigo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Zoralo sigo, palal sakoi pauza (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Cirdo, pal i maj paše čhib: Qırımtatarca, Romani, Русиньскый. O pinjaripe vakeripnasko le telefonosko the e ramome notici kerel buti ande sakon čhib.
 
 ## Privatnost
 

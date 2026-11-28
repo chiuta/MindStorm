@@ -122,13 +122,13 @@
   "s_step2": "Pritisnite Snimaj. Dodirujte ime govornika dok razgovor teče; označite ono što je važno.",
   "s_step3": "Izvezite izvješće: podijelite ga ili spremite u mapu sinkroniziranu s CartaColibrijem.",
   "s_h_langs": "27 jezika",
-  "s_langs": "Cijelo sučelje, ova stranica i dokumentacija postoje na 27 jezika. Izvanmrežni prijepis uživo (Vosk): %1$s. Nakon snimanja (Whisper): %2$s. Približno, preko najbližeg jezika: %3$s. Prepoznavanje govora na telefonu i tipkane bilješke rade na svim jezicima.",
+  "s_langs": "Cijelo sučelje, ova stranica i dokumentacija postoje na 27 jezika. Izvanmrežni prijepis uživo (Vosk): %1$s. Gotovo uživo, nakon svake stanke (Whisper): %2$s. Približno, preko najbližeg jezika: %3$s. Prepoznavanje govora na telefonu i tipkane bilješke rade na svim jezicima.",
   "s_h_privacy": "Privatnost",
   "s_privacy": "Sve ostaje na telefonu. Mreža se koristi samo za neobavezno preuzimanje govornog modela. Vi birate kada i kamo izvoziti.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM je napisan od nule prema javnim opisima formata i API-ja. Ne sadrži kod, tekstove ni podatke iz drugih aplikacija za bilješke ili snimanje.",
   "s_mt": "Prijevodi izvan osam osnovnih jezika (ro, en, fr, it, es, pt, de, hu) strojni su i još ih nisu pregledali izvorni govornici. Ispravci su dobrodošli.",
   "s_foot": "MIT licencija · Alexio · trom.tf",
-  "model_whisper": "Whisper (izvanmrežno, prepisuje nakon snimanja)",
+  "model_whisper": "Whisper (izvanmrežno, prepisuje nakon svake stanke, gotovo uživo)",
   "model_approx": "Za ovaj jezik nema modela; koristi se najbliži: %1$s."
 }

@@ -13,6 +13,11 @@ set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
 set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
 set(GGML_LLAMAFILE OFF CACHE BOOL "" FORCE)
 set(GGML_BACKEND_DL OFF CACHE BOOL "" FORCE)
+# arm64: instrucțiuni dotprod + fp16 (ARMv8.2) pentru produsul scalar întreg din modelele cuantizate;
+# fără ele, Whisper e de ~2-3 ori mai lent. WhisperLib.kt nu încarcă biblioteca pe procesoare care nu le au.
+if (ANDROID AND ANDROID_ABI STREQUAL "arm64-v8a")
+    set(GGML_CPU_ARM_ARCH "armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
+endif ()
 add_subdirectory(whisper.cpp whisper_build)
 
 add_library(mindwhisper SHARED jni.c)

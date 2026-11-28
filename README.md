@@ -27,7 +27,7 @@ MINDSTORM is a private Android app for meetings between partners: it records and
 
 ## 27 languages
 
-The whole interface, this page and the docs exist in 27 languages. Offline speech-to-text, live (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. After the recording (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Approximate, through the closest language: Qırımtatarca, Romani, Русиньскый. The phone's recognizer and typed notes work in every language.
+The whole interface, this page and the docs exist in 27 languages. Offline speech-to-text, live (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Near-live, after each pause (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Approximate, through the closest language: Qırımtatarca, Romani, Русиньскый. The phone's recognizer and typed notes work in every language.
 
 ## Privacy
 

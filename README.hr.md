@@ -27,7 +27,7 @@ MINDSTORM je privatna Android aplikacija za sastanke među suradnicima: snima i 
 
 ## 27 jezika
 
-Cijelo sučelje, ova stranica i dokumentacija postoje na 27 jezika. Izvanmrežni prijepis uživo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Nakon snimanja (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Približno, preko najbližeg jezika: Qırımtatarca, Romani, Русиньскый. Prepoznavanje govora na telefonu i tipkane bilješke rade na svim jezicima.
+Cijelo sučelje, ova stranica i dokumentacija postoje na 27 jezika. Izvanmrežni prijepis uživo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Gotovo uživo, nakon svake stanke (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Približno, preko najbližeg jezika: Qırımtatarca, Romani, Русиньскый. Prepoznavanje govora na telefonu i tipkane bilješke rade na svim jezicima.
 
 ## Privatnost
 

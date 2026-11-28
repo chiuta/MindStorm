@@ -122,13 +122,13 @@
   "s_step2": "Yaz töymecigine basıñız. Sohbet devam etkende laf etkenniñ adına tokunıñız; mühimni işaretleñiz.",
   "s_step3": "Raportnı eksport etiñiz: paylaşıñız yaki CartaColibri ile eşleşken papkağa saqlañız.",
   "s_h_langs": "27 til",
-  "s_langs": "Bütün interfeys, bu saife ve vesiqalar 27 tilde bar. İnternetsiz kanlı metinge çevirüv (Vosk): %1$s. Yazuvdan soñ (Whisper): %2$s. Taqriben, eñ yaqın til ile: %3$s. Telefonnıñ lâf tanıması ve yazılğan notlar er tilde çalışa.",
+  "s_langs": "Bütün interfeys, bu saife ve vesiqalar 27 tilde bar. İnternetsiz kanlı metinge çevirüv (Vosk): %1$s. Her fasıldan soñ, deñ-degil kanlı (Whisper): %2$s. Taqriben, eñ yaqın til ile: %3$s. Telefonnıñ lâf tanıması ve yazılğan notlar er tilde çalışa.",
   "s_h_privacy": "Hususiylik",
   "s_privacy": "Er şey telefonda qala. Ağ yalıñız lâf modelini isteğe köre yüklemek içün qullanıla. Qaçan ve nereye eksport etmekni siz saylaysıñız.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM format ve API-lerniñ açıq tarifleri boyunca sıfırdan yazıldı. İçinde başqa not yazuv yaki yazma programmalarından kod, metin yaki malümat yoqtır.",
   "s_mt": "Sekiz asıl til (ro, en, fr, it, es, pt, de, hu) haricindeki tercimeler maşina tercimesidir ve daa ana tilli insanlar tarafından tekşerilmedi. Tüzetmeler qabul etilir.",
   "s_foot": "MIT lisenziyası · Alexio · trom.tf",
-  "model_whisper": "Whisper (internetsiz, yazuvdan soñ metinge çevire)",
+  "model_whisper": "Whisper (internetsiz, her fasıldan soñ metinge çevire, deñ-degil kanlı)",
   "model_approx": "Bu til içün model yoq; eñ yaqını qullanıla: %1$s."
 }

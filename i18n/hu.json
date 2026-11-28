@@ -122,13 +122,13 @@
   "s_step2": "Nyomja meg a Felvételt. Érintse meg a beszélő nevét, ahogy a beszélgetés halad; jelölje meg a fontosat.",
   "s_step3": "Exportálja a jelentést: ossza meg, vagy mentse a CartaColibrivel szinkronizált mappába.",
   "s_h_langs": "27 nyelv",
-  "s_langs": "A teljes felület, ez az oldal és a dokumentáció 27 nyelven érhető el. Offline átirat élőben (Vosk): %1$s. Felvétel után (Whisper): %2$s. Közelítőleg, a legközelebbi nyelven keresztül: %3$s. A telefon beszédfelismerője és a begépelt jegyzetek minden nyelven működnek.",
+  "s_langs": "A teljes felület, ez az oldal és a dokumentáció 27 nyelven érhető el. Offline átirat élőben (Vosk): %1$s. Majdnem élőben, minden szünet után (Whisper): %2$s. Közelítőleg, a legközelebbi nyelven keresztül: %3$s. A telefon beszédfelismerője és a begépelt jegyzetek minden nyelven működnek.",
   "s_h_privacy": "Adatvédelem",
   "s_privacy": "Minden a telefonon marad. A hálózatot csak egy hangmodell nem kötelező letöltésére használja. Ön dönti el, mikor és hová exportál.",
   "s_h_clean": "Clean-room",
   "s_clean": "A MINDSTORM-ot nulláról írtuk, formátumok és API-k nyilvános leírásai alapján. Nem tartalmaz kódot, szöveget vagy adatot más jegyzet- vagy felvevőalkalmazásokból.",
   "s_mt": "A nyolc alapnyelven (ro, en, fr, it, es, pt, de, hu) kívüli fordítások gépiek, anyanyelvi beszélők még nem nézték át. A javításokat szívesen fogadjuk.",
   "s_foot": "MIT-licenc · Alexio · trom.tf",
-  "model_whisper": "Whisper (offline, a felvétel után írja át)",
+  "model_whisper": "Whisper (offline, minden szünet után átírja, majdnem élőben)",
   "model_approx": "Ehhez a nyelvhez nincs modell; a legközelebbit használja: %1$s."
 }

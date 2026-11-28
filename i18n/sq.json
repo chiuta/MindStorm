@@ -122,13 +122,13 @@
   "s_step2": "Shtypni Regjistro. Prekni emrin e folësit ndërsa biseda vazhdon; shënoni çka ka rëndësi.",
   "s_step3": "Eksportoni raportin: ndajeni ose ruajeni në një dosje të sinkronizuar me CartaColibri.",
   "s_h_langs": "27 gjuhë",
-  "s_langs": "E gjithë ndërfaqja, kjo faqe dhe dokumentacioni ekzistojnë në 27 gjuhë. Transkriptim pa internet drejtpërdrejt (Vosk): %1$s. Pas regjistrimit (Whisper): %2$s. Përafërsisht, përmes gjuhës më të afërt: %3$s. Njohja e të folurit e telefonit dhe shënimet e shkruara funksionojnë në çdo gjuhë.",
+  "s_langs": "E gjithë ndërfaqja, kjo faqe dhe dokumentacioni ekzistojnë në 27 gjuhë. Transkriptim pa internet drejtpërdrejt (Vosk): %1$s. Gati drejtpërdrejt, pas çdo pauze (Whisper): %2$s. Përafërsisht, përmes gjuhës më të afërt: %3$s. Njohja e të folurit e telefonit dhe shënimet e shkruara funksionojnë në çdo gjuhë.",
   "s_h_privacy": "Privatësia",
   "s_privacy": "Gjithçka mbetet në telefon. Rrjeti përdoret vetëm për shkarkimin opsional të një modeli të folurit. Ju zgjidhni kur dhe ku të eksportoni.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM u shkrua nga e para sipas përshkrimeve publike të formateve dhe API-ve. Nuk përmban kod, tekste a të dhëna nga aplikacione të tjera shënimesh a regjistrimi.",
   "s_mt": "Përkthimet jashtë tetë gjuhëve bazë (ro, en, fr, it, es, pt, de, hu) janë automatike dhe ende nuk i kanë parë folës amtarë. Korrigjimet janë të mirëpritura.",
   "s_foot": "Licencë MIT · Alexio · trom.tf",
-  "model_whisper": "Whisper (pa internet, transkripton pas regjistrimit)",
+  "model_whisper": "Whisper (pa internet, transkripton pas çdo pauze, gati drejtpërdrejt)",
   "model_approx": "Për këtë gjuhë nuk ka model; përdoret më e afërta: %1$s."
 }

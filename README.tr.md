@@ -27,7 +27,7 @@ MINDSTORM, ortaklar arasındaki toplantılar için özel bir Android uygulaması
 
 ## 27 dil
 
-Arayüzün tamamı, bu sayfa ve belgeler 27 dilde bulunur. Çevrimdışı canlı döküm (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Kayıttan sonra (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Yaklaşık olarak, en yakın dil üzerinden: Qırımtatarca, Romani, Русиньскый. Telefonun konuşma tanıma özelliği ve yazılan notlar her dilde çalışır.
+Arayüzün tamamı, bu sayfa ve belgeler 27 dilde bulunur. Çevrimdışı canlı döküm (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Neredeyse canlı, her duraklamadan sonra (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Yaklaşık olarak, en yakın dil üzerinden: Qırımtatarca, Romani, Русиньскый. Telefonun konuşma tanıma özelliği ve yazılan notlar her dilde çalışır.
 
 ## Gizlilik
 

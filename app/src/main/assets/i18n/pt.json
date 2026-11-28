@@ -99,6 +99,6 @@
  "view_starred": "Favoritas",
  "view_time": "Mais recentes primeiro",
  "who_speaks": "Quem está a falar?",
- "model_whisper": "Whisper (offline, transcreve após a gravação)",
+ "model_whisper": "Whisper (offline, transcreve após cada pausa, quase em direto)",
  "model_approx": "Não existe modelo para este idioma; usa-se o mais próximo: %1$s."
 }

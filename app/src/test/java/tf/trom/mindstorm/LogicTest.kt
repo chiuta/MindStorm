@@ -239,4 +239,34 @@ class LogicTest {
         assertNull(Models.entry("ro"))
         assertEquals("ro", Recog.whisperCode("ro"))
     }
+
+    private fun tone(sec: Double, amp: Double = 0.2): ShortArray =
+        ShortArray((sec * 16000).toInt()) { (Math.sin(it * 0.3) * amp * 32767).toInt().toShort() }
+
+    private fun silence(sec: Double) = ShortArray((sec * 16000).toInt())
+
+    private fun cuts(vararg parts: ShortArray): List<tf.trom.mindstorm.core.Utterances.Cut> {
+        val u = tf.trom.mindstorm.core.Utterances()
+        val out = ArrayList<tf.trom.mindstorm.core.Utterances.Cut>()
+        for (p in parts) out += u.feed(p, p.size)
+        u.flush()?.let { out += it }
+        return out
+    }
+
+    @Test
+    fun utterancesAreCutAtPauses() {
+        val c = cuts(silence(1.0), tone(1.5), silence(1.0), tone(2.0), silence(1.0))
+        assertEquals(2, c.size)
+        assertTrue(c[0].startMs in 800L..1100L)
+        assertTrue(c[1].startMs in 3300L..3700L)
+        assertTrue(c[0].samples.size in 16000 * 2..16000 * 5 / 2)
+    }
+
+    @Test
+    fun shortNoiseIsIgnoredAndLongSpeechIsCut() {
+        assertEquals(0, cuts(silence(1.0), tone(0.06), silence(1.0)).size)
+        val long = cuts(tone(30.0))
+        assertTrue(long.size >= 2)
+        assertTrue(long.all { it.samples.size <= 16000 * 26 })
+    }
 }

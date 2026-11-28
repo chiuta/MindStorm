@@ -99,6 +99,6 @@
  "view_starred": "Stella notata",
  "view_time": "Novissima prima",
  "who_speaks": "Quis loquitur?",
- "model_whisper": "Whisper (sine rete, post recordationem transcribit)",
+ "model_whisper": "Whisper (sine rete, post singulas intermissiones transcribit, paene in vivo)",
  "model_approx": "Pro hac lingua exemplar non est; proxima adhibetur: %1$s."
 }

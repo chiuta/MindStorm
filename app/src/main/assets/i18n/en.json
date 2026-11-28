@@ -99,6 +99,6 @@
  "view_starred": "Starred",
  "view_time": "Newest first",
  "who_speaks": "Who is speaking?",
- "model_whisper": "Whisper (offline, transcribes after recording)",
+ "model_whisper": "Whisper (offline, transcribes after each pause, near-live)",
  "model_approx": "No model exists for this language; the closest one is used instead: %1$s."
 }

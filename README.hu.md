@@ -27,7 +27,7 @@ A MINDSTORM privát Android-alkalmazás társak közötti megbeszélésekhez: a 
 
 ## 27 nyelv
 
-A teljes felület, ez az oldal és a dokumentáció 27 nyelven érhető el. Offline átirat élőben (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Felvétel után (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Közelítőleg, a legközelebbi nyelven keresztül: Qırımtatarca, Romani, Русиньскый. A telefon beszédfelismerője és a begépelt jegyzetek minden nyelven működnek.
+A teljes felület, ez az oldal és a dokumentáció 27 nyelven érhető el. Offline átirat élőben (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Majdnem élőben, minden szünet után (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Közelítőleg, a legközelebbi nyelven keresztül: Qırımtatarca, Romani, Русиньскый. A telefon beszédfelismerője és a begépelt jegyzetek minden nyelven működnek.
 
 ## Adatvédelem
 

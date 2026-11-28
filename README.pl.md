@@ -27,7 +27,7 @@ MINDSTORM to prywatna aplikacja na Androida do spotkań wspólników: nagrywa i 
 
 ## 27 języków
 
-Cały interfejs, ta strona i dokumentacja istnieją w 27 językach. Transkrypcja offline na żywo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Po nagraniu (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Przybliżona, przez najbliższy język: Qırımtatarca, Romani, Русиньскый. Rozpoznawanie mowy w telefonie i pisane notatki działają we wszystkich językach.
+Cały interfejs, ta strona i dokumentacja istnieją w 27 językach. Transkrypcja offline na żywo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Prawie na żywo, po każdej pauzie (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Przybliżona, przez najbliższy język: Qırımtatarca, Romani, Русиньскый. Rozpoznawanie mowy w telefonie i pisane notatki działają we wszystkich językach.
 
 ## Prywatność
 

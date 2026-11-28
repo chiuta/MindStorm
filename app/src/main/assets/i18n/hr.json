@@ -99,6 +99,6 @@
  "view_starred": "Sa zvjezdicom",
  "view_time": "Najnovije prvo",
  "who_speaks": "Tko govori?",
- "model_whisper": "Whisper (izvanmrežno, prepisuje nakon snimanja)",
+ "model_whisper": "Whisper (izvanmrežno, prepisuje nakon svake stanke, gotovo uživo)",
  "model_approx": "Za ovaj jezik nema modela; koristi se najbliži: %1$s."
 }

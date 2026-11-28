@@ -122,13 +122,13 @@
   "s_step2": "Appuyez sur Enregistrer. Touchez le nom de l'intervenant au fil de la discussion ; marquez l'essentiel.",
   "s_step3": "Exportez le rapport : partagez-le ou enregistrez-le dans un dossier synchronisé avec CartaColibri.",
   "s_h_langs": "27 langues",
-  "s_langs": "Toute l'interface, cette page et la documentation existent en 27 langues. Transcription hors ligne, en direct (Vosk) : %1$s. Après l'enregistrement (Whisper) : %2$s. Approximative, via la langue la plus proche : %3$s. Le moteur vocal du téléphone et les notes tapées fonctionnent dans toutes les langues.",
+  "s_langs": "Toute l'interface, cette page et la documentation existent en 27 langues. Transcription hors ligne, en direct (Vosk) : %1$s. Presque en direct, après chaque pause (Whisper) : %2$s. Approximative, via la langue la plus proche : %3$s. Le moteur vocal du téléphone et les notes tapées fonctionnent dans toutes les langues.",
   "s_h_privacy": "Confidentialité",
   "s_privacy": "Tout reste sur le téléphone. Le réseau n'est utilisé que pour le téléchargement facultatif d'un modèle vocal. Vous choisissez quand exporter, et où.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM a été écrite de zéro à partir de descriptions publiques de formats et d'API. Elle ne contient ni code, ni textes, ni données d'autres applications de notes ou d'enregistrement.",
   "s_mt": "Les traductions hors des huit langues principales (ro, en, fr, it, es, pt, de, hu) sont automatiques et pas encore relues par des locuteurs natifs. Les corrections sont bienvenues.",
   "s_foot": "Licence MIT · Alexio · trom.tf",
-  "model_whisper": "Whisper (hors ligne, transcrit après l'enregistrement)",
+  "model_whisper": "Whisper (hors ligne, transcrit après chaque pause, presque en direct)",
   "model_approx": "Aucun modèle n'existe pour cette langue ; la plus proche est utilisée : %1$s."
 }

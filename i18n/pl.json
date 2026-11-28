@@ -122,13 +122,13 @@
   "s_step2": "Naciśnij Nagrywaj. Dotykaj nazwiska mówiącego, gdy rozmowa się przesuwa; oznaczaj to, co ważne.",
   "s_step3": "Wyeksportuj raport: udostępnij go albo zapisz w folderze synchronizowanym z CartaColibri.",
   "s_h_langs": "27 języków",
-  "s_langs": "Cały interfejs, ta strona i dokumentacja istnieją w 27 językach. Transkrypcja offline na żywo (Vosk): %1$s. Po nagraniu (Whisper): %2$s. Przybliżona, przez najbliższy język: %3$s. Rozpoznawanie mowy w telefonie i pisane notatki działają we wszystkich językach.",
+  "s_langs": "Cały interfejs, ta strona i dokumentacja istnieją w 27 językach. Transkrypcja offline na żywo (Vosk): %1$s. Prawie na żywo, po każdej pauzie (Whisper): %2$s. Przybliżona, przez najbliższy język: %3$s. Rozpoznawanie mowy w telefonie i pisane notatki działają we wszystkich językach.",
   "s_h_privacy": "Prywatność",
   "s_privacy": "Wszystko zostaje w telefonie. Sieć służy tylko do opcjonalnego pobrania modelu mowy. Ty wybierasz, kiedy i gdzie eksportować.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM napisano od zera na podstawie publicznych opisów formatów i API. Nie zawiera kodu, tekstów ani danych z innych aplikacji do notatek lub nagrywania.",
   "s_mt": "Tłumaczenia poza ośmioma językami podstawowymi (ro, en, fr, it, es, pt, de, hu) są maszynowe i nie sprawdzili ich jeszcze rodzimi użytkownicy. Poprawki mile widziane.",
   "s_foot": "Licencja MIT · Alexio · trom.tf",
-  "model_whisper": "Whisper (offline, transkrybuje po nagraniu)",
+  "model_whisper": "Whisper (offline, transkrybuje po każdej pauzie, prawie na żywo)",
   "model_approx": "Dla tego języka nie ma modelu; używany jest najbliższy: %1$s."
 }

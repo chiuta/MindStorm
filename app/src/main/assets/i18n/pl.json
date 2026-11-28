@@ -99,6 +99,6 @@
  "view_starred": "Z gwiazdką",
  "view_time": "Najnowsze najpierw",
  "who_speaks": "Kto mówi?",
- "model_whisper": "Whisper (offline, transkrybuje po nagraniu)",
+ "model_whisper": "Whisper (offline, transkrybuje po każdej pauzie, prawie na żywo)",
  "model_approx": "Dla tego języka nie ma modelu; używany jest najbliższy: %1$s."
 }

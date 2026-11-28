@@ -38,7 +38,7 @@ object Models {
     }
 
     /** Mic înainte, mai bun după: „base" e rapid, „small" e mult mai exact pentru limbi cu puține date. */
-    val whisperCatalog = listOf(WEntry("ggml-base-q5_1.bin", 57), WEntry("ggml-small-q5_1.bin", 181))
+    val whisperCatalog = listOf(WEntry("ggml-tiny-q5_1.bin", 31), WEntry("ggml-base-q5_1.bin", 57), WEntry("ggml-small-q5_1.bin", 181))
 
     fun entry(lang: String): Entry? = catalog.firstOrNull { it.lang == lang }
 
@@ -47,6 +47,10 @@ object Models {
     private fun isModel(d: File) = d.isDirectory && (File(d, "conf/model.conf").exists() || File(d, "am").isDirectory)
 
     private fun whisperDir(ctx: Context) = File(root(ctx), "whisper")
+
+    /** Modelul pentru transcrierea în direct: „base" (echilibrul cel mai bun), apoi „tiny" (mai rapid), apoi „small". */
+    fun whisperLive(ctx: Context): File? =
+        listOf(1, 0, 2).mapNotNull { whisperCatalog.getOrNull(it) }.firstOrNull { whisperInstalledEntry(ctx, it) }?.let { whisperFile(ctx, it) }
 
     fun whisperFile(ctx: Context, e: WEntry) = File(whisperDir(ctx), e.file)
 

@@ -27,7 +27,7 @@ MINDSTORM është një aplikacion privat Android për mbledhjet mes ortakëve: r
 
 ## 27 gjuhë
 
-E gjithë ndërfaqja, kjo faqe dhe dokumentacioni ekzistojnë në 27 gjuhë. Transkriptim pa internet drejtpërdrejt (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Pas regjistrimit (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Përafërsisht, përmes gjuhës më të afërt: Qırımtatarca, Romani, Русиньскый. Njohja e të folurit e telefonit dhe shënimet e shkruara funksionojnë në çdo gjuhë.
+E gjithë ndërfaqja, kjo faqe dhe dokumentacioni ekzistojnë në 27 gjuhë. Transkriptim pa internet drejtpërdrejt (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Gati drejtpërdrejt, pas çdo pauze (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Përafërsisht, përmes gjuhës më të afërt: Qırımtatarca, Romani, Русиньскый. Njohja e të folurit e telefonit dhe shënimet e shkruara funksionojnë në çdo gjuhë.
 
 ## Privatësia
 

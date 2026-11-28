@@ -24,6 +24,7 @@ import org.json.JSONObject
 import org.vosk.Model
 import org.vosk.Recognizer
 import tf.trom.mindstorm.core.Recog
+import tf.trom.mindstorm.core.Utterances
 import tf.trom.mindstorm.core.WavReader
 import tf.trom.mindstorm.core.WavWriter
 import java.io.File
@@ -32,7 +33,8 @@ import java.io.File
  * Înregistrare în prim-plan (merge cu ecranul stins). Trei motoare:
  *  - "vosk": microfon -> Vosk offline, text în direct; audio-ul se păstrează doar dacă ai cerut;
  *  - "system": recunoscătorul vocal al telefonului (ideal pe dispozitiv), fără audio salvat;
- *  - "record": doar înregistrează (WAV), transcrierea se face mai târziu, tot offline.
+ *  - "record": doar înregistrează (WAV), transcrierea se face mai târziu, tot offline;
+ *  - „wlive" (automat, pentru limbile fără model Vosk): Whisper în direct, un enunț după fiecare pauză.
  */
 class RecordingService : Service() {
     @Volatile private var running = false
@@ -76,11 +78,11 @@ class RecordingService : Service() {
         }
         var engine = Repo.prefs.engine
         if (engine == "vosk" && Models.installed(this, session.lang) == null) {
-            // Fără model Vosk pentru limba ședinței: Whisper (înregistrare, apoi transcriere offline) dacă e instalat,
+            // Fără model Vosk pentru limba ședinței: Whisper în direct (transcriere la fiecare pauză) dacă e instalat,
             // altfel recunoscătorul telefonului; dacă limba are model Vosk de descărcat, rămâne eroarea „instalează modelul".
-            val whisperOk = WhisperLib.available() && Models.whisperInstalled(this) != null && Recog.whisperCode(session.lang) != null
+            val whisperOk = WhisperLib.available() && Models.whisperLive(this) != null && Recog.whisperCode(session.lang) != null
             engine = when {
-                whisperOk -> "record"
+                whisperOk -> "wlive"
                 Models.entry(session.lang) == null -> "system"
                 else -> "vosk"
             }
@@ -94,9 +96,13 @@ class RecordingService : Service() {
         baseMs = session.recordedMs
         t0 = SystemClock.elapsedRealtime()
         running = true
-        Rec.update { RecUi(running = true, loading = engine == "vosk", sessionId = id) }
+        Rec.update { RecUi(running = true, loading = engine == "vosk" || engine == "wlive", sessionId = id) }
 
-        if (engine == "system") startSystem(session.lang) else startAudio(session.lang, engine == "vosk", model)
+        when (engine) {
+            "system" -> startSystem(session.lang)
+            "wlive" -> startAudio(session.lang, true, null, Models.whisperLive(this), Recog.whisperCode(session.lang))
+            else -> startAudio(session.lang, engine == "vosk", model, null, null)
+        }
     }
 
     private fun fail(errKey: String) {
@@ -141,7 +147,7 @@ class RecordingService : Service() {
     // ---------------------------------------------------------------- microfon (Vosk / doar audio)
 
     @SuppressLint("MissingPermission") // permisiunea se verifică în begin()
-    private fun startAudio(lang: String, live: Boolean, modelDir: File?) {
+    private fun startAudio(lang: String, live: Boolean, modelDir: File?, whisperModel: File?, whisperCode: String?) {
         val id = sessionId
         worker = Thread({
             var wav: WavWriter? = null
@@ -150,17 +156,34 @@ class RecordingService : Service() {
             var recog: Recognizer? = null
             var wavName: String? = null
             var errKey: String? = null
+            var wl: WhisperLive? = null
+            val seg = if (whisperModel != null) Utterances(RATE) else null
             try {
                 if (live && modelDir != null) {
                     model = Model(modelDir.absolutePath)
                     recog = Recognizer(model, RATE.toFloat())
+                }
+                if (whisperModel != null && whisperCode != null) {
+                    val w = WhisperLive(
+                        whisperModel, whisperCode,
+                        onFinal = { t, ms -> Repo.onUtterance(id, t, baseMs + ms) },
+                        onPartial = { p -> Rec.update { it.copy(partial = p) } },
+                    )
+                    if (w.ok) {
+                        w.start()
+                        wl = w
+                    } else {
+                        errKey = "err_no_model"
+                    }
                 }
                 val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
                 rec = AudioRecord(
                     MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO,
                     AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 16384),
                 )
-                if (rec.state != AudioRecord.STATE_INITIALIZED) {
+                if (errKey != null) {
+                    // modelul nu s-a putut încărca
+                } else if (rec.state != AudioRecord.STATE_INITIALIZED) {
                     errKey = "err_mic"
                 } else {
                     wavName = "audio-${System.currentTimeMillis()}.wav"
@@ -179,6 +202,7 @@ class RecordingService : Service() {
                     rec.startRecording()
                     Rec.update { it.copy(loading = false) }
                     val buf = ShortArray(4096)
+                    var lastPartialAt = 0L
                     while (running) {
                         val n = rec.read(buf, 0, buf.size)
                         if (n < 0) {
@@ -188,7 +212,14 @@ class RecordingService : Service() {
                         if (n == 0) continue
                         wav.write(buf, n)
                         val el = SystemClock.elapsedRealtime() - t0
-                        if (recog != null) {
+                        if (wl != null && seg != null) {
+                            for (c in seg.feed(buf, n)) wl.submitFinal(c.samples, c.startMs)
+                            if (el - lastPartialAt > 1500 && wl.idle()) {
+                                seg.snapshot()?.let { wl.submitPartial(it) }
+                                lastPartialAt = el
+                            }
+                            Rec.update { it.copy(elapsedMs = el) }
+                        } else if (recog != null) {
                             if (recog.acceptWaveForm(buf, n)) {
                                 val text = JSONObject(recog.result).optString("text")
                                 Rec.update { it.copy(partial = "", elapsedMs = el) }
@@ -202,14 +233,23 @@ class RecordingService : Service() {
                         }
                     }
                     rec.stop()
+                    if (wl != null && seg != null) {
+                        seg.flush()?.let { wl.submitFinal(it.samples, it.startMs) }
+                    }
                     if (recog != null) {
                         val text = JSONObject(recog.finalResult).optString("text")
                         if (text.isNotBlank()) Repo.onUtterance(id, text, baseMs + (SystemClock.elapsedRealtime() - t0))
                     }
                 }
             } catch (e: Throwable) {
-                errKey = errKey ?: if (model == null && live) "err_no_model" else "err_mic"
+                errKey = errKey ?: if (model == null && live && modelDir != null) "err_no_model" else "err_mic"
             } finally {
+                // Enunțurile rămase în coadă se termină de transcris (cu progres), apoi se eliberează modelul.
+                wl?.let { w ->
+                    Rec.update { it.copy(transcribing = true, progress = 0, partial = "") }
+                    runCatching { w.finish { p -> Rec.update { it.copy(progress = p) } } }
+                    Rec.update { it.copy(transcribing = false, progress = 100) }
+                }
                 runCatching { rec?.release() }
                 runCatching { recog?.close() }
                 runCatching { model?.close() }
@@ -411,7 +451,7 @@ object Transcriber {
                 // liniștea nu se trimite la model: Whisper „halucinează" text pe liniște
                 if (rms >= 0.004) {
                     val audio = buf.copyOf(maxOf(fill, 16000)) // minim o secundă
-                    val n = WhisperLib.transcribe(ctx, threads, code, audio)
+                    val n = WhisperLib.transcribe(ctx, threads, code, audio, false)
                     for (i in 0 until maxOf(n, 0)) {
                         val t = WhisperLib.segmentText(ctx, i).trim()
                         if (t.isEmpty() || noise.matches(t)) continue

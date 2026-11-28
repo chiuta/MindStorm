@@ -2,8 +2,23 @@ package tf.trom.mindstorm
 
 /** Punte către whisper.cpp (MIT), compilată din `src/main/cpp`. Există doar pe arm64-v8a și x86_64. */
 object WhisperLib {
+    /**
+     * Biblioteca arm64 e compilată cu dotprod + fp16 (ARMv8.2): pe un procesor mai vechi ar muri cu SIGILL,
+     * deci verificăm /proc/cpuinfo înainte s-o încărcăm. Dacă nu putem citi, nu riscăm.
+     */
+    private fun cpuOk(): Boolean {
+        if (android.os.Build.SUPPORTED_ABIS.firstOrNull() != "arm64-v8a") return true
+        return try {
+            val f = java.io.File("/proc/cpuinfo").readText()
+            f.contains("asimddp") && (f.contains("asimdhp") || f.contains("fphp"))
+        } catch (e: Throwable) {
+            false
+        }
+    }
+
     private val ok: Boolean by lazy {
         try {
+            if (!cpuOk()) return@lazy false
             System.loadLibrary("mindwhisper")
             true
         } catch (e: Throwable) {
@@ -17,8 +32,11 @@ object WhisperLib {
     @JvmStatic external fun initModel(path: String): Long
     @JvmStatic external fun freeModel(ctx: Long)
 
-    /** Transcrie 16 kHz mono float; întoarce numărul de segmente sau -1. */
-    @JvmStatic external fun transcribe(ctx: Long, threads: Int, lang: String, audio: FloatArray): Int
+    /**
+     * Transcrie 16 kHz mono float; întoarce numărul de segmente sau -1.
+     * [fast]: un enunț scurt, un singur segment, context audio redus (pentru transcrierea în direct).
+     */
+    @JvmStatic external fun transcribe(ctx: Long, threads: Int, lang: String, audio: FloatArray, fast: Boolean): Int
     @JvmStatic external fun segmentText(ctx: Long, index: Int): String
 
     /** Începutul segmentului, în sutimi de secundă. */

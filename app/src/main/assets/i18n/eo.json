@@ -99,6 +99,6 @@
  "view_starred": "Kun stelo",
  "view_time": "Plej novaj unue",
  "who_speaks": "Kiu parolas?",
- "model_whisper": "Whisper (senrete, transskribas post la registrado)",
+ "model_whisper": "Whisper (senrete, transskribas post ĉiu paŭzo, preskaŭ rekte)",
  "model_approx": "Por ĉi tiu lingvo ne ekzistas modelo; oni uzas la plej proksiman: %1$s."
 }

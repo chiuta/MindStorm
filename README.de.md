@@ -27,7 +27,7 @@ MINDSTORM ist eine private Android-App für Besprechungen unter Gesellschaftern:
 
 ## 27 Sprachen
 
-Die gesamte Oberfläche, diese Seite und die Dokumentation gibt es in 27 Sprachen. Offline-Transkription live (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Nach der Aufnahme (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Näherungsweise über die verwandteste Sprache: Qırımtatarca, Romani, Русиньскый. Die Spracherkennung des Telefons und getippte Notizen funktionieren in jeder Sprache.
+Die gesamte Oberfläche, diese Seite und die Dokumentation gibt es in 27 Sprachen. Offline-Transkription live (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Fast live, nach jeder Sprechpause (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Näherungsweise über die verwandteste Sprache: Qırımtatarca, Romani, Русиньскый. Die Spracherkennung des Telefons und getippte Notizen funktionieren in jeder Sprache.
 
 ## Datenschutz
 

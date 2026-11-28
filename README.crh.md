@@ -27,7 +27,7 @@ MINDSTORM — şerikler arasındaki toplaşuvlar içün hususiy Android programm
 
 ## 27 til
 
-Bütün interfeys, bu saife ve vesiqalar 27 tilde bar. İnternetsiz kanlı metinge çevirüv (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Yazuvdan soñ (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Taqriben, eñ yaqın til ile: Qırımtatarca, Romani, Русиньскый. Telefonnıñ lâf tanıması ve yazılğan notlar er tilde çalışa.
+Bütün interfeys, bu saife ve vesiqalar 27 tilde bar. İnternetsiz kanlı metinge çevirüv (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Her fasıldan soñ, deñ-degil kanlı (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Taqriben, eñ yaqın til ile: Qırımtatarca, Romani, Русиньскый. Telefonnıñ lâf tanıması ve yazılğan notlar er tilde çalışa.
 
 ## Hususiylik
 

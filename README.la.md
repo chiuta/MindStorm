@@ -27,7 +27,7 @@ MINDSTORM est applicatio Android privata pro conventibus sociorum: in telephono 
 
 ## 27 linguae
 
-Tota interfacies, haec pagina et documenta in 27 linguis exstant. Transcriptio sine rete in vivo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Post recordationem (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Fere, per linguam proximam: Qırımtatarca, Romani, Русиньскый. Agnitio vocis telephoni et notae scriptae in omni lingua operantur.
+Tota interfacies, haec pagina et documenta in 27 linguis exstant. Transcriptio sine rete in vivo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Paene in vivo, post singulas intermissiones (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Fere, per linguam proximam: Qırımtatarca, Romani, Русиньскый. Agnitio vocis telephoni et notae scriptae in omni lingua operantur.
 
 ## Secretum
 

@@ -27,7 +27,7 @@ MINDSTORM estas privata Android-aplikaĵo por kunsidoj inter partneroj: ĝi regi
 
 ## 27 lingvoj
 
-La tuta interfaco, ĉi tiu paĝo kaj la dokumentaro ekzistas en 27 lingvoj. Senreta transskribo rekte (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Post la registrado (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Proksimume, per la plej proksima lingvo: Qırımtatarca, Romani, Русиньскый. La parolrekono de la telefono kaj tajpitaj notoj funkcias en ĉiu lingvo.
+La tuta interfaco, ĉi tiu paĝo kaj la dokumentaro ekzistas en 27 lingvoj. Senreta transskribo rekte (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Preskaŭ rekte, post ĉiu paŭzo (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Proksimume, per la plej proksima lingvo: Qırımtatarca, Romani, Русиньскый. La parolrekono de la telefono kaj tajpitaj notoj funkcias en ĉiu lingvo.
 
 ## Privateco
 
