@@ -57,9 +57,9 @@ jobs:
           ls Payload/*.app | head -60
           echo "json: $(find Payload -name '*.json' | wc -l)  lproj: $(find Payload -name '*.lproj' | wc -l)"
           # 27 limbi în pachet
-          test "$(ls Payload/*.app/i18n/*.json | wc -l)" = 27
+          test "$(ls Payload/*.app/i18n/*.json | wc -l | tr -d ' ')" = 27
           test -f Payload/*.app/lexicon.json
-          test "$(ls -d Payload/*.app/*.lproj | wc -l)" -ge 27
+          test "$(ls -d Payload/*.app/*.lproj | wc -l | tr -d ' ')" -ge 27
           zip -qr ../mindstorm-unsigned.ipa Payload
           ls -la ../mindstorm-unsigned.ipa
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
