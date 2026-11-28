@@ -64,6 +64,18 @@ jobs:
             unset MINDSTORM_STORE_PASS MINDSTORM_KEY_PASS MINDSTORM_KEY_ALIAS
           fi
           gradle --no-daemon assembleRelease
+      - name: APK contents (native Whisper + Vosk libraries, 27 languages)
+        run: |
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          unzip -l "$apk" > "$RUNNER_TEMP/apk.txt"
+          for lib in libmindwhisper.so libvosk.so libjnidispatch.so; do
+            for abi in arm64-v8a x86_64; do
+              grep -q "lib/$abi/$lib" "$RUNNER_TEMP/apk.txt" || { echo "Lipsește lib/$abi/$lib"; exit 1; }
+            done
+          done
+          n=$(grep -c "assets/i18n/.*\.json" "$RUNNER_TEMP/apk.txt")
+          [ "$n" -eq 27 ] || { echo "Se așteptau 27 de limbi, sunt $n"; exit 1; }
+          unzip -l "$apk" | grep "lib/arm64-v8a/libmindwhisper.so" 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mindstorm-apk
