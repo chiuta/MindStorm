@@ -1,0 +1,76 @@
+name: Build iOS
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'shared/**', 'i18n/**', 'app/src/main/assets/i18n/**', 'tools/build-ios-strings.mjs', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['ios/**', 'shared/**', 'i18n/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: latest
+      - name: Textele de permisiuni în 27 de limbi
+        run: node tools/build-ios-strings.mjs
+      - name: Lexicon la zi
+        run: python3 tools/build-lexicon.py --check
+      - name: XcodeGen
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Xcode
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | head -30
+      - name: Teste unitare (simulator)
+        run: |
+          cd ios
+          DEST=$(xcrun simctl list devices available | grep -m1 -o 'iPhone [^(]*' | sed 's/ *$//')
+          echo "Simulator: $DEST"
+          xcodebuild test -project MindStorm.xcodeproj -scheme MindStorm \
+            -destination "platform=iOS Simulator,name=$DEST" \
+            -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO | tail -60
+          exit ${PIPESTATUS[0]}
+      - name: IPA nesemnat
+        run: |
+          cd ios
+          xcodebuild build -project MindStorm.xcodeproj -scheme MindStorm -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" | tail -30
+          app=$(ls -d build/Build/Products/Release-iphoneos/*.app | head -1)
+          rm -rf Payload && mkdir Payload && cp -R "$app" Payload/
+          # 27 limbi în pachet
+          test "$(ls Payload/*.app/i18n/*.json | wc -l)" = 27
+          test -f Payload/*.app/lexicon.json
+          test "$(ls -d Payload/*.app/*.lproj | wc -l)" -ge 27
+          zip -qr ../mindstorm-unsigned.ipa Payload
+          ls -la ../mindstorm-unsigned.ipa
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mindstorm-ios-unsigned
+          path: mindstorm-unsigned.ipa
+      - name: Atașează la release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -m1 versionName app/build.gradle.kts | sed 's/[^0-9.]//g')
+          cp mindstorm-unsigned.ipa "mindstorm-$VER-unsigned.ipa"
+          if gh release view "v$VER" >/dev/null 2>&1; then
+            gh release upload "v$VER" "mindstorm-$VER-unsigned.ipa" --clobber
+          fi
