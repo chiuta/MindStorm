@@ -80,4 +80,6 @@ const html = tpl
   .replaceAll('__REPO__', REPO);
 mkdirSync(join(root, 'docs'), { recursive: true });
 writeFileSync(join(root, 'docs/index.html'), html);
+// Pages poate servi din rădăcină (CNAME-ul e acolo) sau din docs/: aceeași pagină în ambele locuri.
+writeFileSync(join(root, 'index.html'), html);
 console.log(`ok: ${LANGS.length} languages, ${keys.length} keys each`);
