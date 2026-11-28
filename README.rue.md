@@ -8,7 +8,7 @@
 
 MINDSTORM є приватна проґрама про Android/iOS про стрічі партнерів: записує і росшыфровує в телефоні, дозволят упорядковати кажду ідею подля важности — важне, принципове, ідея про спробу — і експортує чістый звіт просто до ватой бібліотеки CartaColibri.
 
-**[Звантажити APK](https://github.com/chiuta/MindStorm/releases/latest)** · [Выходный код](https://github.com/chiuta/MindStorm)
+**[Звантажити APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Скачати IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Выходный код](https://github.com/chiuta/MindStorm)
 
 ## Што робить
 

@@ -88,9 +88,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
-          cp app/build/outputs/apk/release/*.apk "mindstorm-$VER.apk"
+          cp app/build/outputs/apk/release/*.apk mindstorm.apk
           if gh release view "v$VER" >/dev/null 2>&1; then
-            gh release upload "v$VER" "mindstorm-$VER.apk" --clobber
+            gh release upload "v$VER" mindstorm.apk --clobber
           else
-            gh release create "v$VER" "mindstorm-$VER.apk" --target "${{ github.sha }}" --title "MINDSTORM $VER (beta)" --generate-notes
+            gh release create "v$VER" mindstorm.apk --target "${{ github.sha }}" --title "MINDSTORM $VER (beta)" --generate-notes
           fi

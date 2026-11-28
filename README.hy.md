@@ -8,7 +8,7 @@
 
 MINDSTORM-ը մասնավոր Android/iOS ծրագիր է գործընկերների հանդիպումների համար. այն ձայնագրում և տառադարձում է հեռախոսում, թույլ է տալիս յուրաքանչյուր գաղափար դասավորել ըստ կշռի՝ կարևոր, սկզբունքային, փորձելու գաղափար, և մաքուր հաշվետվություն արտահանում է ուղիղ ձեր CartaColibri գրադարան։
 
-**[Ներբեռնել APK-ն](https://github.com/chiuta/MindStorm/releases/latest)** · [Սկզբնական կոդ](https://github.com/chiuta/MindStorm)
+**[Ներբեռնել APK-ն](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Ներբեռնել IPA-ն](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Սկզբնական կոդ](https://github.com/chiuta/MindStorm)
 
 ## Ինչ է անում
 

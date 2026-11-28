@@ -53,7 +53,7 @@ const readme = (c) => {
   const body = [
     `# MINDSTORM`, '', `> ${t.s_tagline}`, '', switcher(c), '',
     `<div${d}>`, '', t.s_lead, '',
-    `**[${t.s_dl}](${REPO}/releases/latest)** · [${t.s_src}](${REPO})`, '',
+    `**[${t.s_dl}](${REPO}/releases/latest/download/mindstorm.apk)** · **[${t.s_ios_dl}](${REPO}/releases/latest/download/mindstorm.ipa)** · [${t.s_src}](${REPO})`, '',
     `## ${t.s_h_feat}`, '',
     ...[1, 2, 3, 4, 5, 6].map((i) => `- **${t['s_f' + i + 't']}** — ${t['s_f' + i + 'd']}`), '',
     `## ${t.s_h_how}`, '', `1. ${t.s_step1}`, `2. ${t.s_step2}`, `3. ${t.s_step3}`, '',

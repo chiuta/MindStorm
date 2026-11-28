@@ -8,7 +8,7 @@
 
 MINDSTORM estas privata Android/iOS-aplikaĵo por kunsidoj inter partneroj: ĝi registras kaj transskribas en la telefono, lasas vin ordigi ĉiun ideon laŭ pezo — grava, principa, ideo por provo — kaj eksportas puran raporton rekte en vian bibliotekon CartaColibri.
 
-**[Elŝuti la APK-on](https://github.com/chiuta/MindStorm/releases/latest)** · [Fontkodo](https://github.com/chiuta/MindStorm)
+**[Elŝuti la APK-on](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Elŝuti la IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Fontkodo](https://github.com/chiuta/MindStorm)
 
 ## Kion ĝi faras
 

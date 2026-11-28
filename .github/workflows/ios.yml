@@ -72,7 +72,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VER=$(grep -m1 versionName app/build.gradle.kts | sed 's/[^0-9.]//g')
-          cp mindstorm-unsigned.ipa "mindstorm-$VER-unsigned.ipa"
-          if gh release view "v$VER" >/dev/null 2>&1; then
-            gh release upload "v$VER" "mindstorm-$VER-unsigned.ipa" --clobber
-          fi
+          cp mindstorm-unsigned.ipa mindstorm.ipa
+          # release-ul îl creează jobul APK; așteptăm să apară (până la 20 min)
+          for i in $(seq 1 40); do
+            if gh release view "v$VER" >/dev/null 2>&1; then gh release upload "v$VER" mindstorm.ipa --clobber; exit 0; fi
+            sleep 30
+          done
+          echo "Release-ul v$VER nu există"; exit 1
