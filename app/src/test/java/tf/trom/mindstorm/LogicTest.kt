@@ -158,7 +158,7 @@ class LogicTest {
 
     @Test fun bundleHasCartaColibriExport() {
         val b = CartaBundle.build(sample(), libraryPath = "/home/alex/Carta/", now = 1_800_000_100_000L)
-        assertEquals("mindstorm/${Util.isoDate(sample().createdAt)}-sedinta-asociatilor-buget-2027", b.folder)
+        assertEquals("mindstorm/${Util.isoDate(sample().createdAt)}-sedinta-asociatilor-buget-2027-${sample().id.take(4)}", b.folder)
         assertTrue(b.files.containsKey(b.reportPath))
         assertTrue(b.files.containsKey("cartacolibri-export.json"))
         val j = JSONObject(String(b.files.getValue("cartacolibri-export.json"), Charsets.UTF_8))

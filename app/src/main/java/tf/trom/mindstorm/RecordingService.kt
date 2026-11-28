@@ -56,7 +56,14 @@ class RecordingService : Service() {
 
     private fun begin(id: String) {
         // startForeground trebuie apelat repede după startForegroundService, chiar dacă renunțăm apoi.
-        startForeground(NOTIF_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+        try {
+            startForeground(NOTIF_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+        } catch (e: Exception) {
+            // Android 14+: tipul „microphone" cere RECORD_AUDIO deja acordat, altfel aruncă SecurityException.
+            Rec.update { RecUi(error = "err_no_perm") }
+            stopSelf()
+            return
+        }
         val session = Repo.load(id)
         if (running || session == null) {
             if (!running) stopSelf()
@@ -147,6 +154,16 @@ class RecordingService : Service() {
                 } else {
                     wavName = "audio-${System.currentTimeMillis()}.wav"
                     wav = WavWriter(File(Repo.audioDir(id), wavName), RATE)
+                    val wn = wavName
+                    val keepNow = Repo.prefs.keepAudio
+                    // Înregistrat în ședință de la început: după o cădere, fișierul nu rămâne orfan.
+                    Repo.updateById(id) { s ->
+                        when {
+                            !live -> s.copy(pendingAudio = s.pendingAudio + wn)
+                            keepNow != "never" -> s.copy(audioFiles = s.audioFiles + wn)
+                            else -> s
+                        }
+                    }
                     t0 = SystemClock.elapsedRealtime()
                     rec.startRecording()
                     Rec.update { it.copy(loading = false) }
@@ -199,16 +216,16 @@ class RecordingService : Service() {
         val keep = Repo.prefs.keepAudio
         val file = wavName?.let { File(Repo.audioDir(id), it) }
         val exists = file != null && file.exists() && file.length() > WavWriter.HEADER
-        if (!exists) file?.delete()
+        if (file != null && (!exists || (live && keep == "never"))) file.delete()
         val dur = if (ok || totalMs > 0) totalMs.coerceAtLeast(0) else 0
         Repo.updateById(id) { s ->
             var next = s.copy(recordedMs = s.recordedMs + dur)
-            if (exists && wavName != null) {
-                next = when {
-                    !live -> next.copy(pendingAudio = next.pendingAudio + wavName)
-                    keep == "never" -> { file?.delete(); next }
-                    else -> next.copy(audioFiles = next.audioFiles + wavName)
-                }
+            if (wavName != null) {
+                val dropped = !exists || (live && keep == "never")
+                next = next.copy(
+                    pendingAudio = if (dropped || live) next.pendingAudio - wavName else (next.pendingAudio - wavName) + wavName,
+                    audioFiles = if (dropped || !live) next.audioFiles - wavName else (next.audioFiles - wavName) + wavName,
+                )
             }
             next
         }
@@ -310,13 +327,19 @@ object Transcriber {
             try {
                 val m = Model(model.absolutePath)
                 try {
-                    for (name in s.pendingAudio) {
+                    // Momentele notelor: fișierele în așteptare se așază la sfârșitul timpului înregistrat.
+                    val lens = s.pendingAudio.map { n ->
+                        File(Repo.audioDir(sessionId), n).let { f -> if (f.exists()) (f.length() - WavWriter.HEADER).coerceAtLeast(0) / 32 else 0L }
+                    }
+                    var offset = (s.recordedMs - lens.sum()).coerceAtLeast(0)
+                    for ((idx, name) in s.pendingAudio.withIndex()) {
                         val f = File(Repo.audioDir(sessionId), name)
                         if (!f.exists()) {
                             Repo.updateById(sessionId) { it.copy(pendingAudio = it.pendingAudio - name) }
                             continue
                         }
-                        transcribeFile(m, f, sessionId)
+                        transcribeFile(m, f, sessionId, offset)
+                        offset += lens[idx]
                         val keep = Repo.prefs.keepAudio
                         if (keep == "never") f.delete()
                         Repo.updateById(sessionId) {
@@ -336,7 +359,7 @@ object Transcriber {
         }, "mindstorm-transcribe").start()
     }
 
-    private fun transcribeFile(m: Model, f: File, sessionId: String) {
+    private fun transcribeFile(m: Model, f: File, sessionId: String, offsetMs: Long) {
         Recognizer(m, 16000f).use { r ->
             WavReader(f).use { w ->
                 val buf = ShortArray(4096)
@@ -348,12 +371,12 @@ object Transcriber {
                     pos += n
                     if (r.acceptWaveForm(buf, n)) {
                         val t = JSONObject(r.result).optString("text")
-                        if (t.isNotBlank()) Repo.onUtterance(sessionId, t, pos * 1000 / 16000)
+                        if (t.isNotBlank()) Repo.onUtterance(sessionId, t, offsetMs + pos * 1000 / 16000)
                     }
                     Rec.update { it.copy(progress = (pos * 100 / total).toInt().coerceIn(0, 99)) }
                 }
                 val t = JSONObject(r.finalResult).optString("text")
-                if (t.isNotBlank()) Repo.onUtterance(sessionId, t, pos * 1000 / 16000)
+                if (t.isNotBlank()) Repo.onUtterance(sessionId, t, offsetMs + pos * 1000 / 16000)
             }
         }
     }

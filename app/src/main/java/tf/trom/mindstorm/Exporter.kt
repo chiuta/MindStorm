@@ -65,7 +65,6 @@ object Exporter {
             val name = parts.last()
             dir.findFile(name)?.delete()
             val mime = when (name.substringAfterLast('.', "")) {
-                "md", "txt" -> "text/plain"
                 "json" -> "application/json"
                 else -> "application/octet-stream"
             }

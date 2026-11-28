@@ -1,41 +1,82 @@
-name: build
+name: Build APK
 on:
   push:
     branches: [main]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
-permissions:
-  contents: write
+
+# Nicio permisiune implicită: fiecare job cere strict ce-i trebuie.
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
-  build:
+  docs:
+    # Traduceri complete, aceleași substituții în toate limbile, fișiere generate la zi.
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '24' }
-      - name: i18n check and generated files up to date
-        run: |
-          node tools/build-i18n.mjs
-          git diff --exit-code -- README*.md docs app/src/main/assets
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: latest
+      - name: Verifică versiunea Node (>= 24)
+        run: node -e "if (+process.versions.node.split('.')[0] < 24) { console.error('Node prea vechi'); process.exit(1) }"
+      - run: node tools/build-i18n.mjs
+      - name: Fișierele generate sunt la zi
+        run: git diff --exit-code --stat || { echo "Rulează node tools/build-i18n.mjs și fă commit."; exit 1; }
+
+  apk:
+    needs: docs
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '21' }
-      - uses: android-actions/setup-android@v3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Accept Android SDK licenses (SDK preinstalled on runner)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.14.3' }
+        with:
+          gradle-version: '8.14.3'
       - name: Unit tests
         run: gradle --no-daemon testDebugUnitTest
-      - name: Release APK
-        run: gradle --no-daemon assembleRelease
-      - name: Name APK
-        run: cp app/build/outputs/apk/release/app-release.apk MINDSTORM.apk
-      - uses: actions/upload-artifact@v4
-        with: { name: MINDSTORM-apk, path: MINDSTORM.apk }
-      - name: Publish release
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Build release APK
+        env:
+          MINDSTORM_KEYSTORE_B64: ${{ secrets.MINDSTORM_KEYSTORE_B64 }}
+          MINDSTORM_STORE_PASS: ${{ secrets.MINDSTORM_STORE_PASS }}
+          MINDSTORM_KEY_PASS: ${{ secrets.MINDSTORM_KEY_PASS }}
+          MINDSTORM_KEY_ALIAS: ${{ secrets.MINDSTORM_KEY_ALIAS }}
         run: |
-          V=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
-          gh release view "v$V" >/dev/null 2>&1 \
-            && gh release upload "v$V" MINDSTORM.apk --clobber \
-            || gh release create "v$V" MINDSTORM.apk --title "MINDSTORM $V" --notes-file CHANGELOG.md
+          if [ -n "$MINDSTORM_KEYSTORE_B64" ]; then
+            echo "$MINDSTORM_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/mindstorm.jks"
+            export MINDSTORM_KEYSTORE="$RUNNER_TEMP/mindstorm.jks"
+          else
+            unset MINDSTORM_STORE_PASS MINDSTORM_KEY_PASS MINDSTORM_KEY_ALIAS
+          fi
+          gradle --no-daemon assembleRelease
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mindstorm-apk
+          path: app/build/outputs/apk/release/*.apk
+      - name: Publish release (version from build.gradle.kts)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          cp app/build/outputs/apk/release/*.apk "mindstorm-$VER.apk"
+          if gh release view "v$VER" >/dev/null 2>&1; then
+            gh release upload "v$VER" "mindstorm-$VER.apk" --clobber
+          else
+            gh release create "v$VER" "mindstorm-$VER.apk" --target "${{ github.sha }}" --title "MINDSTORM $VER (beta)" --generate-notes
+          fi

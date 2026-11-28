@@ -27,7 +27,7 @@ object CartaBundle {
         libraryPath: String = "",
         now: Long = System.currentTimeMillis(),
     ): Bundle {
-        val folder = "mindstorm/${Util.isoDate(s.createdAt)}-${Util.slug(s.title)}"
+        val folder = "mindstorm/${Util.isoDate(s.createdAt)}-${Util.slug(s.title)}-${s.id.take(4)}"
         val reportPath = "$folder/report.md"
         val md = Report.markdown(s, labels, now).toByteArray(Charsets.UTF_8)
 

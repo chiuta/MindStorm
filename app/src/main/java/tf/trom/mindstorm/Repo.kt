@@ -2,6 +2,7 @@ package tf.trom.mindstorm
 
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import tf.trom.mindstorm.core.AutoTagger
 import tf.trom.mindstorm.core.Importance
 import tf.trom.mindstorm.core.Kind
@@ -29,8 +30,9 @@ data class RecUi(
 object Rec {
     val ui = MutableStateFlow(RecUi())
 
+    /** Atomic: serviciul, firul audio și UI scriu simultan. */
     fun update(f: (RecUi) -> RecUi) {
-        ui.value = f(ui.value)
+        ui.update(f)
     }
 }
 
@@ -53,7 +55,16 @@ object Repo {
         store = SessionStore(File(app.filesDir, "sessions"))
         prefs = Prefs(app)
         sessions.value = store.list()
+        purgeOrphanAudio()
         purgeOldAudio()
+    }
+
+    /** WAV-uri neînregistrate în nicio ședință (rămase după o cădere): se șterg, ca audio să nu persiste pe nedrept. */
+    private fun purgeOrphanAudio() {
+        for (s in sessions.value) {
+            val known = (s.audioFiles + s.pendingAudio).toSet()
+            store.dir(s.id).listFiles { f -> f.extension == "wav" && f.name !in known }?.forEach { it.delete() }
+        }
     }
 
     fun audioDir(id: String): File = store.dir(id).apply { mkdirs() }
@@ -96,7 +107,7 @@ object Repo {
         val next = f(base)
         store.save(next)
         if (current.value?.id == id) current.value = next
-        sessions.value = store.list()
+        sessions.value = (sessions.value.filterNot { it.id == id } + next).sortedByDescending { it.createdAt }
     }
 
     fun update(f: (Session) -> Session) {
