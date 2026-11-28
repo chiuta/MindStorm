@@ -2,7 +2,7 @@
 
 > Դուք խոսում եք։ Նա գրում է։ Դուք դասավորում եք գաղափարները։ Խոսքերը մնում են։
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · **Հայերեն** · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · **Հայերեն** · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM-ը մասնավոր Android ծրագիր է գործընկերների
 
 ## 27 լեզու
 
-Ամբողջ ինտերֆեյսը, այս էջը և փաստաթղթերը կան 27 լեզվով։ Ուղիղ օֆլայն տառադարձումը պահանջում է խոսքի մոդել. պատրաստ է ռումիներենի, անգլերենի, ֆրանսերենի, իտալերենի, իսպաներենի, պորտուգալերենի, գերմաներենի, ռուսերենի, ուկրաիներենի, թուրքերենի, չեխերենի և լեհերենի համար. այլ լեզուների համար օգտվեք հեռախոսի ճանաչիչից, ներմուծեք մոդել կամ մուտքագրեք նոթերը։
+Ամբողջ ինտերֆեյսը, այս էջը և փաստաթղթերը կան 27 լեզվով։ Օֆլայն տառադարձում ուղիղ եթերում (Vosk)՝ English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto։ Ձայնագրությունից հետո (Whisper)՝ Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש։ Մոտավորապես՝ ամենամոտ լեզվի միջոցով՝ Qırımtatarca, Romani, Русиньскый։ Հեռախոսի խոսքի ճանաչումը և մուտքագրված նոթերը աշխատում են բոլոր լեզուներով։
 
 ## Գաղտնիություն
 

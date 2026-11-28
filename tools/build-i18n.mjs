@@ -11,9 +11,16 @@ const LANGS = [
   ['el', 'Ελληνικά'], ['hr', 'Hrvatski'], ['mk', 'Македонски'], ['pl', 'Polski'], ['ru', 'Русский'],
   ['sk', 'Slovenčina'], ['sr', 'Српски'], ['uk', 'Українська'], ['tr', 'Türkçe'], ['sq', 'Shqip'],
   ['hy', 'Հայերեն'], ['eo', 'Esperanto'], ['la', 'Latina'], ['crh', 'Qırımtatarca'],
-  ['rmy', 'Romani'], ['rue', 'Русинськый'], ['yi', 'ייִדיש'],
+  ['rmy', 'Romani'], ['rue', 'Русиньскый'], ['yi', 'ייִדיש'],
 ];
 const RTL = new Set(['yi']);
+// Acoperirea recunoașterii vocale — trebuie să coincidă cu Models.catalog și core/Recog.kt (verificat de testul Kotlin și de scriptul de mai jos).
+const VOSK = ['en', 'fr', 'it', 'es', 'pt', 'de', 'ru', 'uk', 'tr', 'cs', 'pl', 'eo'];
+const WHISPER = ['ro', 'hu', 'bg', 'hr', 'mk', 'sk', 'sr', 'sq', 'hy', 'el', 'la', 'yi'];
+const APPROX = ['crh', 'rmy', 'rue'];
+const nameOf = (c) => LANGS.find((l) => l[0] === c)[1];
+const list = (a) => a.map(nameOf).join(', ');
+const langsText = (s) => s.replace('%1$s', list(VOSK)).replace('%2$s', list(WHISPER)).replace('%3$s', list(APPROX));
 const load = (c) => JSON.parse(readFileSync(join(root, 'i18n', c + '.json'), 'utf8'));
 const data = Object.fromEntries(LANGS.map(([c]) => [c, load(c)]));
 const ref = data.en, keys = Object.keys(ref);
@@ -50,7 +57,7 @@ const readme = (c) => {
     `## ${t.s_h_feat}`, '',
     ...[1, 2, 3, 4, 5, 6].map((i) => `- **${t['s_f' + i + 't']}** — ${t['s_f' + i + 'd']}`), '',
     `## ${t.s_h_how}`, '', `1. ${t.s_step1}`, `2. ${t.s_step2}`, `3. ${t.s_step3}`, '',
-    `## ${t.s_h_langs}`, '', t.s_langs, '',
+    `## ${t.s_h_langs}`, '', langsText(t.s_langs), '',
     `## ${t.s_h_privacy}`, '', t.s_privacy, '',
     `## ${t.s_h_clean}`, '', t.s_clean, '', `*${t.s_mt}*`, '', `---`, t.s_foot, '', `</div>`, '',
   ];
@@ -59,7 +66,8 @@ const readme = (c) => {
 for (const [c] of LANGS) writeFileSync(join(root, c === 'en' ? 'README.md' : `README.${c}.md`), readme(c));
 
 // 3. presentation page
-const site = Object.fromEntries(LANGS.map(([c]) => [c, Object.fromEntries(Object.entries(data[c]).filter(([k]) => k.startsWith('s_')))]));
+const site = Object.fromEntries(LANGS.map(([c]) => [c, Object.fromEntries(Object.entries(data[c]).filter(([k]) => k.startsWith('s_')).map(([k, v]) => [k, k === 's_langs' ? langsText(v) : v]))]));
+if (new Set([...VOSK, ...WHISPER, ...APPROX]).size !== LANGS.length) { console.error('coverage lists do not cover all languages'); process.exit(1); }
 const tpl = readFileSync(join(root, 'tools/site.template.html'), 'utf8');
 const html = tpl
   .replace('/*__LANGS__*/', JSON.stringify(LANGS))

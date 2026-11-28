@@ -13,6 +13,7 @@ import tf.trom.mindstorm.core.Importance
 import tf.trom.mindstorm.core.Kind
 import tf.trom.mindstorm.core.Note
 import tf.trom.mindstorm.core.Participant
+import tf.trom.mindstorm.core.Recog
 import tf.trom.mindstorm.core.Report
 import tf.trom.mindstorm.core.Session
 import tf.trom.mindstorm.core.SessionJson
@@ -221,5 +222,21 @@ class LogicTest {
         assertEquals(Importance.IMPORTANT, AutoTagger.suggest("Это очень важно", "ru").importance)
         assertEquals(Kind.QUESTION, AutoTagger.suggest("Хто відповідальний?", "uk").kind)
         assertEquals(Importance.NONE, AutoTagger.suggest("hello", "xx").importance)
+    }
+
+    @Test fun everyOf27LanguagesHasASpeechRoute() {
+        val all = listOf(
+            "ro", "en", "fr", "it", "es", "pt", "de", "hu", "bg", "crh", "cs", "el", "eo", "hr", "hy", "la",
+            "mk", "pl", "rmy", "ru", "rue", "sk", "sq", "sr", "tr", "uk", "yi",
+        )
+        assertEquals(27, all.size)
+        for (l in all) assertTrue("no speech route for $l", Models.entry(l) != null || Recog.whisperCode(l) != null)
+        assertEquals("tr", Recog.approxOf("crh"))
+        assertEquals("uk", Recog.approxOf("rue"))
+        assertEquals("ro", Recog.approxOf("rmy"))
+        assertNull(Recog.approxOf("tr"))
+        // modelul Vosk pentru română nu există în lista oficială: nu se promite
+        assertNull(Models.entry("ro"))
+        assertEquals("ro", Recog.whisperCode("ro"))
     }
 }

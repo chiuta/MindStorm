@@ -98,5 +98,7 @@
  "view_speaker": "Podle řečníka",
  "view_starred": "S hvězdičkou",
  "view_time": "Nejnovější první",
- "who_speaks": "Kdo mluví?"
+ "who_speaks": "Kdo mluví?",
+ "model_whisper": "Whisper (offline, přepisuje po nahrávání)",
+ "model_approx": "Pro tento jazyk model neexistuje; použije se nejbližší: %1$s."
 }

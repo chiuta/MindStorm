@@ -122,11 +122,13 @@
   "s_step2": "Kaydet'e basın. Görüşme ilerledikçe konuşanın adına dokunun; önemli olanı işaretleyin.",
   "s_step3": "Raporu dışa aktarın: paylaşın veya CartaColibri ile eşitlenen bir klasöre kaydedin.",
   "s_h_langs": "27 dil",
-  "s_langs": "Arayüzün tamamı, bu sayfa ve belgeler 27 dilde bulunur. Canlı çevrimdışı döküm bir konuşma modeli ister: Rumence, İngilizce, Fransızca, İtalyanca, İspanyolca, Portekizce, Almanca, Rusça, Ukraynaca, Türkçe, Çekçe ve Lehçe için hazırdır; diğer diller için telefonun tanıyıcısını kullanın, bir model içe aktarın veya notlarınızı yazın.",
+  "s_langs": "Arayüzün tamamı, bu sayfa ve belgeler 27 dilde bulunur. Çevrimdışı canlı döküm (Vosk): %1$s. Kayıttan sonra (Whisper): %2$s. Yaklaşık olarak, en yakın dil üzerinden: %3$s. Telefonun konuşma tanıma özelliği ve yazılan notlar her dilde çalışır.",
   "s_h_privacy": "Gizlilik",
   "s_privacy": "Her şey telefonda kalır. Ağ yalnızca isteğe bağlı konuşma modeli indirmek için kullanılır. Ne zaman ve nereye aktaracağınızı siz seçersiniz.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM, biçimlerin ve API'lerin herkese açık tanımlarından sıfırdan yazıldı. Başka not alma veya kayıt uygulamalarından kod, metin ya da veri içermez.",
   "s_mt": "Sekiz temel dil (ro, en, fr, it, es, pt, de, hu) dışındaki çeviriler makine çevirisidir ve henüz anadili konuşanlarca gözden geçirilmemiştir. Düzeltmeler memnuniyetle karşılanır.",
-  "s_foot": "MIT lisansı · Alexio · trom.tf"
+  "s_foot": "MIT lisansı · Alexio · trom.tf",
+  "model_whisper": "Whisper (çevrimdışı, kayıttan sonra yazıya döker)",
+  "model_approx": "Bu dil için model yok; en yakın dil kullanılır: %1$s."
 }

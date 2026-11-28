@@ -98,5 +98,7 @@
  "view_speaker": "Beszélő szerint",
  "view_starred": "Csillagozott",
  "view_time": "Legújabb elöl",
- "who_speaks": "Ki beszél?"
+ "who_speaks": "Ki beszél?",
+ "model_whisper": "Whisper (offline, a felvétel után írja át)",
+ "model_approx": "Ehhez a nyelvhez nincs modell; a legközelebbit használja: %1$s."
 }

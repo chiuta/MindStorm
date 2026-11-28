@@ -2,7 +2,7 @@
 
 > Vorbești. Scrie. Ordonezi ideile. Păstrezi cuvintele.
 
-[English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM este o aplicație Android privată pentru ședințe între asociați: 
 
 ## 27 de limbi
 
-Toată interfața, această pagină și documentația există în 27 de limbi. Transcrierea offline în direct cere un model vocal: gata făcut pentru română, engleză, franceză, italiană, spaniolă, portugheză, germană, rusă, ucraineană, turcă, cehă și poloneză; pentru celelalte limbi folosești recunoscătorul telefonului, imporți un model sau tastezi notițele.
+Întreaga interfață, această pagină și documentația există în 27 de limbi. Transcriere offline, în direct (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. După înregistrare (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Aproximativ, prin cea mai apropiată limbă: Qırımtatarca, Romani, Русиньскый. Recunoașterea vocală a telefonului și notele scrise merg în toate limbile.
 
 ## Confidențialitate
 

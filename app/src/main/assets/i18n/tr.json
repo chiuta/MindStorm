@@ -98,5 +98,7 @@
  "view_speaker": "Konuşmacıya göre",
  "view_starred": "Yıldızlılar",
  "view_time": "Önce en yeniler",
- "who_speaks": "Kim konuşuyor?"
+ "who_speaks": "Kim konuşuyor?",
+ "model_whisper": "Whisper (çevrimdışı, kayıttan sonra yazıya döker)",
+ "model_approx": "Bu dil için model yok; en yakın dil kullanılır: %1$s."
 }

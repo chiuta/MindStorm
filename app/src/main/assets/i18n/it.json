@@ -98,5 +98,7 @@
  "view_speaker": "Per interlocutore",
  "view_starred": "Preferiti",
  "view_time": "Prima le più recenti",
- "who_speaks": "Chi sta parlando?"
+ "who_speaks": "Chi sta parlando?",
+ "model_whisper": "Whisper (offline, trascrive dopo la registrazione)",
+ "model_approx": "Per questa lingua non esiste un modello; si usa la più vicina: %1$s."
 }

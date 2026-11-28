@@ -98,5 +98,7 @@
  "view_speaker": "Lâf etkenge köre",
  "view_starred": "Yıldızlı",
  "view_time": "Evel eñ yañılar",
- "who_speaks": "Kim laf ete?"
+ "who_speaks": "Kim laf ete?",
+ "model_whisper": "Whisper (internetsiz, yazuvdan soñ metinge çevire)",
+ "model_approx": "Bu til içün model yoq; eñ yaqını qullanıla: %1$s."
 }

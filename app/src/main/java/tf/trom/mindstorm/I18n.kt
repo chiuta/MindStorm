@@ -45,7 +45,8 @@ object I18n {
 
     /** „auto" -> limba telefonului dacă o știm, altfel engleză. */
     fun resolve(pref: String): String {
-        val want = if (pref == "auto") Locale.getDefault().language else pref
+        // Android vechi dă „ji" pentru idiș
+        val want = if (pref == "auto") Locale.getDefault().language.let { if (it == "ji") "yi" else it } else pref
         return LANGS.firstOrNull { it.code == want }?.code ?: "en"
     }
 

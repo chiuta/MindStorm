@@ -2,7 +2,7 @@
 
 > Hablas. Escribe. Ordenas las ideas. Conservas las palabras.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM es una aplicación Android privada para reuniones entre socios: graba 
 
 ## 27 idiomas
 
-Toda la interfaz, esta página y la documentación existen en 27 idiomas. La transcripción sin conexión en directo necesita un modelo de voz: listo para rumano, inglés, francés, italiano, español, portugués, alemán, ruso, ucraniano, turco, checo y polaco; para otros idiomas usa el reconocedor del teléfono, importa un modelo o escribe tus notas.
+Toda la interfaz, esta página y la documentación existen en 27 idiomas. Transcripción sin conexión, en directo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Tras la grabación (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Aproximada, mediante el idioma más cercano: Qırımtatarca, Romani, Русиньскый. El reconocimiento de voz del teléfono y las notas escritas funcionan en todos los idiomas.
 
 ## Privacidad
 

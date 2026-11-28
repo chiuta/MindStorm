@@ -2,7 +2,7 @@
 
 > Flisni. Shkruan. Rendisni idetë. Ruani fjalët.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · **Shqip** · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · **Shqip** · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM është një aplikacion privat Android për mbledhjet mes ortakëve: r
 
 ## 27 gjuhë
 
-E gjithë ndërfaqja, kjo faqe dhe dokumentacioni ekzistojnë në 27 gjuhë. Transkriptimi drejtpërdrejt pa internet kërkon një model të folurit: gati për rumanishten, anglishten, frëngjishten, italishten, spanjishten, portugalishten, gjermanishten, rusishten, ukrainasen, turqishten, çekishten dhe polonishten; për gjuhët e tjera përdorni njohësin e telefonit, importoni një model ose shkruani shënimet.
+E gjithë ndërfaqja, kjo faqe dhe dokumentacioni ekzistojnë në 27 gjuhë. Transkriptim pa internet drejtpërdrejt (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Pas regjistrimit (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Përafërsisht, përmes gjuhës më të afërt: Qırımtatarca, Romani, Русиньскый. Njohja e të folurit e telefonit dhe shënimet e shkruara funksionojnë në çdo gjuhë.
 
 ## Privatësia
 

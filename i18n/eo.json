@@ -122,11 +122,13 @@
   "s_step2": "Premu Registri. Tuŝu la nomon de la parolanto dum la konversacio; markuru la gravan.",
   "s_step3": "Eksportu la raporton: kunhavigu ĝin aŭ konservu en dosierujo sinkronigata kun CartaColibri.",
   "s_h_langs": "27 lingvoj",
-  "s_langs": "La tuta interfaco, ĉi tiu paĝo kaj la dokumentaro ekzistas en 27 lingvoj. Rekta senreta transskribo bezonas parolmodelon: preta por la rumana, angla, franca, itala, hispana, portugala, germana, rusa, ukraina, turka, ĉeĥa kaj pola; por aliaj lingvoj uzu la rekonilon de la telefono, importu modelon aŭ tajpu notojn.",
+  "s_langs": "La tuta interfaco, ĉi tiu paĝo kaj la dokumentaro ekzistas en 27 lingvoj. Senreta transskribo rekte (Vosk): %1$s. Post la registrado (Whisper): %2$s. Proksimume, per la plej proksima lingvo: %3$s. La parolrekono de la telefono kaj tajpitaj notoj funkcias en ĉiu lingvo.",
   "s_h_privacy": "Privateco",
   "s_privacy": "Ĉio restas en la telefono. La reto estas uzata nur por la nedeviga elŝuto de parolmodelo. Vi decidas kiam kaj kien eksporti.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM estis verkita de nulo laŭ publikaj priskriboj de formatoj kaj API-oj. Ĝi ne enhavas kodon, tekstojn aŭ datumojn el aliaj aplikaĵoj por notoj aŭ registrado.",
   "s_mt": "Tradukoj ekster la ok bazaj lingvoj (ro, en, fr, it, es, pt, de, hu) estas maŝinaj kaj ankoraŭ ne kontrolitaj de denaskaj parolantoj. Korektoj estas bonvenaj.",
-  "s_foot": "MIT-licenco · Alexio · trom.tf"
+  "s_foot": "MIT-licenco · Alexio · trom.tf",
+  "model_whisper": "Whisper (senrete, transskribas post la registrado)",
+  "model_approx": "Por ĉi tiu lingvo ne ekzistas modelo; oni uzas la plej proksiman: %1$s."
 }

@@ -56,6 +56,17 @@ class SystemStt(
         val tag = when (lang) {
             "en" -> "en-US"
             "pt" -> "pt-PT"
+            "ro" -> "ro-RO"
+            "sr" -> "sr-RS"
+            "el" -> "el-GR"
+            "hy" -> "hy-AM"
+            "sq" -> "sq-AL"
+            "mk" -> "mk-MK"
+            "uk" -> "uk-UA"
+            // fără recunoaștere proprie: cea mai apropiată limbă (aproximativ)
+            "crh" -> "tr-TR"
+            "rue" -> "uk-UA"
+            "rmy" -> "ro-RO"
             else -> lang
         }
         val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)

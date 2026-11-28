@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import tf.trom.mindstorm.core.Recog
 import tf.trom.mindstorm.core.VoiceCommands
 
 @Composable
@@ -114,7 +115,8 @@ fun SettingsScreen(onBack: () -> Unit) {
             Section(I18n.t("set_model") + " — " + I18n.nameOf(recLang))
             when {
                 installed -> Text(I18n.t("model_ok"))
-                entry == null -> Text(I18n.t("model_none"))
+                // fără model Vosk: dacă Whisper e disponibil, secțiunea Whisper de mai jos e calea; altfel mesajul vechi
+                entry == null -> if (!(Recog.whisperCode(recLang) != null && WhisperLib.available())) Text(I18n.t("model_none"))
                 else -> Text(I18n.t("model_missing"))
             }
             val pr = progress
@@ -136,6 +138,31 @@ fun SettingsScreen(onBack: () -> Unit) {
             }
             OutlinedButton(enabled = pr == null, onClick = { importer.launch(arrayOf("application/zip", "application/octet-stream")) }) {
                 Text(I18n.t("model_import"))
+            }
+
+            Recog.approxOf(recLang)?.let { Text(I18n.t("model_approx", I18n.nameOf(it)), style = MaterialTheme.typography.bodySmall) }
+            if (Recog.whisperCode(recLang) != null && WhisperLib.available()) {
+                Section(I18n.t("model_whisper"))
+                for (w in Models.whisperCatalog) {
+                    val have = remember(tick) { Models.whisperInstalledEntry(ctx, w) }
+                    if (have) {
+                        Text("${w.file} — " + I18n.t("model_ok"))
+                    } else if (pr == null) {
+                        Button(onClick = {
+                            progress = 0
+                            Thread {
+                                message = try {
+                                    Models.downloadWhisper(ctx, w) { progress = it }
+                                    I18n.t("model_ok")
+                                } catch (e: Exception) {
+                                    I18n.t("model_fail")
+                                }
+                                progress = null
+                                tick++
+                            }.start()
+                        }) { Text("${w.file} — " + I18n.t("model_get", w.mb)) }
+                    }
+                }
             }
             message?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
 

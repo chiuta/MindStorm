@@ -15,6 +15,13 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         // Vosk aduce biblioteci native: păstrăm doar arhitecturile telefoanelor reale (+ emulator x86_64).
+        externalNativeBuild {
+            cmake {
+                // Whisper (whisper.cpp) doar pe arm64 și x86_64; pe armeabi-v7a rămân Vosk și recunoașterea telefonului.
+                abiFilters("arm64-v8a", "x86_64")
+                arguments("-DANDROID_STL=c++_static", "-DCMAKE_BUILD_TYPE=Release")
+            }
+        }
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
@@ -48,6 +55,14 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
+
+    // whisper.cpp (MIT), compilat din src/main/cpp pentru motorul Whisper.
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
 }
 
 dependencies {

@@ -2,7 +2,7 @@
 
 > Tu vakeres. Voj rakhel. Tu urederes e misaja. O lava ačhon.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · **Romani** · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · **Romani** · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM si privatno Android aplikacija vaš o sastipe maškar ortaci: regiscri
 
 ## 27 čhiba
 
-Sa o interfejso, kadi strana the e dokumentacija si pe 27 čhiba. O sigo transkripto bi internetosko mangel vakeripnasko model: si gata vaš rumunikani, angliko, fransuzikani, italijanikani, španjolikani, portugalikani, nemcikani, rusikani, ukrajinikani, turcikani, čehikani the poljikani; vaš avre čhiba hasnin o pinjaripnaskoro le telefonosko, importin model vaj ramo notici.
+Sa o interfejso, kadi strana the e dokumentacija si pe 27 čhiba. Transkripto bi internetosko sigo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Palal o regiscripe (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Cirdo, pal i maj paše čhib: Qırımtatarca, Romani, Русиньскый. O pinjaripe vakeripnasko le telefonosko the e ramome notici kerel buti ande sakon čhib.
 
 ## Privatnost
 

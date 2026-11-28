@@ -23,6 +23,7 @@ import androidx.core.content.ContextCompat
 import org.json.JSONObject
 import org.vosk.Model
 import org.vosk.Recognizer
+import tf.trom.mindstorm.core.Recog
 import tf.trom.mindstorm.core.WavReader
 import tf.trom.mindstorm.core.WavWriter
 import java.io.File
@@ -74,8 +75,16 @@ class RecordingService : Service() {
             return
         }
         var engine = Repo.prefs.engine
-        // Limbile fără model offline în listă (și fără model importat) trec automat pe recunoscătorul telefonului.
-        if (engine == "vosk" && Models.entry(session.lang) == null && Models.installed(this, session.lang) == null) engine = "system"
+        if (engine == "vosk" && Models.installed(this, session.lang) == null) {
+            // Fără model Vosk pentru limba ședinței: Whisper (înregistrare, apoi transcriere offline) dacă e instalat,
+            // altfel recunoscătorul telefonului; dacă limba are model Vosk de descărcat, rămâne eroarea „instalează modelul".
+            val whisperOk = WhisperLib.available() && Models.whisperInstalled(this) != null && Recog.whisperCode(session.lang) != null
+            engine = when {
+                whisperOk -> "record"
+                Models.entry(session.lang) == null -> "system"
+                else -> "vosk"
+            }
+        }
         val model: File? = if (engine == "vosk") Models.installed(this, session.lang) else null
         if (engine == "vosk" && model == null) {
             fail("err_no_model")
@@ -311,54 +320,109 @@ class RecordingService : Service() {
     }
 }
 
-/** Transcrie mai târziu înregistrările în așteptare (WAV), offline, cu modelul Vosk al limbii ședinței. */
+/**
+ * Transcrie mai târziu înregistrările în așteptare (WAV), offline: cu modelul Vosk al limbii ședinței dacă
+ * există, altfel cu Whisper (limbi fără model Vosk).
+ */
 object Transcriber {
     fun run(ctx: Context, sessionId: String) {
         val app = ctx.applicationContext
         Repo.init(app)
         if (Rec.ui.value.transcribing) return
         val s = Repo.load(sessionId) ?: return
-        val model = Models.installed(app, s.lang)
-        if (model == null) {
+        val vosk = Models.installed(app, s.lang)
+        val code = Recog.whisperCode(s.lang)
+        val wmodel = if (vosk == null && code != null && WhisperLib.available()) Models.whisperInstalled(app) else null
+        if (vosk == null && wmodel == null) {
             Rec.update { it.copy(error = "err_no_model") }
             return
         }
         Rec.update { it.copy(transcribing = true, progress = 0, error = null) }
         Thread({
             var err: String? = null
+            var voskModel: Model? = null
+            var wctx = 0L
             try {
-                val m = Model(model.absolutePath)
-                try {
-                    // Momentele notelor: fișierele în așteptare se așază la sfârșitul timpului înregistrat.
-                    val lens = s.pendingAudio.map { n ->
-                        File(Repo.audioDir(sessionId), n).let { f -> if (f.exists()) (f.length() - WavWriter.HEADER).coerceAtLeast(0) / 32 else 0L }
+                if (vosk != null) {
+                    voskModel = Model(vosk.absolutePath)
+                } else {
+                    wctx = WhisperLib.initModel(wmodel!!.absolutePath)
+                    if (wctx == 0L) throw IllegalStateException("whisper init")
+                }
+                // Momentele notelor: fișierele în așteptare se așază la sfârșitul timpului înregistrat.
+                val lens = s.pendingAudio.map { n ->
+                    File(Repo.audioDir(sessionId), n).let { f -> if (f.exists()) (f.length() - WavWriter.HEADER).coerceAtLeast(0) / 32 else 0L }
+                }
+                var offset = (s.recordedMs - lens.sum()).coerceAtLeast(0)
+                for ((idx, name) in s.pendingAudio.withIndex()) {
+                    val f = File(Repo.audioDir(sessionId), name)
+                    if (!f.exists()) {
+                        Repo.updateById(sessionId) { it.copy(pendingAudio = it.pendingAudio - name) }
+                        continue
                     }
-                    var offset = (s.recordedMs - lens.sum()).coerceAtLeast(0)
-                    for ((idx, name) in s.pendingAudio.withIndex()) {
-                        val f = File(Repo.audioDir(sessionId), name)
-                        if (!f.exists()) {
-                            Repo.updateById(sessionId) { it.copy(pendingAudio = it.pendingAudio - name) }
-                            continue
-                        }
-                        transcribeFile(m, f, sessionId, offset)
-                        offset += lens[idx]
-                        val keep = Repo.prefs.keepAudio
-                        if (keep == "never") f.delete()
-                        Repo.updateById(sessionId) {
-                            it.copy(
-                                pendingAudio = it.pendingAudio - name,
-                                audioFiles = if (keep == "never") it.audioFiles else it.audioFiles + name,
-                            )
-                        }
+                    val vm = voskModel
+                    if (vm != null) transcribeFile(vm, f, sessionId, offset)
+                    else transcribeWhisper(wctx, f, sessionId, offset, code!!)
+                    offset += lens[idx]
+                    val keep = Repo.prefs.keepAudio
+                    if (keep == "never") f.delete()
+                    Repo.updateById(sessionId) {
+                        it.copy(
+                            pendingAudio = it.pendingAudio - name,
+                            audioFiles = if (keep == "never") it.audioFiles - name else (it.audioFiles - name) + name,
+                        )
                     }
-                } finally {
-                    m.close()
                 }
             } catch (e: Throwable) {
                 err = "err_no_model"
+            } finally {
+                runCatching { voskModel?.close() }
+                if (wctx != 0L) runCatching { WhisperLib.freeModel(wctx) }
             }
             Rec.update { it.copy(transcribing = false, progress = 100, error = err) }
         }, "mindstorm-transcribe").start()
+    }
+
+    private const val CHUNK = 16000 * 30 // Whisper lucrează pe ferestre de 30 s
+    private val noise = Regex("^[\\[(*♪].*[\\])*♪]$")
+
+    private fun transcribeWhisper(ctx: Long, f: File, sessionId: String, offsetMs: Long, code: String) {
+        val threads = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
+        WavReader(f).use { r ->
+            val total = r.totalSamples.coerceAtLeast(1)
+            val pcm = ShortArray(4000) // 480 000 = 120 × 4 000
+            var pos = 0L
+            while (true) {
+                val buf = FloatArray(CHUNK)
+                var fill = 0
+                var sum = 0.0
+                while (fill < CHUNK) {
+                    val n = r.read(pcm)
+                    if (n <= 0) break
+                    for (i in 0 until n) {
+                        val v = pcm[i] / 32768f
+                        buf[fill + i] = v
+                        sum += v * v
+                    }
+                    fill += n
+                }
+                if (fill == 0) break
+                val rms = Math.sqrt(sum / fill)
+                // liniștea nu se trimite la model: Whisper „halucinează" text pe liniște
+                if (rms >= 0.004) {
+                    val audio = buf.copyOf(maxOf(fill, 16000)) // minim o secundă
+                    val n = WhisperLib.transcribe(ctx, threads, code, audio)
+                    for (i in 0 until maxOf(n, 0)) {
+                        val t = WhisperLib.segmentText(ctx, i).trim()
+                        if (t.isEmpty() || noise.matches(t)) continue
+                        Repo.onUtterance(sessionId, t, offsetMs + pos * 1000 / 16000 + WhisperLib.segmentStart(ctx, i) * 10)
+                    }
+                }
+                pos += fill
+                Rec.update { it.copy(progress = (pos * 100 / total).toInt().coerceIn(0, 99)) }
+                if (fill < CHUNK) break
+            }
+        }
     }
 
     private fun transcribeFile(m: Model, f: File, sessionId: String, offsetMs: Long) {

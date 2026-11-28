@@ -98,5 +98,7 @@
  "view_speaker": "Po govorniku",
  "view_starred": "Sa zvjezdicom",
  "view_time": "Najnovije prvo",
- "who_speaks": "Tko govori?"
+ "who_speaks": "Tko govori?",
+ "model_whisper": "Whisper (izvanmrežno, prepisuje nakon snimanja)",
+ "model_approx": "Za ovaj jezik nema modela; koristi se najbliži: %1$s."
 }

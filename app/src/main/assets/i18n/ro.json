@@ -98,5 +98,7 @@
  "view_speaker": "După vorbitor",
  "view_starred": "Cu stea",
  "view_time": "Cele mai noi întâi",
- "who_speaks": "Cine vorbește?"
+ "who_speaks": "Cine vorbește?",
+ "model_whisper": "Whisper (offline, transcrie după înregistrare)",
+ "model_approx": "Pentru această limbă nu există model; se folosește cea mai apropiată: %1$s."
 }

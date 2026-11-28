@@ -2,7 +2,7 @@
 
 > Vous parlez. Elle écrit. Vous classez les idées. Vous gardez les mots.
 
-[English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM est une application Android privée pour les réunions entre associés
 
 ## 27 langues
 
-Toute l'interface, cette page et la documentation existent en 27 langues. La transcription hors ligne en direct demande un modèle vocal : prêt pour le roumain, l'anglais, le français, l'italien, l'espagnol, le portugais, l'allemand, le russe, l'ukrainien, le turc, le tchèque et le polonais ; pour les autres langues, utilisez la reconnaissance du téléphone, importez un modèle ou saisissez vos notes.
+Toute l'interface, cette page et la documentation existent en 27 langues. Transcription hors ligne, en direct (Vosk) : English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Après l'enregistrement (Whisper) : Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Approximative, via la langue la plus proche : Qırımtatarca, Romani, Русиньскый. Le moteur vocal du téléphone et les notes tapées fonctionnent dans toutes les langues.
 
 ## Confidentialité
 

@@ -2,7 +2,7 @@
 
 > Μιλάτε. Γράφει. Ταξινομείτε τις ιδέες. Κρατάτε τα λόγια.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · **Ελληνικά** · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · **Ελληνικά** · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@
 
 ## 27 γλώσσες
 
-Ολόκληρη η διεπαφή, αυτή η σελίδα και η τεκμηρίωση υπάρχουν σε 27 γλώσσες. Η ζωντανή μεταγραφή εκτός σύνδεσης θέλει μοντέλο ομιλίας: έτοιμο για ρουμανικά, αγγλικά, γαλλικά, ιταλικά, ισπανικά, πορτογαλικά, γερμανικά, ρωσικά, ουκρανικά, τουρκικά, τσεχικά και πολωνικά· για τις άλλες γλώσσες χρησιμοποιήστε τον αναγνωριστή του τηλεφώνου, εισαγάγετε μοντέλο ή πληκτρολογήστε τις σημειώσεις.
+Ολόκληρη η διεπαφή, αυτή η σελίδα και η τεκμηρίωση υπάρχουν σε 27 γλώσσες. Μεταγραφή εκτός σύνδεσης, ζωντανά (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Μετά την εγγραφή (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Κατά προσέγγιση, μέσω της πλησιέστερης γλώσσας: Qırımtatarca, Romani, Русиньскый. Η αναγνώριση ομιλίας του τηλεφώνου και οι πληκτρολογημένες σημειώσεις λειτουργούν σε όλες τις γλώσσες.
 
 ## Απόρρητο
 

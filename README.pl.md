@@ -2,7 +2,7 @@
 
 > Mówisz. Ona pisze. Porządkujesz pomysły. Zachowujesz słowa.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · **Polski** · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · **Polski** · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM to prywatna aplikacja na Androida do spotkań wspólników: nagrywa i 
 
 ## 27 języków
 
-Cały interfejs, ta strona i dokumentacja istnieją w 27 językach. Transkrypcja na żywo offline wymaga modelu mowy: gotowy dla rumuńskiego, angielskiego, francuskiego, włoskiego, hiszpańskiego, portugalskiego, niemieckiego, rosyjskiego, ukraińskiego, tureckiego, czeskiego i polskiego; dla innych języków użyj rozpoznawania telefonu, zaimportuj model lub pisz notatki.
+Cały interfejs, ta strona i dokumentacja istnieją w 27 językach. Transkrypcja offline na żywo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Po nagraniu (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Przybliżona, przez najbliższy język: Qırımtatarca, Romani, Русиньскый. Rozpoznawanie mowy w telefonie i pisane notatki działają we wszystkich językach.
 
 ## Prywatność
 

@@ -98,5 +98,7 @@
  "view_speaker": "By speaker",
  "view_starred": "Starred",
  "view_time": "Newest first",
- "who_speaks": "Who is speaking?"
+ "who_speaks": "Who is speaking?",
+ "model_whisper": "Whisper (offline, transcribes after recording)",
+ "model_approx": "No model exists for this language; the closest one is used instead: %1$s."
 }

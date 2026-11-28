@@ -2,7 +2,7 @@
 
 > Govorite. Piše. Razvrstavate ideje. Čuvate riječi.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · **Hrvatski** · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · **Hrvatski** · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM je privatna Android aplikacija za sastanke među suradnicima: snima i 
 
 ## 27 jezika
 
-Cijelo sučelje, ova stranica i dokumentacija postoje na 27 jezika. Transkripcija uživo izvan mreže traži govorni model: gotov je za rumunjski, engleski, francuski, talijanski, španjolski, portugalski, njemački, ruski, ukrajinski, turski, češki i poljski; za ostale jezike koristite prepoznavač telefona, uvezite model ili tipkajte bilješke.
+Cijelo sučelje, ova stranica i dokumentacija postoje na 27 jezika. Izvanmrežni prijepis uživo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Nakon snimanja (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Približno, preko najbližeg jezika: Qırımtatarca, Romani, Русиньскый. Prepoznavanje govora na telefonu i tipkane bilješke rade na svim jezicima.
 
 ## Privatnost
 

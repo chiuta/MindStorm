@@ -18,7 +18,6 @@ object Models {
     }
 
     val catalog = listOf(
-        Entry("ro", "vosk-model-small-ro-0.22", 48),
         Entry("en", "vosk-model-small-en-us-0.15", 40),
         Entry("fr", "vosk-model-small-fr-0.22", 41),
         Entry("it", "vosk-model-small-it-0.22", 48),
@@ -30,13 +29,49 @@ object Models {
         Entry("tr", "vosk-model-small-tr-0.3", 35),
         Entry("cs", "vosk-model-small-cs-0.4-rhasspy", 44),
         Entry("pl", "vosk-model-small-pl-0.22", 50),
+        Entry("eo", "vosk-model-small-eo-0.42", 42),
     )
+
+    /** Model Whisper multilingv (ggml, cuantizat), descărcat de pe Hugging Face; un fișier acoperă toate limbile. */
+    data class WEntry(val file: String, val mb: Int) {
+        val url: String get() = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/$file"
+    }
+
+    /** Mic înainte, mai bun după: „base" e rapid, „small" e mult mai exact pentru limbi cu puține date. */
+    val whisperCatalog = listOf(WEntry("ggml-base-q5_1.bin", 57), WEntry("ggml-small-q5_1.bin", 181))
 
     fun entry(lang: String): Entry? = catalog.firstOrNull { it.lang == lang }
 
     private fun root(ctx: Context) = File(ctx.filesDir, "models")
 
     private fun isModel(d: File) = d.isDirectory && (File(d, "conf/model.conf").exists() || File(d, "am").isDirectory)
+
+    private fun whisperDir(ctx: Context) = File(root(ctx), "whisper")
+
+    fun whisperFile(ctx: Context, e: WEntry) = File(whisperDir(ctx), e.file)
+
+    fun whisperInstalledEntry(ctx: Context, e: WEntry): Boolean = whisperFile(ctx, e).let { it.isFile && it.length() > 10L * 1024 * 1024 }
+
+    /** Cel mai bun model Whisper instalat (ultimul din catalog), sau null. */
+    fun whisperInstalled(ctx: Context): File? =
+        whisperCatalog.lastOrNull { whisperInstalledEntry(ctx, it) }?.let { whisperFile(ctx, it) }
+
+    fun downloadWhisper(ctx: Context, e: WEntry, progress: (Int) -> Unit) {
+        val tmp = File(ctx.cacheDir, "${e.file}.part")
+        try {
+            fetch(e.url, tmp, progress)
+            whisperDir(ctx).mkdirs()
+            val dest = whisperFile(ctx, e)
+            dest.delete()
+            if (!tmp.renameTo(dest)) tmp.copyTo(dest, overwrite = true)
+            if (!whisperInstalledEntry(ctx, e)) {
+                dest.delete()
+                throw IllegalStateException("not a model")
+            }
+        } finally {
+            tmp.delete()
+        }
+    }
 
     fun installed(ctx: Context, lang: String): File? {
         val custom = File(root(ctx), "$lang-custom")
@@ -50,47 +85,7 @@ object Models {
     fun download(ctx: Context, e: Entry, progress: (Int) -> Unit) {
         val tmp = File(ctx.cacheDir, "${e.id}.zip.part")
         try {
-            var url = URL(e.url)
-            var conn: HttpURLConnection
-            var hops = 0
-            while (true) {
-                conn = url.openConnection() as HttpURLConnection
-                conn.connectTimeout = 15_000
-                conn.readTimeout = 30_000
-                conn.instanceFollowRedirects = false
-                val code = conn.responseCode
-                if (code in 300..399 && hops++ < 5) {
-                    val next = conn.getHeaderField("Location") ?: throw IllegalStateException("redirect")
-                    url = URL(url, next)
-                    require(url.protocol == "https") { "redirect to non-https" }
-                    conn.disconnect()
-                    continue
-                }
-                if (code != 200) throw IllegalStateException("HTTP $code")
-                break
-            }
-            val total = conn.contentLengthLong
-            conn.inputStream.use { input ->
-                tmp.outputStream().use { out ->
-                    val buf = ByteArray(64 * 1024)
-                    var done = 0L
-                    var last = -1
-                    while (true) {
-                        val n = input.read(buf)
-                        if (n < 0) break
-                        out.write(buf, 0, n)
-                        done += n
-                        if (total > 0) {
-                            val p = (done * 100 / total).toInt()
-                            if (p != last) {
-                                last = p
-                                progress(p)
-                            }
-                        }
-                    }
-                }
-            }
-            progress(100)
+            fetch(e.url, tmp, progress)
             tmp.inputStream().use { unzip(it, root(ctx)) }
             if (installed(ctx, e.lang) == null) {
                 File(root(ctx), e.id).deleteRecursively()
@@ -99,6 +94,52 @@ object Models {
         } finally {
             tmp.delete()
         }
+    }
+
+    /** Descarcă [urlStr] în [tmp], doar prin https (și redirecționări https). */
+    private fun fetch(urlStr: String, tmp: File, progress: (Int) -> Unit) {
+        var url = URL(urlStr)
+        require(url.protocol == "https") { "https only" }
+        var conn: HttpURLConnection
+        var hops = 0
+        while (true) {
+            conn = url.openConnection() as HttpURLConnection
+            conn.connectTimeout = 15_000
+            conn.readTimeout = 30_000
+            conn.instanceFollowRedirects = false
+            val code = conn.responseCode
+            if (code in 300..399 && hops++ < 5) {
+                val next = conn.getHeaderField("Location") ?: throw IllegalStateException("redirect")
+                url = URL(url, next)
+                require(url.protocol == "https") { "redirect to non-https" }
+                conn.disconnect()
+                continue
+            }
+            if (code != 200) throw IllegalStateException("HTTP $code")
+            break
+        }
+        val total = conn.contentLengthLong
+        conn.inputStream.use { input ->
+            tmp.outputStream().use { out ->
+                val buf = ByteArray(64 * 1024)
+                var done = 0L
+                var last = -1
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                    done += n
+                    if (total > 0) {
+                        val p = (done * 100 / total).toInt()
+                        if (p != last) {
+                            last = p
+                            progress(p)
+                        }
+                    }
+                }
+            }
+        }
+        progress(100)
     }
 
     /** Importă o arhivă .zip de model; o instalează ca model propriu al limbii [lang]. */

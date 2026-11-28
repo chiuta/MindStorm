@@ -4,7 +4,7 @@ MINDSTORM was written from scratch for this repository.
 
 - No source code, strings, icons, layouts or data were copied or adapted from any
   note-taking, dictation or recording application.
-- The only third-party code is the Vosk library and JNA (see `NOTICE`), used
+- The only third-party code is the Vosk library, JNA and whisper.cpp/ggml (see `NOTICE`), used
   through their public APIs.
 - The CartaColibri export format was written against CartaColibri's own public
   import format (`cartacolibri-export.json`, format version 1).

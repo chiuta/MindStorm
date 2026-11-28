@@ -122,11 +122,13 @@
   "s_step2": "Preme Recorda. Nomen loquentis tange dum colloquium procedit; quod magni est signa.",
   "s_step3": "Relationem exporta: communica eam vel in fasciculo cum CartaColibri synchronizato serva.",
   "s_h_langs": "27 linguae",
-  "s_langs": "Tota interfacies, haec pagina et documenta in 27 linguis exstant. Transcriptio in vivo sine rete exemplar vocis requirit: paratum est pro Romanica, Anglica, Gallica, Italica, Hispanica, Lusitana, Germanica, Russica, Ucrainica, Turcica, Bohemica et Polonica; pro aliis linguis agnitore telephoni utere, exemplar importa vel notas inscribe.",
+  "s_langs": "Tota interfacies, haec pagina et documenta in 27 linguis exstant. Transcriptio sine rete in vivo (Vosk): %1$s. Post recordationem (Whisper): %2$s. Fere, per linguam proximam: %3$s. Agnitio vocis telephoni et notae scriptae in omni lingua operantur.",
   "s_h_privacy": "Secretum",
   "s_privacy": "Omnia in telephono manent. Rete solum ad exemplar vocis ex arbitrio descarcandum adhibetur. Tu eligis quando et quo exportes.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM ab initio scriptus est ex descriptionibus publicis formarum et API. Codicem, textus vel data ex aliis applicationibus notarum vel recordationis non continet.",
   "s_mt": "Versiones praeter octo linguas fundamentales (ro, en, fr, it, es, pt, de, hu) machinales sunt neque adhuc a nativis recognitae. Correctiones gratae sunt.",
-  "s_foot": "Licentia MIT · Alexio · trom.tf"
+  "s_foot": "Licentia MIT · Alexio · trom.tf",
+  "model_whisper": "Whisper (sine rete, post recordationem transcribit)",
+  "model_approx": "Pro hac lingua exemplar non est; proxima adhibetur: %1$s."
 }

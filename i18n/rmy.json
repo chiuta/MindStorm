@@ -122,11 +122,13 @@
   "s_step2": "Pritisni Regiscrin. Čhiv o navo le vakerdoskoro sar džal o vakeripe; markin so si zuralo.",
   "s_step3": "Eksportin o izvešćajo: del les vaj ikhal les ando direktorijumo savo sinhronizil CartaColibrisa.",
   "s_h_langs": "27 čhiba",
-  "s_langs": "Sa o interfejso, kadi strana the e dokumentacija si pe 27 čhiba. O sigo transkripto bi internetosko mangel vakeripnasko model: si gata vaš rumunikani, angliko, fransuzikani, italijanikani, španjolikani, portugalikani, nemcikani, rusikani, ukrajinikani, turcikani, čehikani the poljikani; vaš avre čhiba hasnin o pinjaripnaskoro le telefonosko, importin model vaj ramo notici.",
+  "s_langs": "Sa o interfejso, kadi strana the e dokumentacija si pe 27 čhiba. Transkripto bi internetosko sigo (Vosk): %1$s. Palal o regiscripe (Whisper): %2$s. Cirdo, pal i maj paše čhib: %3$s. O pinjaripe vakeripnasko le telefonosko the e ramome notici kerel buti ande sakon čhib.",
   "s_h_privacy": "Privatnost",
   "s_privacy": "Sa ačhel ando telefono. O internet hasnil pes samo vaš te lel tele vakeripnasko model, ako kames. Tu hares kana the kaj te eksportines.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM ghelo ramome katar o jekh pale o publikune dikhipe le formatenge the API. Ande leste nane kodo, lila vaj podaci katar avre aplikaciji vaš notici vaj regiscrajipe.",
   "s_mt": "E prevodurja avral e oxto bazna čhiba (ro, en, fr, it, es, pt, de, hu) si mašinaqe the ašti na dikhle le manušenge so vakeren len sar dajaki čhib. Ladžano si e ispravke.",
-  "s_foot": "MIT licenca · Alexio · trom.tf"
+  "s_foot": "MIT licenca · Alexio · trom.tf",
+  "model_whisper": "Whisper (bi internetosko, transkribil palal o regiscripe)",
+  "model_approx": "Vaš custi čhib nane model; hasnil pes i maj paše: %1$s."
 }

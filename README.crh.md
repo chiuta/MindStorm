@@ -2,7 +2,7 @@
 
 > Siz laf etesiz. O yaza. Siz fikirlerni tizesiz. Sözler qala.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · **Qırımtatarca** · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · **Qırımtatarca** · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM — şerikler arasındaki toplaşuvlar içün hususiy Android programm
 
 ## 27 til
 
-Bütün interfeys, bu saife ve vesiqalar 27 tilde bar. Kanlı internetsiz metinge çevirüv lâf modelini talap ete: romanca, inglizce, fransuzca, italyanca, ispanca, portugalca, nemisçe, rusça, ukraynaca, türkçe, çehçe ve lehçe içün azırdır; başqa tiller içün telefonnıñ tanıycısını qullanıñız, model import etiñiz yaki not yazıñız.
+Bütün interfeys, bu saife ve vesiqalar 27 tilde bar. İnternetsiz kanlı metinge çevirüv (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Yazuvdan soñ (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Taqriben, eñ yaqın til ile: Qırımtatarca, Romani, Русиньскый. Telefonnıñ lâf tanıması ve yazılğan notlar er tilde çalışa.
 
 ## Hususiylik
 

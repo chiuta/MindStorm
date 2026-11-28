@@ -2,7 +2,7 @@
 
 > איר רעדט. זי שרײַבט. איר סאָרטירט די אידעעס. די ווערטער בלײַבן.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · **ייִדיש**
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · **ייִדיש**
 
 <div dir="rtl">
 
@@ -27,7 +27,7 @@ MINDSTORM איז אַ פּריוואַטע Android־אַפּ פֿאַר זיצו
 
 ## 27 שפּראַכן
 
-דער גאַנצער ינטערפֿייס, די זײַט און די דאָקומענטאַציע עקזיסטירן אין 27 שפּראַכן. לײַוו־טראַנסקריפּציע אָן אינטערנעץ פֿאָדערט אַ רעדע־מאָדעל: גרייט פֿאַר רומעניש, ענגליש, פֿראַנצויזיש, איטאַליעניש, שפּאַניש, פּאָרטוגעזיש, דײַטש, רוסיש, אוקראַיניש, טערקיש, טשעכיש און פּויליש; פֿאַר אַנדערע שפּראַכן ניצט דעם דערקענער פֿון טעלעפֿאָן, אימפּאָרטירט אַ מאָדעל אָדער שרײַבט נאָטיצן.
+דער גאַנצער ינטערפֿייס, די זײַט און די דאָקומענטאַציע עקזיסטירן אין 27 שפּראַכן. אָפֿליין־טראַנסקריפּציע לײַוו (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. נאָך דער אויפֿנעמונג (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. בערעך, דורך דער נאָענטסטער שפּראַך: Qırımtatarca, Romani, Русиньскый. די רעדע־דערקענונג פֿון טעלעפֿאָן און געשריבענע נאָטיצן אַרבעטן אין יעדער שפּראַך.
 
 ## פּריוואַטקייט
 

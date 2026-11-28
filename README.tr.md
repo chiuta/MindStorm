@@ -2,7 +2,7 @@
 
 > Siz konuşursunuz. O yazar. Fikirleri sıralarsınız. Sözleri saklarsınız.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · **Türkçe** · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · **Türkçe** · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM, ortaklar arasındaki toplantılar için özel bir Android uygulaması
 
 ## 27 dil
 
-Arayüzün tamamı, bu sayfa ve belgeler 27 dilde bulunur. Canlı çevrimdışı döküm bir konuşma modeli ister: Rumence, İngilizce, Fransızca, İtalyanca, İspanyolca, Portekizce, Almanca, Rusça, Ukraynaca, Türkçe, Çekçe ve Lehçe için hazırdır; diğer diller için telefonun tanıyıcısını kullanın, bir model içe aktarın veya notlarınızı yazın.
+Arayüzün tamamı, bu sayfa ve belgeler 27 dilde bulunur. Çevrimdışı canlı döküm (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Kayıttan sonra (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Yaklaşık olarak, en yakın dil üzerinden: Qırımtatarca, Romani, Русиньскый. Telefonun konuşma tanıma özelliği ve yazılan notlar her dilde çalışır.
 
 ## Gizlilik
 

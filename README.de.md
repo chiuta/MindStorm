@@ -2,7 +2,7 @@
 
 > Sie sprechen. Es schreibt. Sie ordnen die Ideen. Sie behalten die Worte.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md) · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM ist eine private Android-App für Besprechungen unter Gesellschaftern:
 
 ## 27 Sprachen
 
-Die gesamte Oberfläche, diese Seite und die Dokumentation gibt es in 27 Sprachen. Die Live-Transkription offline braucht ein Sprachmodell: fertig für Rumänisch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Deutsch, Russisch, Ukrainisch, Türkisch, Tschechisch und Polnisch; für andere Sprachen nutzen Sie die Spracherkennung des Handys, importieren ein Modell oder tippen Ihre Notizen.
+Die gesamte Oberfläche, diese Seite und die Dokumentation gibt es in 27 Sprachen. Offline-Transkription live (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Nach der Aufnahme (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Näherungsweise über die verwandteste Sprache: Qırımtatarca, Romani, Русиньскый. Die Spracherkennung des Telefons und getippte Notizen funktionieren in jeder Sprache.
 
 ## Datenschutz
 

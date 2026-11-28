@@ -98,5 +98,7 @@
  "view_speaker": "Pale vakerdo",
  "view_starred": "Le steaosa",
  "view_time": "Neve angle",
- "who_speaks": "Kon vakerel?"
+ "who_speaks": "Kon vakerel?",
+ "model_whisper": "Whisper (bi internetosko, transkribil palal o regiscripe)",
+ "model_approx": "Vaš custi čhib nane model; hasnil pes i maj paše: %1$s."
 }

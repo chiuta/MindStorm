@@ -2,7 +2,7 @@
 
 > Mluvíte. Píše. Třídíte nápady. Uchováte slova.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · **Čeština** · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Български](README.bg.md) · **Čeština** · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ MINDSTORM je soukromá aplikace pro Android pro jednání mezi společníky: nah
 
 ## 27 jazyků
 
-Celé rozhraní, tato stránka i dokumentace existují ve 27 jazycích. Živý přepis offline potřebuje řečový model: hotový pro rumunštinu, angličtinu, francouzštinu, italštinu, španělštinu, portugalštinu, němčinu, ruštinu, ukrajinštinu, turečtinu, češtinu a polštinu; pro jiné jazyky použijte rozpoznávač telefonu, importujte model nebo pište poznámky.
+Celé rozhraní, tato stránka i dokumentace existují ve 27 jazycích. Přepis offline naživo (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Po nahrávání (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Přibližně přes nejbližší jazyk: Qırımtatarca, Romani, Русиньскый. Rozpoznávání řeči telefonu a psané poznámky fungují ve všech jazycích.
 
 ## Soukromí
 

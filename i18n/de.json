@@ -122,11 +122,13 @@
   "s_step2": "Auf Aufnehmen tippen. Den Namen des Sprechers antippen, wenn das Gespräch wechselt; Wichtiges markieren.",
   "s_step3": "Bericht exportieren: teilen oder in einen mit CartaColibri synchronisierten Ordner speichern.",
   "s_h_langs": "27 Sprachen",
-  "s_langs": "Die gesamte Oberfläche, diese Seite und die Dokumentation gibt es in 27 Sprachen. Die Live-Transkription offline braucht ein Sprachmodell: fertig für Rumänisch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Deutsch, Russisch, Ukrainisch, Türkisch, Tschechisch und Polnisch; für andere Sprachen nutzen Sie die Spracherkennung des Handys, importieren ein Modell oder tippen Ihre Notizen.",
+  "s_langs": "Die gesamte Oberfläche, diese Seite und die Dokumentation gibt es in 27 Sprachen. Offline-Transkription live (Vosk): %1$s. Nach der Aufnahme (Whisper): %2$s. Näherungsweise über die verwandteste Sprache: %3$s. Die Spracherkennung des Telefons und getippte Notizen funktionieren in jeder Sprache.",
   "s_h_privacy": "Datenschutz",
   "s_privacy": "Alles bleibt auf dem Handy. Das Netz wird nur für den optionalen Download eines Sprachmodells genutzt. Sie bestimmen, wann und wohin exportiert wird.",
   "s_h_clean": "Clean-Room",
   "s_clean": "MINDSTORM wurde von Grund auf nach öffentlichen Beschreibungen von Formaten und APIs geschrieben. Es enthält keinen Code, keine Texte und keine Daten aus anderen Notiz- oder Aufnahme-Apps.",
   "s_mt": "Übersetzungen außerhalb der acht Kernsprachen (ro, en, fr, it, es, pt, de, hu) sind maschinell und noch nicht von Muttersprachlern geprüft. Korrekturen sind willkommen.",
-  "s_foot": "MIT-Lizenz · Alexio · trom.tf"
+  "s_foot": "MIT-Lizenz · Alexio · trom.tf",
+  "model_whisper": "Whisper (offline, transkribiert nach der Aufnahme)",
+  "model_approx": "Für diese Sprache gibt es kein Modell; die nächstverwandte wird verwendet: %1$s."
 }

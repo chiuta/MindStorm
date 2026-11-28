@@ -122,11 +122,13 @@
   "s_step2": "Press Record. Tap the speaker's name as the conversation moves; mark what matters.",
   "s_step3": "Export the report: share it, or save it into a folder synced with CartaColibri.",
   "s_h_langs": "27 languages",
-  "s_langs": "The whole interface, this page and the documentation exist in 27 languages. Live offline transcription needs a speech model: ready-made for Romanian, English, French, Italian, Spanish, Portuguese, German, Russian, Ukrainian, Turkish, Czech and Polish; for other languages use the phone's recognizer, import a model, or type your notes.",
+  "s_langs": "The whole interface, this page and the docs exist in 27 languages. Offline speech-to-text, live (Vosk): %1$s. After the recording (Whisper): %2$s. Approximate, through the closest language: %3$s. The phone's recognizer and typed notes work in every language.",
   "s_h_privacy": "Privacy",
   "s_privacy": "Everything stays on the phone. The only network use is the optional download of a speech model. You choose when to export, and where.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM was written from scratch from public descriptions of formats and APIs. It contains no code, texts or data from other note-taking or recording apps.",
   "s_mt": "Translations other than the core eight (ro, en, fr, it, es, pt, de, hu) are machine translations, not yet reviewed by native speakers. Corrections are welcome.",
-  "s_foot": "MIT licence · Alexio · trom.tf"
+  "s_foot": "MIT licence · Alexio · trom.tf",
+  "model_whisper": "Whisper (offline, transcribes after recording)",
+  "model_approx": "No model exists for this language; the closest one is used instead: %1$s."
 }

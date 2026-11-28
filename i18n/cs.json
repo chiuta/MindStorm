@@ -122,11 +122,13 @@
   "s_step2": "Stiskněte Nahrávat. Klepejte na jméno mluvčího, jak se rozhovor posouvá; označujte důležité.",
   "s_step3": "Exportujte zprávu: sdílejte ji nebo ji uložte do složky synchronizované s CartaColibri.",
   "s_h_langs": "27 jazyků",
-  "s_langs": "Celé rozhraní, tato stránka i dokumentace existují ve 27 jazycích. Živý přepis offline potřebuje řečový model: hotový pro rumunštinu, angličtinu, francouzštinu, italštinu, španělštinu, portugalštinu, němčinu, ruštinu, ukrajinštinu, turečtinu, češtinu a polštinu; pro jiné jazyky použijte rozpoznávač telefonu, importujte model nebo pište poznámky.",
+  "s_langs": "Celé rozhraní, tato stránka i dokumentace existují ve 27 jazycích. Přepis offline naživo (Vosk): %1$s. Po nahrávání (Whisper): %2$s. Přibližně přes nejbližší jazyk: %3$s. Rozpoznávání řeči telefonu a psané poznámky fungují ve všech jazycích.",
   "s_h_privacy": "Soukromí",
   "s_privacy": "Vše zůstává v telefonu. Síť se používá jen pro nepovinné stažení řečového modelu. Vy rozhodujete, kdy a kam exportovat.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM byl napsán od nuly podle veřejných popisů formátů a API. Neobsahuje kód, texty ani data z jiných aplikací pro poznámky nebo nahrávání.",
   "s_mt": "Překlady mimo osm základních jazyků (ro, en, fr, it, es, pt, de, hu) jsou strojové a zatím je nezkontrolovali rodilí mluvčí. Opravy vítáme.",
-  "s_foot": "Licence MIT · Alexio · trom.tf"
+  "s_foot": "Licence MIT · Alexio · trom.tf",
+  "model_whisper": "Whisper (offline, přepisuje po nahrávání)",
+  "model_approx": "Pro tento jazyk model neexistuje; použije se nejbližší: %1$s."
 }

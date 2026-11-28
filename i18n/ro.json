@@ -122,11 +122,13 @@
   "s_step2": "Apeși Înregistrează. Atingi numele celui care vorbește pe măsură ce discuția se mută; marchezi ce contează.",
   "s_step3": "Exporți raportul: îl trimiți sau îl salvezi într-un folder sincronizat cu CartaColibri.",
   "s_h_langs": "27 de limbi",
-  "s_langs": "Toată interfața, această pagină și documentația există în 27 de limbi. Transcrierea offline în direct cere un model vocal: gata făcut pentru română, engleză, franceză, italiană, spaniolă, portugheză, germană, rusă, ucraineană, turcă, cehă și poloneză; pentru celelalte limbi folosești recunoscătorul telefonului, imporți un model sau tastezi notițele.",
+  "s_langs": "Întreaga interfață, această pagină și documentația există în 27 de limbi. Transcriere offline, în direct (Vosk): %1$s. După înregistrare (Whisper): %2$s. Aproximativ, prin cea mai apropiată limbă: %3$s. Recunoașterea vocală a telefonului și notele scrise merg în toate limbile.",
   "s_h_privacy": "Confidențialitate",
   "s_privacy": "Totul rămâne pe telefon. Singura folosire a rețelei este descărcarea opțională a unui model vocal. Tu alegi când exporți și unde.",
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM a fost scrisă de la zero, după descrieri publice de formate și API-uri. Nu conține cod, texte sau date din alte aplicații de notițe sau de înregistrare.",
   "s_mt": "Traducerile în afara celor opt de bază (ro, en, fr, it, es, pt, de, hu) sunt traduceri automate, încă nerevizuite de vorbitori nativi. Corecturile sunt binevenite.",
-  "s_foot": "Licență MIT · Alexio · trom.tf"
+  "s_foot": "Licență MIT · Alexio · trom.tf",
+  "model_whisper": "Whisper (offline, transcrie după înregistrare)",
+  "model_approx": "Pentru această limbă nu există model; se folosește cea mai apropiată: %1$s."
 }

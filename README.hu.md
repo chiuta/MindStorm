@@ -2,7 +2,7 @@
 
 > Beszél. Ír. Rendezi az ötleteket. Megőrzi a szavakat.
 
-[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar** · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русинськый](README.rue.md) · [ייִדיש](README.yi.md)
+[English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar** · [Български](README.bg.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [Hrvatski](README.hr.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Русский](README.ru.md) · [Slovenčina](README.sk.md) · [Српски](README.sr.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Esperanto](README.eo.md) · [Latina](README.la.md) · [Qırımtatarca](README.crh.md) · [Romani](README.rmy.md) · [Русиньскый](README.rue.md) · [ייִדיש](README.yi.md)
 
 <div>
 
@@ -27,7 +27,7 @@ A MINDSTORM privát Android-alkalmazás társak közötti megbeszélésekhez: a 
 
 ## 27 nyelv
 
-A teljes felület, ez az oldal és a dokumentáció 27 nyelven létezik. Az élő offline átíráshoz hangmodell kell: kész van románra, angolra, franciára, olaszra, spanyolra, portugálra, németre, oroszra, ukránra, törökre, csehre és lengyelre; más nyelvekhez használja a telefon felismerőjét, importáljon modellt, vagy gépelje a jegyzeteket.
+A teljes felület, ez az oldal és a dokumentáció 27 nyelven érhető el. Offline átirat élőben (Vosk): English, Français, Italiano, Español, Português, Deutsch, Русский, Українська, Türkçe, Čeština, Polski, Esperanto. Felvétel után (Whisper): Română, Magyar, Български, Hrvatski, Македонски, Slovenčina, Српски, Shqip, Հայերեն, Ελληνικά, Latina, ייִדיש. Közelítőleg, a legközelebbi nyelven keresztül: Qırımtatarca, Romani, Русиньскый. A telefon beszédfelismerője és a begépelt jegyzetek minden nyelven működnek.
 
 ## Adatvédelem
 
