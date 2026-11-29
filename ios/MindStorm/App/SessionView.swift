@@ -9,7 +9,7 @@ struct SessionView: View {
     @State private var editing: Note?
     @State private var editText = ""
     @State private var shareItem: ShareFile?
-    @State private var sort = ["importance": "imp", "kind": "kind", "starred": "star"][Demo.shot ?? ""] ?? "time"
+    @State private var sort = ["importance": "imp", "kind": "kind", "starred": "star", "speaker": "speaker"][Demo.shot ?? ""] ?? "time"
     @State private var showExport = Demo.shot == "export"
     @StateObject private var player = NotePlayer.shared
 
@@ -44,7 +44,7 @@ struct SessionView: View {
                     }
                     Picker("", selection: $sort) {
                         Text(t.t("view_time")).tag("time"); Text(t.t("view_importance")).tag("imp")
-                        Text(t.t("view_kind")).tag("kind"); Text(t.t("view_starred")).tag("star")
+                        Text(t.t("view_kind")).tag("kind"); Text(t.t("view_speaker")).tag("speaker"); Text(t.t("view_starred")).tag("star")
                     }.pickerStyle(.segmented)
                     ForEach(sorted(s)) { n in row(s, n) }
                 }
@@ -94,6 +94,7 @@ struct SessionView: View {
         switch sort {
         case "imp": return s.notes.sorted { ($0.importance.rank, $0.atMs) < ($1.importance.rank, $1.atMs) }
         case "kind": return s.notes.sorted { ($0.kind.ordinal, $0.atMs) < ($1.kind.ordinal, $1.atMs) }
+        case "speaker": return s.notes.sorted { (s.speakerName($0.speakerId) ?? "", $0.atMs) < (s.speakerName($1.speakerId) ?? "", $1.atMs) }
         case "star": return s.notes.filter { $0.starred }
         default: return s.notes.sorted { $0.atMs < $1.atMs }
         }
