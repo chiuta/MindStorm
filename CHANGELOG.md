@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0
+- Play the audio of a note (▶ on every note, Android and iOS): plays from 1.5 s before the sentence for up to 15 s, to check what Whisper understood. Needs audio kept (Settings → keep audio: a week or always). New recordings carry their offset in the file name; older ones are laid end to end.
 - iOS (SwiftUI, iOS 17+): same session format and logic as Android; Whisper near-live, Apple speech recognition, record-then-transcribe, maximum-quality pass, voice commands, auto-tag, export (md/txt/html/CartaColibri zip), 27 languages incl. permission texts; CI builds an unsigned IPA on macOS and attaches it to the release.
 - Speech-to-text route for all 27 languages: Vosk live (12), Whisper (12, whisper.cpp) near-live: each sentence is transcribed right after a pause, with a provisional text while speaking, approximate for crh/rmy/rue.
 - First version: recording service, offline (Vosk) / phone / record-then-transcribe engines,

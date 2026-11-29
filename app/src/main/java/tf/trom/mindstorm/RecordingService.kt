@@ -190,7 +190,7 @@ class RecordingService : Service() {
                 } else if (rec.state != AudioRecord.STATE_INITIALIZED) {
                     errKey = "err_mic"
                 } else {
-                    wavName = "audio-${System.currentTimeMillis()}.wav"
+                    wavName = "audio-${System.currentTimeMillis()}-$baseMs.wav"
                     wav = WavWriter(File(Repo.audioDir(id), wavName), RATE)
                     val wn = wavName
                     val keepNow = Repo.prefs.keepAudio

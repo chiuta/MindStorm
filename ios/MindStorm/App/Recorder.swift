@@ -146,7 +146,7 @@ final class Recorder: ObservableObject {
         var needWav = true
         if case .system = m { needWav = false }
         if needWav {
-            let name = "audio-\(Util.nowMs()).wav"
+            let name = "audio-\(Util.nowMs())-\(baseMs).wav"
             let url = Repo.shared.dir(session.id).appendingPathComponent(name)
             wav = WavWriter(url: url)
             wavName = name

@@ -10,6 +10,7 @@ struct SessionView: View {
     @State private var editText = ""
     @State private var shareItem: ShareFile?
     @State private var sort = "time"
+    @StateObject private var player = NotePlayer.shared
 
     private var s: Session? { repo.sessions.first { $0.id == id } }
     private var mine: Bool { rec.running && rec.sessionId == id }
@@ -58,6 +59,7 @@ struct SessionView: View {
                 }.padding()
             }
             .navigationTitle(s.title)
+            .onDisappear { player.stop() }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -102,6 +104,10 @@ struct SessionView: View {
                 if let sp = s.speakerName(n.speakerId) { Text(sp).font(.caption.bold()) }
                 if n.kind != .note { Text(n.kind.label(t)).font(.caption).padding(.horizontal, 6).background(.quaternary, in: Capsule()) }
                 Spacer()
+                if let sp = NotePlayer.spot(s, n.atMs) {
+                    Button { player.toggle(n.id, sp) } label: { Image(systemName: player.playing == n.id ? "stop.circle" : "play.circle") }
+                        .buttonStyle(.borderless)
+                }
                 Image(systemName: n.starred ? "star.fill" : "star").foregroundStyle(.yellow)
                     .onTapGesture { repo.updateNote(id, n.id) { $0.starred.toggle() } }
             }

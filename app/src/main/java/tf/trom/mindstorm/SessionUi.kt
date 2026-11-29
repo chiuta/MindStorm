@@ -97,6 +97,7 @@ fun SessionScreen(onBack: () -> Unit) {
         LaunchedEffect(Unit) { onBack() }
         return
     }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { NotePlayer.stop() } }
     val speaker by Repo.speaker.collectAsState()
     val rec by Rec.ui.collectAsState()
     val running = rec.running && rec.sessionId == session.id
@@ -307,6 +308,10 @@ private fun NoteCard(session: Session, n: Note, onEdit: () -> Unit, onDelete: ()
                     }
                 }
                 Spacer(Modifier.weight(1f))
+                val spot = remember(session.audioFiles, n.atMs) { NotePlayer.spot(session, n.atMs) }
+                if (spot != null) {
+                    TextButton(onClick = { NotePlayer.toggle(n.id, spot) }) { Text(if (NotePlayer.playing == n.id) "⏹" else "▶") }
+                }
                 TextButton(onClick = { Repo.updateNote(n.id) { it.copy(starred = !it.starred) } }) { Text(if (n.starred) "★" else "☆") }
             }
             Text(n.text, style = MaterialTheme.typography.bodyLarge)
