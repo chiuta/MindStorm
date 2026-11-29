@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.2.0
-- iOS app, audio playback per note, direct download links, presentation page update; see below.
+- Audio is now kept on the phone by default (Settings: 7 days / delete after transcription); playback speed 0.75× / 1× / 1.5× on the ▶ button; iOS app; direct download links; presentation page with section links.
 
 ## 0.1.0
 - Play the audio of a note (▶ on every note, Android and iOS): plays from 1.5 s before the sentence for up to 15 s, to check what Whisper understood. Needs audio kept (Settings → keep audio: a week or always). New recordings carry their offset in the file name; older ones are laid end to end.

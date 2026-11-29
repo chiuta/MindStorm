@@ -13,7 +13,7 @@ MINDSTORM si privatno Android/iOS aplikacija vaš o sastipe maškar ortaci: regi
 ## So kerel
 
 - **Tu vakeres, voj rakhel** — O pinjaripe vakeripnasko bi internetosko kerel e vakeripe lil sar džal, the kana o ekrano si phandlo.
-- **O lava si o protokolo** — O glaso našavel pes pale transkripcija, ako na kames te ikhales les. So phendilo ačhel sar lil.
+- **O lava si o protokolo** — O glaso ačhol ando telefon, te šaj ašunes palpale sakoja bilješka thaj te dikhes so si haljardo; ande Podešavanja šaj alosares te mekhel pale transkripcija.
 - **Ureder pale zuralipe** — Markin e misaja sar zurale, po principo vaj vaš probuipe; markin odluke, butja, pučipa the rizikurja — le anglencar vaj le glasosa.
 - **Kon so phendja** — Thov participantija the čhiv e anglen kon vakerel; dikh e notice pale vakerdo, zuralipe vaj felo.
 - **Direktno ande CartaColibri** — Markdown izvešćajo le etiketenca the fajli vaš import so ladžarel CartaColibri: ti sastipe ovena dokumentija so šaj te rodes the te citirines.

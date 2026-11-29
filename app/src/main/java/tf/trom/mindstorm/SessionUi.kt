@@ -311,6 +311,7 @@ private fun NoteCard(session: Session, n: Note, onEdit: () -> Unit, onDelete: ()
                 val spot = remember(session.audioFiles, n.atMs) { NotePlayer.spot(session, n.atMs) }
                 if (spot != null) {
                     TextButton(onClick = { NotePlayer.toggle(n.id, spot) }) { Text(if (NotePlayer.playing == n.id) "⏹" else "▶") }
+                    TextButton(onClick = { NotePlayer.cycleSpeed() }, contentPadding = PaddingValues(horizontal = 4.dp)) { Text(NotePlayer.speedLabel, style = MaterialTheme.typography.labelSmall) }
                 }
                 TextButton(onClick = { Repo.updateNote(n.id) { it.copy(starred = !it.starred) } }) { Text(if (n.starred) "★" else "☆") }
             }

@@ -13,7 +13,7 @@ MINDSTORM je soukromá aplikace pro Android/iOS pro jednání mezi společníky:
 ## Co umí
 
 - **Mluvíte, píše** — Rozpoznávání řeči offline mění rozhovor v text, jak probíhá, i při vypnuté obrazovce.
-- **Slova jsou záznam** — Zvuk se po přepisu smaže, pokud se nerozhodnete jej ponechat. Co zaznělo, zůstane jako text.
+- **Slova jsou záznam** — Zvuk zůstává v telefonu, takže si můžete každou poznámku znovu přehrát a ověřit, čemu se rozumělo; v Nastavení lze zvolit smazání po přepisu.
 - **Třídění podle významu** — Označte nápady jako důležité, zásadní nebo k vyzkoušení; štítkujte rozhodnutí, úkoly, otázky a rizika — dotykem nebo hlasem.
 - **Kdo co řekl** — Přidejte účastníky a klepněte na toho, kdo mluví; poznámky zobrazte podle řečníka, důležitosti nebo druhu.
 - **Rovnou do CartaColibri** — Zpráva v Markdownu se štítky a importní soubor, který čte CartaColibri: z jednání se stanou prohledávatelné a citovatelné dokumenty.

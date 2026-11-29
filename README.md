@@ -13,7 +13,7 @@ MINDSTORM is a private Android/iOS app for meetings between partners: it records
 ## What it does
 
 - **Speak, it writes** — Offline speech recognition turns the discussion into text as it happens, even with the screen off.
-- **The words are the record** — Audio is deleted after transcription unless you choose to keep it. What was said stays as text.
+- **The words are the record** — Audio stays on the phone, so you can replay any note and check what was understood; in Settings you can have it deleted after transcription instead.
 - **Sort by what matters** — Mark ideas important, in principle or trial idea; tag decisions, actions, questions and risks — by touch or by voice.
 - **Who said what** — Add the participants and tap who is speaking; view the notes by speaker, by importance or by type.
 - **Straight into CartaColibri** — A Markdown report with tags, plus the import file CartaColibri reads: your meetings become searchable, citable documents.

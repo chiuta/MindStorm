@@ -21,9 +21,9 @@ class Prefs(ctx: Context) {
         get() = sp.getString("engine", "vosk") ?: "vosk"
         set(v) = sp.edit().putString("engine", v).apply()
 
-    /** "never" (implicit: textul rămâne, audio se șterge), "week", "always". */
+    /** "never" (implicit "always": audio rămâne pe telefon), "week", "always". */
     var keepAudio: String
-        get() = sp.getString("keep_audio", "never") ?: "never"
+        get() = sp.getString("keep_audio", "always") ?: "always"
         set(v) = sp.edit().putString("keep_audio", v).apply()
 
     /** După înregistrare: o trecere Whisper de calitate maximă peste tot audio-ul, care corectează textul din direct. */

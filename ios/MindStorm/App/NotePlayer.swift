@@ -5,6 +5,9 @@ final class NotePlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
     static let shared = NotePlayer()
     struct Spot { var url: URL; var fromMs: Int64 }
     @Published var playing: String?
+    @Published var speed: Float = 1
+    var speedLabel: String { speed == 1.5 ? "1.5×" : (speed == 0.75 ? "0.75×" : "1×") }
+    func cycleSpeed() { speed = speed == 1 ? 1.5 : (speed == 1.5 ? 0.75 : 1); player?.rate = speed }
     private var player: AVAudioPlayer?
     private var timer: Timer?
     private static let preroll: Int64 = 1500
@@ -48,6 +51,8 @@ final class NotePlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
             try AVAudioSession.sharedInstance().setActive(true)
             let p = try AVAudioPlayer(contentsOf: sp.url)
             p.delegate = self
+            p.enableRate = true
+            p.rate = speed
             p.currentTime = Double(sp.fromMs) / 1000
             p.play()
             player = p

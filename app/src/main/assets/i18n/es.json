@@ -4,7 +4,7 @@
  "add": "Añadir",
  "add_participant": "Añadir participante",
  "aud_always": "Siempre",
- "aud_never": "Borrar tras la transcripción (recomendado)",
+ "aud_never": "Borrar tras la transcripción",
  "aud_week": "7 días",
  "cancel": "Cancelar",
  "confirm_delete": "¿Eliminar? No se puede deshacer.",

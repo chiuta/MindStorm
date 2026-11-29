@@ -13,7 +13,7 @@ MINDSTORM — şerikler arasındaki toplaşuvlar içün hususiy Android/iOS prog
 ## Ne yapa
 
 - **Siz laf etesiz, o yaza** — İnternetsiz lâf tanıma sohbetni oluyatqan sırada metinge çevire, ekran söngen olsa da.
-- **Sözler protokoldir** — Ses metinge çevirilgennen soñ silinir, saqlamaqnı saylamasañız. Aytılğan şey metin olaraq qala.
+- **Sözler protokoldir** — Ses telefonda qala, şuña kora er notanı yañıdan tıñlap ne añlaşılğanını teşirip bilesiñiz; Sazlamalarda metinge çevirgennen soñ silinmesini saylap olasıñız.
 - **Ehemiyetine köre tertip** — Fikirlerni mühim, prensipli yaki sınav olaraq işaretleñiz; qararlarnı, vazifelerni, suallarnı ve riskelerni etiketleñiz — tokunuv yaki ses ile.
 - **Kim ne dedi** — Iştirakçilerni ekleñiz ve laf etkenge tokunıñız; notlarnı laf etkenge, ehemiyetke yaki cinske köre kördiñiz.
 - **Doğrudan CartaColibri-ge** — Etiketli Markdown raportı ve CartaColibri oqığan import dosyası: toplaşuvlarıñız qıdırıla ve añılıp olacaq vesiqalarğa çevrile.

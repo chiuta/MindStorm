@@ -13,7 +13,7 @@ MINDSTORM este o aplicație Android/iOS privată pentru ședințe între asocia�
 ## Ce face
 
 - **Vorbești, scrie** — Recunoașterea vocală offline transformă discuția în text pe măsură ce are loc, chiar și cu ecranul stins.
-- **Cuvintele sunt documentul** — Sunetul se șterge după transcriere, dacă nu alegi să-l păstrezi. Ce s-a spus rămâne text.
+- **Cuvintele sunt documentul** — Audio rămâne pe telefon, ca să poți reasculta orice notă și să verifici ce s-a înțeles; din Setări poți alege ștergerea lui după transcriere.
 - **Ordonezi după ce contează** — Marchezi ideile ca importante, de principiu sau de probă; etichetezi decizii, acțiuni, întrebări și riscuri — cu degetul sau cu vocea.
 - **Cine ce a spus** — Adaugi participanții și atingi cine vorbește; vezi notele pe vorbitori, pe importanță sau pe tip.
 - **Direct în CartaColibri** — Un raport Markdown cu etichete, plus fișierul de import pe care îl citește CartaColibri: ședințele devin documente căutabile și citabile.

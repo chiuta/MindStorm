@@ -13,7 +13,7 @@ MINDSTORM je privatna Android/iOS aplikacija za sastanke među suradnicima: snim
 ## Što radi
 
 - **Vi govorite, ona piše** — Prepoznavanje govora izvan mreže pretvara razgovor u tekst dok traje, čak i s ugašenim zaslonom.
-- **Riječi su zapisnik** — Zvuk se briše nakon transkripcije, osim ako ga odlučite zadržati. Ono što je rečeno ostaje kao tekst.
+- **Riječi su zapisnik** — Zvuk ostaje na telefonu pa možete ponovno poslušati svaku bilješku i provjeriti što je razumjeto; u Postavkama možete odabrati brisanje nakon transkripcije.
 - **Razvrstavanje po važnosti** — Označite ideje kao važne, načelne ili za isprobati; označite odluke, zadatke, pitanja i rizike — dodirom ili glasom.
 - **Tko je što rekao** — Dodajte sudionike i dodirnite tko govori; pregledajte bilješke po govorniku, važnosti ili vrsti.
 - **Izravno u CartaColibri** — Izvješće u Markdownu s oznakama i datoteka za uvoz koju CartaColibri čita: vaši sastanci postaju dokumenti koji se mogu pretraživati i citirati.

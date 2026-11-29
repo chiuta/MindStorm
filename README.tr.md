@@ -13,7 +13,7 @@ MINDSTORM, ortaklar arasındaki toplantılar için özel bir Android/iOS uygulam
 ## Ne yapar
 
 - **Siz konuşun, o yazsın** — Çevrimdışı konuşma tanıma, ekran kapalıyken bile görüşmeyi gerçekleştiği anda metne çevirir.
-- **Sözler kayıttır** — Saklamayı seçmediğiniz sürece ses, yazıya döküldükten sonra silinir. Söylenenler metin olarak kalır.
+- **Sözler kayıttır** — Ses telefonda kalır; her notu yeniden dinleyip nelerin anlaşıldığını kontrol edebilirsiniz. İsterseniz Ayarlar'dan yazıya dökme sonrası silinmesini seçebilirsiniz.
 - **Önemine göre sırala** — Fikirleri önemli, ilkesel veya denenecek olarak işaretleyin; kararları, görevleri, soruları ve riskleri etiketleyin — dokunarak ya da sesle.
 - **Kim ne dedi** — Katılımcıları ekleyin ve konuşana dokunun; notları konuşmacıya, öneme veya türe göre görün.
 - **Doğrudan CartaColibri'ye** — Etiketli bir Markdown raporu ve CartaColibri'nin okuduğu içe aktarma dosyası: toplantılarınız aranabilir, alıntılanabilir belgelere dönüşür.

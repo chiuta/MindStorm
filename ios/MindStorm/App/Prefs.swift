@@ -21,7 +21,7 @@ final class Prefs: ObservableObject {
         uiLang = d.string(forKey: "ui_lang") ?? "auto"
         recLang = d.string(forKey: "rec_lang") ?? I18n.resolve(Locale.preferredLanguages.first ?? "en")
         engine = d.string(forKey: "engine") ?? "auto"
-        keepAudio = d.string(forKey: "keep_audio") ?? "never"
+        keepAudio = d.string(forKey: "keep_audio") ?? "always"
         voiceCommands = d.object(forKey: "voice_cmds") as? Bool ?? true
         autoTag = d.object(forKey: "auto_tag") as? Bool ?? false
         refine = d.object(forKey: "refine") as? Bool ?? false

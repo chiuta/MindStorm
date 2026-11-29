@@ -13,7 +13,7 @@ MINDSTORM ist eine private Android/iOS-App für Besprechungen unter Gesellschaft
 ## Was sie kann
 
 - **Sie sprechen, es schreibt** — Die Spracherkennung offline verwandelt das Gespräch live in Text, auch bei ausgeschaltetem Bildschirm.
-- **Die Worte sind das Protokoll** — Der Ton wird nach der Transkription gelöscht, es sei denn, Sie behalten ihn. Was gesagt wurde, bleibt als Text.
+- **Die Worte sind das Protokoll** — Das Audio bleibt auf dem Telefon: Sie können jede Notiz erneut anhören und prüfen, was verstanden wurde; in den Einstellungen lässt es sich nach der Transkription löschen.
 - **Nach Wichtigkeit ordnen** — Markieren Sie Ideen als wichtig, grundsätzlich oder Testidee; kennzeichnen Sie Entscheidungen, Aufgaben, Fragen und Risiken — per Fingertipp oder Stimme.
 - **Wer hat was gesagt** — Teilnehmer hinzufügen und antippen, wer spricht; Notizen nach Sprecher, Wichtigkeit oder Typ ansehen.
 - **Direkt in CartaColibri** — Ein Markdown-Bericht mit Schlagwörtern plus die Importdatei, die CartaColibri liest: Ihre Sitzungen werden durchsuchbare, zitierfähige Dokumente.

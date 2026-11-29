@@ -4,7 +4,7 @@
  "add": "Add",
  "add_participant": "Add participant",
  "aud_always": "Always",
- "aud_never": "Delete after transcription (recommended)",
+ "aud_never": "Delete after transcription",
  "aud_week": "7 days",
  "cancel": "Cancel",
  "confirm_delete": "Delete this? It cannot be undone.",

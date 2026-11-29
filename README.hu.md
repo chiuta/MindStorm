@@ -13,7 +13,7 @@ A MINDSTORM privát Android/iOS-alkalmazás társak közötti megbeszélésekhez
 ## Mit tud
 
 - **Beszél, ő ír** — Az offline hangfelismerés a beszélgetést közben szöveggé alakítja, kikapcsolt képernyővel is.
-- **A szavak a jegyzőkönyv** — A hang az átírás után törlődik, hacsak nem őrzi meg. Ami elhangzott, szövegként marad.
+- **A szavak a jegyzőkönyv** — A hang a telefonon marad, így bármelyik jegyzetet újra meghallgathatod, és ellenőrizheted, mit értett meg a program; a Beállításokban kérheted a törlését az átírás után.
 - **Rendezés fontosság szerint** — Jelölje az ötleteket fontosnak, elvinek vagy kipróbálandónak; címkézze a döntéseket, teendőket, kérdéseket és kockázatokat — érintéssel vagy hanggal.
 - **Ki mit mondott** — Adja hozzá a résztvevőket, és érintse meg, ki beszél; nézze a jegyzeteket beszélő, fontosság vagy típus szerint.
 - **Közvetlenül a CartaColibribe** — Markdown-jelentés címkékkel, plusz a CartaColibri által olvasott importfájl: az ülései kereshető, idézhető dokumentumok lesznek.

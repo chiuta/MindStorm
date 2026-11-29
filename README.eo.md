@@ -13,7 +13,7 @@ MINDSTORM estas privata Android/iOS-aplikaĵo por kunsidoj inter partneroj: ĝi 
 ## Kion ĝi faras
 
 - **Vi parolas, ĝi skribas** — Senreta parolrekono ŝanĝas la diskuton en tekston dum ĝi okazas, eĉ kun elŝaltita ekrano.
-- **La vortoj estas la protokolo** — La sono estas forigata post transskribo, krom se vi elektas konservi ĝin. Kio estis dirita restas kiel teksto.
+- **La vortoj estas la protokolo** — La sono restas en la telefono, do vi povas reaŭskulti ĉiun noton kaj kontroli kion oni komprenis; en Agordoj vi povas elekti forigon post transskribo.
 - **Ordigo laŭ graveco** — Markuru ideojn kiel gravajn, principajn aŭ por provo; etikedu decidojn, taskojn, demandojn kaj riskojn — per tuŝo aŭ voĉo.
 - **Kiu kion diris** — Aldonu partoprenantojn kaj tuŝu kiu parolas; rigardu la notojn laŭ parolanto, graveco aŭ speco.
 - **Rekte en CartaColibri** — Markdown-raporto kun etikedoj kaj importa dosiero, kiun CartaColibri legas: viaj kunsidoj fariĝas serĉeblaj, citeblaj dokumentoj.

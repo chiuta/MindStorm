@@ -4,7 +4,7 @@
  "add": "Ajouter",
  "add_participant": "Ajouter un participant",
  "aud_always": "Toujours",
- "aud_never": "Supprimer après la transcription (recommandé)",
+ "aud_never": "Supprimer après la transcription",
  "aud_week": "7 jours",
  "cancel": "Annuler",
  "confirm_delete": "Supprimer ? Cette action est irréversible.",

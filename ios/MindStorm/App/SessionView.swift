@@ -107,6 +107,7 @@ struct SessionView: View {
                 if let sp = NotePlayer.spot(s, n.atMs) {
                     Button { player.toggle(n.id, sp) } label: { Image(systemName: player.playing == n.id ? "stop.circle" : "play.circle") }
                         .buttonStyle(.borderless)
+                    Button(player.speedLabel) { player.cycleSpeed() }.font(.caption).buttonStyle(.borderless)
                 }
                 Image(systemName: n.starred ? "star.fill" : "star").foregroundStyle(.yellow)
                     .onTapGesture { repo.updateNote(id, n.id) { $0.starred.toggle() } }

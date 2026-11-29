@@ -46,6 +46,17 @@ object NotePlayer {
 
     var playing by mutableStateOf<String?>(null)
         private set
+
+    /** Viteza de redare (0,75× / 1× / 1,5×), valabilă pentru următoarele redări și pentru cea în curs. */
+    var speed by mutableStateOf(1f)
+        private set
+
+    fun cycleSpeed() {
+        speed = when (speed) { 1f -> 1.5f; 1.5f -> 0.75f; else -> 1f }
+        runCatching { mp?.let { if (it.isPlaying) it.playbackParams = it.playbackParams.setSpeed(speed) } }
+    }
+
+    val speedLabel: String get() = when (speed) { 1.5f -> "1.5×"; 0.75f -> "0.75×"; else -> "1×" }
     private var mp: MediaPlayer? = null
     private val h = Handler(Looper.getMainLooper())
     private var stopper: Runnable? = null
@@ -69,6 +80,7 @@ object NotePlayer {
             p.prepare()
             p.seekTo(sp.fromMs.toInt())
             p.start()
+            if (speed != 1f) runCatching { p.playbackParams = p.playbackParams.setSpeed(speed) }
             mp = p
             playing = noteId
             val r = Runnable { stop() }

@@ -13,7 +13,7 @@ MINDSTORM është një aplikacion privat Android/iOS për mbledhjet mes ortakëv
 ## Çfarë bën
 
 - **Ju flisni, ajo shkruan** — Njohja e të folurit pa internet e kthen bisedën në tekst ndërsa ndodh, edhe me ekranin e fikur.
-- **Fjalët janë procesverbali** — Zëri fshihet pas transkriptimit, përveç nëse zgjidhni ta ruani. Ç'u tha mbetet tekst.
+- **Fjalët janë procesverbali** — Audioja mbetet në telefon, kështu që mund ta dëgjoni përsëri çdo shënim dhe të kontrolloni çfarë u kuptua; te Cilësimet mund të zgjidhni fshirjen pas transkriptimit.
 - **Rendit sipas rëndësisë** — Shënoni idetë si të rëndësishme, parimore ose për provë; etiketoni vendimet, veprimet, pyetjet dhe rreziqet — me prekje ose me zë.
 - **Kush çfarë tha** — Shtoni pjesëmarrësit dhe prekni kush flet; shikoni shënimet sipas folësit, rëndësisë ose llojit.
 - **Drejt e në CartaColibri** — Një raport Markdown me etiketa dhe skedari i importit që lexon CartaColibri: mbledhjet tuaja bëhen dokumente të kërkueshme dhe të citueshme.

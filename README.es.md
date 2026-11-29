@@ -13,7 +13,7 @@ MINDSTORM es una aplicación Android/iOS privada para reuniones entre socios: gr
 ## Qué hace
 
 - **Hablas, escribe** — El reconocimiento de voz sin conexión convierte la conversación en texto mientras ocurre, incluso con la pantalla apagada.
-- **Las palabras son el registro** — El audio se borra tras la transcripción, salvo que elijas conservarlo. Lo que se dijo queda como texto.
+- **Las palabras son el registro** — El audio se queda en el teléfono: puedes volver a escuchar cada nota y comprobar lo que se entendió; en Ajustes puedes elegir borrarlo tras la transcripción.
 - **Ordena por lo que importa** — Marca ideas como importantes, de principio o de prueba; etiqueta decisiones, acciones, preguntas y riesgos — con el dedo o con la voz.
 - **Quién dijo qué** — Añade a los participantes y toca quién habla; mira las notas por interlocutor, por importancia o por tipo.
 - **Directo a CartaColibri** — Un informe Markdown con etiquetas, más el archivo de importación que lee CartaColibri: tus reuniones se vuelven documentos buscables y citables.

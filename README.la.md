@@ -13,7 +13,7 @@ MINDSTORM est applicatio Android/iOS privata pro conventibus sociorum: in teleph
 ## Quid faciat
 
 - **Tu loqueris, illa scribit** — Agnitio vocis sine rete colloquium in textum vertit dum fit, etiam obscurato velo.
-- **Verba sunt acta** — Sonus post transcriptionem delebitur, nisi eum servare elegeris. Quod dictum est textus manet.
+- **Verba sunt acta** — Sonus in telephono manet, ut quamque notam iterum audias et quid intellectum sit probes; in Optionibus eligere potes ut post transcriptionem deleatur.
 - **Ordo secundum momentum** — Ideas ut magni momenti, ex principio vel experiendas signa; decreta, munera, quaestiones et pericula nota — tactu vel voce.
 - **Quis quid dixerit** — Participes adde et tange quis loquatur; notas secundum loquentem, momentum vel genus vide.
 - **Directe in CartaColibri** — Relatio Markdown cum tesseris et tabula importationis quam CartaColibri legit: conventus tui documenta fiunt quae quaeri et citari possunt.

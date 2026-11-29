@@ -4,7 +4,7 @@
  "add": "Hozzáadás",
  "add_participant": "Résztvevő hozzáadása",
  "aud_always": "Mindig",
- "aud_never": "Törlés az átirat után (ajánlott)",
+ "aud_never": "Törlés az átirat után",
  "aud_week": "7 nap",
  "cancel": "Mégse",
  "confirm_delete": "Törli? Nem vonható vissza.",
