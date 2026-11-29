@@ -4,7 +4,7 @@ set -u
 PKG=tf.trom.mindstorm
 OUT=${1:-shots-raw}
 mkdir -p "$OUT"
-LANGS="en ro fr it es pt de hu bg cs el hr mk pl ru sk sr uk tr sq hy eo la crh rmy rue yi"
+LANGS="${LANGS:-en ro fr it es pt de hu bg cs el hr mk pl ru sk sr uk tr sq hy eo la crh rmy rue yi}"
 SHOTS="home new live session importance speaker export settings settings2"
 adb install -r -t app/build/outputs/apk/debug/app-debug.apk
 # bară de stare curată
@@ -18,7 +18,7 @@ for l in $LANGS; do
   for s in $SHOTS; do
     adb shell am force-stop $PKG
     adb shell am start -W -n $PKG/.MainActivity --es shot "$s" --es lang "$l" >/dev/null
-    sleep 3
+    sleep 4
     adb exec-out screencap -p > "$OUT/$l-$s.png"
   done
   echo "$l ok"

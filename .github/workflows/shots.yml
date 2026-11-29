@@ -10,7 +10,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: shots
+  group: shots-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -18,6 +18,10 @@ jobs:
     if: inputs.platform != 'ios'
     runs-on: ubuntu-26.04
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        langs: ['en ro fr', 'it es pt', 'de hu bg', 'cs el hr', 'mk pl ru', 'sk sr uk', 'tr sq hy', 'eo la crh', 'rmy rue yi']
     permissions:
       contents: write
     steps:
@@ -55,7 +59,7 @@ jobs:
           adb shell settings put global window_animation_scale 0
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
-          bash tools/android-shots.sh shots-raw
+          LANGS='${{ matrix.langs }}' bash tools/android-shots.sh shots-raw
           tail -5 emu.log || true
       - name: Comprimă și comite
         env:
@@ -72,13 +76,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/shots
-          git commit -m "Capturi reale Android (emulator, 27 de limbi) [skip ci]" || exit 0
-          git pull --rebase -q
-          git push
+          git commit -m "Capturi reale Android (${{ matrix.langs }}) [skip ci]" || exit 0
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push && break; sleep $((RANDOM % 20 + 5)); done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: shots-android
-          path: shots-raw/en-*.png
+          name: shots-android-${{ strategy.job-index }}
+          path: shots-raw/*-home.png
 
   ios:
     if: inputs.platform != 'android'
