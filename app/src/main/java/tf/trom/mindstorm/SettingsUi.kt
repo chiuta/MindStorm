@@ -96,7 +96,7 @@ fun SettingsScreen(onBack: () -> Unit) {
         },
     ) { pad ->
         Column(
-            Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 32.dp),
+            Modifier.padding(pad).verticalScroll(rememberScrollState(if (Demo.shot == "settings2") 100000 else 0)).padding(horizontal = 16.dp).padding(bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Section(I18n.t("set_ui_lang"))

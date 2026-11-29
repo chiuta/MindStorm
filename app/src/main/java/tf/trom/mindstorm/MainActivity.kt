@@ -8,6 +8,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Repo.init(this)
+        Demo.init(this, intent)
         I18n.load(this, Repo.prefs.uiLang)
         setContent { MindApp() }
     }

@@ -103,12 +103,12 @@ fun SessionScreen(onBack: () -> Unit) {
     val running = rec.running && rec.sessionId == session.id
     val busyElsewhere = rec.running && rec.sessionId != session.id
 
-    var mode by remember { mutableStateOf(ViewMode.TIME) }
+    var mode by remember { mutableStateOf(when (Demo.shot) { "importance" -> ViewMode.IMPORTANCE; "kind" -> ViewMode.KIND; "speaker" -> ViewMode.SPEAKER; "starred" -> ViewMode.STARRED; else -> ViewMode.TIME }) }
     var typed by remember { mutableStateOf("") }
     var editing by remember { mutableStateOf<Note?>(null) }
     var deleting by remember { mutableStateOf<Note?>(null) }
     var addingPerson by remember { mutableStateOf(false) }
-    var exporting by remember { mutableStateOf(false) }
+    var exporting by remember { mutableStateOf(Demo.shot == "export") }
 
     fun startRecording() = RecordingService.start(ctx, session.id)
 

@@ -52,7 +52,7 @@ import androidx.compose.ui.unit.dp
 import tf.trom.mindstorm.core.Session
 import tf.trom.mindstorm.core.Util
 
-private enum class Screen { HOME, SESSION, SETTINGS }
+internal enum class Screen { HOME, SESSION, SETTINGS }
 
 @Composable
 fun MindTheme(content: @Composable () -> Unit) {
@@ -66,7 +66,7 @@ fun MindTheme(content: @Composable () -> Unit) {
 
 @Composable
 fun MindApp() {
-    var screen by remember { mutableStateOf(Screen.HOME) }
+    var screen by remember { mutableStateOf(Demo.screen() ?: Screen.HOME) }
     val direction = if (I18n.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
         MindTheme {
@@ -93,7 +93,7 @@ fun MindApp() {
 @Composable
 private fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
     val sessions by Repo.sessions.collectAsState()
-    var creating by remember { mutableStateOf(false) }
+    var creating by remember { mutableStateOf(Demo.shot == "new") }
     var deleting by remember { mutableStateOf<Session?>(null) }
 
     Scaffold(

@@ -1,0 +1,71 @@
+name: Screenshots
+# Capturi reale ale aplicației (emulator Android + simulator iOS) în cele 27 de limbi; se comit în docs/shots/.
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: android, ios sau both
+        default: both
+
+permissions: {}
+
+concurrency:
+  group: shots
+  cancel-in-progress: false
+
+jobs:
+  android:
+    if: inputs.platform != 'ios'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Build debug APK (modul demo există doar aici)
+        run: gradle --no-daemon assembleDebug
+      - name: Activează KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@e93c997dcab69054e999e3924af3d21c4a736e13 # v2.9.0
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-boot-timeout: 900
+          script: bash tools/android-shots.sh shots-raw
+      - name: Comprimă și comite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq webp > /dev/null
+          mkdir -p docs/shots/android
+          for f in shots-raw/*.png; do
+            b=$(basename "$f" .png)
+            cwebp -quiet -q 80 -resize 540 0 "$f" -o "docs/shots/android/$b.webp"
+          done
+          ls docs/shots/android | wc -l
+          du -sh docs/shots/android
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/shots
+          git commit -m "Capturi reale Android (emulator, 27 de limbi) [skip ci]" || exit 0
+          git pull --rebase -q
+          git push
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: shots-android
+          path: shots-raw/en-*.png
