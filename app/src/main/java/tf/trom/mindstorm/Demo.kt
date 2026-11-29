@@ -70,7 +70,7 @@ object Demo {
         }
     }
 
-    fun screen(): Screen? = when (shot) {
+    internal fun screen(): Screen? = when (shot) {
         null -> null
         "settings", "settings2" -> Screen.SETTINGS
         "home", "new" -> Screen.HOME
