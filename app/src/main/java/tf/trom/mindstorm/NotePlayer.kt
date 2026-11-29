@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.io.File
+import tf.trom.mindstorm.core.Session
 
 /** Redă din înregistrare locul unde s-a spus o notă, ca să poți verifica ce a înțeles Whisper. */
 object NotePlayer {
