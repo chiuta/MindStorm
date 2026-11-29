@@ -10,6 +10,8 @@ MINDSTORM-ը մասնավոր Android/iOS ծրագիր է գործընկերնե
 
 **[Ներբեռնել APK-ն](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Ներբեռնել IPA-ն](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Սկզբնական կոդ](https://github.com/chiuta/MindStorm)
 
+**[Օգտագործման ուղեցույց](GUIDE.hy.md)** · **[▶ Տեսադաս](docs/video/hy.mp4)**
+
 ## Ինչ է անում
 
 - **Դուք խոսում եք, նա գրում է** — Առանց ցանցի խոսքի ճանաչումը զրույցը վերածում է տեքստի ընթացքում, նույնիսկ անջատված էկրանով։

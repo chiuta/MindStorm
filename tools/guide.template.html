@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="__LANG__" dir="__DIR__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ — MINDSTORM</title>
+<meta name="description" content="__INTRO__">
+<meta name="theme-color" content="#1a0f3c">
+__ALT__
+<style>
+:root{--ink:#f3eeff;--bg:#0d0722;--card:#ffffff12;--line:#ffffff24;--p:#7c4dff;--gold:#ffd54f;--glow:#7c4dff66}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Armenian","Noto Sans Hebrew",sans-serif;color:var(--ink);background:radial-gradient(900px 600px at 85% -8%,#4a2bb0aa,transparent 60%),radial-gradient(800px 600px at -10% 20%,#0e8c7655,transparent 60%),var(--bg);background-attachment:fixed}
+a{color:#b9a2ff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:#0d072299;border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{font-weight:800;letter-spacing:.14em;text-decoration:none;color:var(--ink)}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;font-size:15px;max-width:55vw}
+select option{color:#111}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:34px 0 8px}
+.lead{opacity:.88;max-width:720px}
+.vid{margin:22px 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+.vid video{display:block;width:100%;aspect-ratio:16/9}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center;margin:44px 0}
+.step:nth-of-type(even){direction:ltr}
+.step h2{margin:0 0 8px;font-size:24px}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--p),#5E35B1);font-weight:800;margin-inline-end:10px;font-size:16px}
+.step p{margin:0;opacity:.9}
+.pair{display:flex;gap:16px;justify-content:center}
+.pair figure{margin:0;flex:1 1 0;max-width:230px}
+.pair img{width:100%;display:block;border-radius:20px;border:1px solid var(--line);box-shadow:0 14px 40px #0009;background:#150d30;aspect-ratio:9/19.5;object-fit:cover}
+.pair figcaption{text-align:center;font-size:12px;opacity:.6;margin-top:6px;letter-spacing:.08em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:30px 0}
+footer{opacity:.6;font-size:14px;padding:30px 0 50px}
+@media(max-width:720px){.step{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a class="logo" href="__HOME__">⚡ MINDSTORM</a><select id="l" aria-label="Language">__OPTIONS__</select></nav></div></header>
+<main class="wrap">
+<h1>__TITLE__</h1>
+<p class="lead">__INTRO__</p>
+<div class="vid"><video controls preload="metadata" playsinline src="../video/__LANGCODE__.mp4"></video></div>
+__STEPS__
+<div class="box"><h2 style="margin-top:0">__VOICE_H__</h2><p>__VOICE_P__</p><p><b>__EXAMPLE__</b></p></div>
+<footer>MIT · Alexio · trom.tf · <a href="__REPO__">GitHub</a></footer>
+</main>
+<script>document.getElementById('l').onchange=function(){location.href=this.value+'.html'}</script>
+</body>
+</html>

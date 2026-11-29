@@ -10,6 +10,8 @@ MINDSTORM si privatno Android/iOS aplikacija vaš o sastipe maškar ortaci: regi
 
 **[Lel tele o APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Ladjar o IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Kodo](https://github.com/chiuta/MindStorm)
 
+**[Vodič kaj te hasnines](GUIDE.rmy.md)** · **[▶ Video lekcija](docs/video/rmy.mp4)**
+
 ## So kerel
 
 - **Tu vakeres, voj rakhel** — O pinjaripe vakeripnasko bi internetosko kerel e vakeripe lil sar džal, the kana o ekrano si phandlo.

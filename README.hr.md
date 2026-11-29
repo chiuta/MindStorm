@@ -10,6 +10,8 @@ MINDSTORM je privatna Android/iOS aplikacija za sastanke među suradnicima: snim
 
 **[Preuzmi APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Preuzmi IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Izvorni kod](https://github.com/chiuta/MindStorm)
 
+**[Upute za korištenje](GUIDE.hr.md)** · **[▶ Video vodič](docs/video/hr.mp4)**
+
 ## Što radi
 
 - **Vi govorite, ona piše** — Prepoznavanje govora izvan mreže pretvara razgovor u tekst dok traje, čak i s ugašenim zaslonom.

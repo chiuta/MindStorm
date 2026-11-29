@@ -10,6 +10,8 @@ MINDSTORM — приватний застосунок для Android/iOS для 
 
 **[Завантажити APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Завантажити IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Вихідний код](https://github.com/chiuta/MindStorm)
 
+**[Посібник користувача](GUIDE.uk.md)** · **[▶ Відеоурок](docs/video/uk.mp4)**
+
 ## Що вона робить
 
 - **Ви говорите — вона пише** — Розпізнавання мовлення офлайн перетворює розмову на текст по ходу, навіть із вимкненим екраном.

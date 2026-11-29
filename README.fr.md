@@ -10,6 +10,8 @@ MINDSTORM est une application Android/iOS privée pour les réunions entre assoc
 
 **[Télécharger l'APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Télécharger l'IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Code source](https://github.com/chiuta/MindStorm)
 
+**[Guide d'utilisation](GUIDE.fr.md)** · **[▶ Tutoriel vidéo](docs/video/fr.mp4)**
+
 ## Ce qu'elle fait
 
 - **Vous parlez, elle écrit** — La reconnaissance vocale hors ligne transforme la discussion en texte au fil de l'eau, même écran éteint.

@@ -10,6 +10,8 @@ MINDSTORM este o aplicație Android/iOS privată pentru ședințe între asocia�
 
 **[Descarcă APK-ul](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Descarcă IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Cod sursă](https://github.com/chiuta/MindStorm)
 
+**[Ghid de utilizare](GUIDE.ro.md)** · **[▶ Tutorial video](docs/video/ro.mp4)**
+
 ## Ce face
 
 - **Vorbești, scrie** — Recunoașterea vocală offline transformă discuția în text pe măsură ce are loc, chiar și cu ecranul stins.

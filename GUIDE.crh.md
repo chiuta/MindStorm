@@ -1,0 +1,65 @@
+# Qullanuv qılavuzı — MINDSTORM
+
+Programmanıñ er bir ekranına tilińizde aqiqiy ekran körünişlerinen devir. Android ve iPhone beñzeydir.
+
+**[▶ Video dersi](docs/video/crh.mp4)**
+
+## 1. MINDSTORM
+
+Toplaşuvlarıñız bir cedvelde. Yañısı içün «+» tuşuna basıñız, yaki devam etmek içün birini açıñız.
+
+<img src="docs/shots/android/crh-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-home.webp" width="240" alt="iPhone">
+
+## 2. Yañı toplaşuv
+
+Toplaşuvğa ad ve yer berińiz, iştirakçilerni yazıñız (vergül ile ayırıp) ve yazıldığını bilgenlerini tasdıqlañız.
+
+<img src="docs/shots/android/crh-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-new.webp" width="240" alt="iPhone">
+
+## 3. Yaz
+
+Laf aytqanğa, soñra mikrofonğa basıñız. Metin laf aytqan sıradan körüne; Whisper er cümleni pauzadan soñ derhal yaza.
+
+<img src="docs/shots/android/crh-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-live.webp" width="240" alt="iPhone">
+
+## 4. Evel eñ yañılar
+
+Er nota öz vaqtını ve laf aytqanını saqlay. ▶ sesniñ o yerini tekrar çala, ne añlaşılğanını 0,75×, 1× yaki 1,5× tezlikte teşirmek içün.
+
+<img src="docs/shots/android/crh-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-session.webp" width="240" alt="iPhone">
+
+## 5. Ehemiyetine köre
+
+Ehemiyetine köre körüniş: ehemiyetli, prensip olaraq, sınav fikiri. Basuv ile deñiştiriñiz yaki yuqarı ses ile aytıñız.
+
+<img src="docs/shots/android/crh-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-importance.webp" width="240" alt="iPhone">
+
+## 6. Lâf etkenge köre
+
+Laf aytqanğa köre — yaki cinsine köre (qarar, areket, sual, tehlike), vaqıtqa köre, yaki yalıñız yıldızlı notalar.
+
+<img src="docs/shots/android/crh-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-speaker.webp" width="240" alt="iPhone">
+
+## 7. Eksport et
+
+Markdown, metin yaki HTML raportı, yaki CartaColibri alğan paketni çıqarıñız.
+
+<img src="docs/shots/android/crh-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-export.webp" width="240" alt="iPhone">
+
+## 8. Sazlamalar
+
+Sazlamalar: arayüz tili, tanıma tili ve motoru, sesli komandalar, ög-kendi etiketleme.
+
+<img src="docs/shots/android/crh-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-settings.webp" width="240" alt="iPhone">
+
+## 9. İnternetsiz model
+
+Yüklenir lafız modelleri, sesni saqlamaq yaki silmek, eñ yüksek keyfiyetli ekinci keçiş, CartaColibri cildi.
+
+<img src="docs/shots/android/crh-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-settings2.webp" width="240" alt="iPhone">
+
+## Ses komandaları
+
+Emir sözü ve bir etiket ile başlañız, meselâ «%1$s …». Yalıñız aytılsa, evelki notnı işaretley.
+
+

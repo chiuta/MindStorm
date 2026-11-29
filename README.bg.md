@@ -10,6 +10,8 @@ MINDSTORM е частно приложение за Android/iOS за срещи 
 
 **[Изтегляне на APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Изтегли IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Изходен код](https://github.com/chiuta/MindStorm)
 
+**[Ръководство за употреба](GUIDE.bg.md)** · **[▶ Видеоурок](docs/video/bg.mp4)**
+
 ## Какво прави
 
 - **Вие говорите, то пише** — Офлайн разпознаването на реч превръща разговора в текст, докато протича, дори при угасен екран.

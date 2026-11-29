@@ -10,6 +10,8 @@ MINDSTORM — şerikler arasındaki toplaşuvlar içün hususiy Android/iOS prog
 
 **[APK-nı yükle](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[IPA'nı yükle](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Çıqış kodı](https://github.com/chiuta/MindStorm)
 
+**[Qullanuv qılavuzı](GUIDE.crh.md)** · **[▶ Video dersi](docs/video/crh.mp4)**
+
 ## Ne yapa
 
 - **Siz laf etesiz, o yaza** — İnternetsiz lâf tanıma sohbetni oluyatqan sırada metinge çevire, ekran söngen olsa da.

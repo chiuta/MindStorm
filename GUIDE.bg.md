@@ -1,0 +1,65 @@
+# Ръководство за употреба — MINDSTORM
+
+Обиколка на всеки екран с истински снимки на приложението на вашия език. Android и iPhone изглеждат сходно.
+
+**[▶ Видеоурок](docs/video/bg.mp4)**
+
+## 1. MINDSTORM
+
+Срещите ви в един списък. Докоснете „+“ за нова или отворете някоя, за да продължите.
+
+<img src="docs/shots/android/bg-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-home.webp" width="240" alt="iPhone">
+
+## 2. Ново заседание
+
+Дайте на срещата заглавие и място, добавете участниците (разделени със запетаи) и потвърдете, че знаят за записа.
+
+<img src="docs/shots/android/bg-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-new.webp" width="240" alt="iPhone">
+
+## 3. Запис
+
+Докоснете кой говори, после микрофона. Текстът се появява, докато говорите; Whisper записва всяко изречение веднага след пауза.
+
+<img src="docs/shots/android/bg-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-live.webp" width="240" alt="iPhone">
+
+## 4. Най-новите първи
+
+Всяка бележка пази момента и говорещия. ▶ възпроизвежда този момент от записа, за да проверите какво е разбрано, при 0,75×, 1× или 1,5×.
+
+<img src="docs/shots/android/bg-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-session.webp" width="240" alt="iPhone">
+
+## 5. По важност
+
+Изглед по важност: важно, по принцип, пробна идея. Сменя се с докосване или се казва на глас.
+
+<img src="docs/shots/android/bg-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-importance.webp" width="240" alt="iPhone">
+
+## 6. По говорител
+
+Изглед по говорител — или по вид (решение, действие, въпрос, риск), по време, или само бележките със звезда.
+
+<img src="docs/shots/android/bg-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-speaker.webp" width="240" alt="iPhone">
+
+## 7. Експорт
+
+Експортирайте доклад в Markdown, текст или HTML, или пакета, който CartaColibri импортира.
+
+<img src="docs/shots/android/bg-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-export.webp" width="240" alt="iPhone">
+
+## 8. Настройки
+
+Настройки: език на интерфейса, език и модул за разпознаване, гласови команди, автоматично означаване.
+
+<img src="docs/shots/android/bg-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-settings.webp" width="240" alt="iPhone">
+
+## 9. Офлайн модел
+
+Гласови модели за изтегляне, запазване или изтриване на звука, второто преминаване с най-високо качество, папката на CartaColibri.
+
+<img src="docs/shots/android/bg-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-settings2.webp" width="240" alt="iPhone">
+
+## Гласови команди
+
+Започнете с командната дума и етикет, напр. «%1$s …». Казана сама, тя маркира предишната бележка.
+
+

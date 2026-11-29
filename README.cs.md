@@ -10,6 +10,8 @@ MINDSTORM je soukromá aplikace pro Android/iOS pro jednání mezi společníky:
 
 **[Stáhnout APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Stáhnout IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Zdrojový kód](https://github.com/chiuta/MindStorm)
 
+**[Návod k použití](GUIDE.cs.md)** · **[▶ Videonávod](docs/video/cs.mp4)**
+
 ## Co umí
 
 - **Mluvíte, píše** — Rozpoznávání řeči offline mění rozhovor v text, jak probíhá, i při vypnuté obrazovce.

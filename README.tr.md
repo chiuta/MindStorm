@@ -10,6 +10,8 @@ MINDSTORM, ortaklar arasındaki toplantılar için özel bir Android/iOS uygulam
 
 **[APK'yı indir](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[IPA'yı indir](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Kaynak kodu](https://github.com/chiuta/MindStorm)
 
+**[Kullanım kılavuzu](GUIDE.tr.md)** · **[▶ Video eğitim](docs/video/tr.mp4)**
+
 ## Ne yapar
 
 - **Siz konuşun, o yazsın** — Çevrimdışı konuşma tanıma, ekran kapalıyken bile görüşmeyi gerçekleştiği anda metne çevirir.

@@ -21,6 +21,17 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;text-decoration:none;color:var(--ink)}
 .logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5E35B1,#7c4dff);display:grid;place-items:center;font-style:normal;color:var(--gold);box-shadow:0 6px 20px var(--glow)}
 .navr{display:flex;gap:10px;align-items:center}
+.gi{opacity:.85;max-width:760px}
+.vid{margin:18px 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,var(--p),#5E35B1);border-color:transparent}
+.btn.sm{padding:9px 16px;font-size:15px}
+.gal{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x proximity}
+.gal figure{margin:0;flex:0 0 min(260px,70vw);scroll-snap-align:start}
+.gal img{width:100%;border-radius:22px;border:1px solid var(--line);box-shadow:0 14px 40px #0008;display:block;background:#150d30;aspect-ratio:9/19.5;object-fit:cover}
+.gal figcaption{font-size:14px;opacity:.85;margin-top:10px;line-height:1.45}
 .links{display:flex;gap:4px;align-items:center}
 .links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px;opacity:.85;white-space:nowrap}
 .links a:hover{background:var(--card);opacity:1}
@@ -108,7 +119,7 @@ footer{padding:44px 0 64px;text-align:center;color:var(--mut);font-size:14px;bor
 <body>
 <header class="top"><div class="wrap"><nav>
   <a class="logo" href="#"><i>⚡</i>MINDSTORM</a>
-  <div class="navr"><div class="links"><a href="#feat" data-k="s_h_feat"></a><a href="#how" data-k="s_h_how"></a><a href="#cov" data-k="s_h_cov"></a><a href="#plat" data-k="s_h_plat"></a></div><select id="lang" aria-label="Language"></select></div>
+  <div class="navr"><div class="links"><a href="#feat" data-k="s_h_feat"></a><a href="#how" data-k="s_h_how"></a><a href="#cov" data-k="s_h_cov"></a><a href="#plat" data-k="s_h_plat"></a><a href="#guide" data-k="g_title"></a></div><select id="lang" aria-label="Language"></select></div>
 </nav></div></header>
 <div class="wrap">
 
@@ -169,6 +180,14 @@ footer{padding:44px 0 64px;text-align:center;color:var(--mut);font-size:14px;bor
   </div>
 </section>
 
+<section class="rv" id="guide">
+  <h2 data-k="g_title"></h2>
+  <p class="gi" data-k="g_intro"></p>
+  <div class="vid"><video id="vid" controls preload="none" playsinline></video></div>
+  <div class="tabs"><button id="tAnd" class="on">Android</button><button id="tIos">iPhone</button><a class="btn sec sm" id="gLink" href="#" data-k="g_title"></a></div>
+  <div class="gal" id="gal"></div>
+</section>
+
 <section class="rv" id="feat">
   <h2 data-k="s_h_feat"></h2>
   <div class="grid">
@@ -226,13 +245,24 @@ LANGS.forEach(([c,n])=>{const o=document.createElement('option');o.value=c;o.tex
 function pick(){const h=location.hash.slice(1);if(codes.includes(h))return h;
   for(const l of navigator.languages||[navigator.language||'en']){const s=(l||'').toLowerCase();
     if(codes.includes(s))return s;const p=s.split('-')[0];if(codes.includes(p))return p}return 'en'}
+const A='__ASSETS__',SHOTS=['home','new','live','session','importance','speaker','export','settings','settings2'];
+let plat='android',cur='en';
+function gallery(t){const g=document.getElementById('gal');g.textContent='';
+  SHOTS.forEach(k=>{const f=document.createElement('figure'),i=document.createElement('img');i.loading='lazy';i.alt=t['g_c_'+k];
+    i.src=A+'shots/'+plat+'/'+cur+'-'+k+'.webp';i.onerror=()=>{f.style.display='none'};
+    const c=document.createElement('figcaption');c.textContent=t['g_c_'+k];f.append(i,c);g.appendChild(f)});
+  const v=document.getElementById('vid');const src=A+'video/'+cur+'.mp4';if(!v.src.endsWith(src))v.src=src;
+  document.getElementById('gLink').href=A+'guide/'+cur+'.html'}
+document.getElementById('tAnd').onclick=()=>{plat='android';tabs();set(cur)};
+document.getElementById('tIos').onclick=()=>{plat='ios';tabs();set(cur)};
+function tabs(){document.getElementById('tAnd').classList.toggle('on',plat=='android');document.getElementById('tIos').classList.toggle('on',plat=='ios')}
 let timer;
 function typeLive(t){clearTimeout(timer);const words=(t.s_d1+' '+t.s_d3).split(' ');const els=['live','live2'].map(i=>document.getElementById(i));let i=0;
   (function step(){const s=words.slice(0,i).join(' ');els.forEach(e=>{e.textContent='';e.append(s);});i=i>=words.length?0:i+1;timer=setTimeout(step,i==1?1600:330)})()}
 function set(c,push){const t=Object.assign({},I18N.en,I18N[c]);document.documentElement.lang=c;document.documentElement.dir=RTL.has(c)?'rtl':'ltr';
   document.querySelectorAll('[data-k]').forEach(e=>{const v=t[e.dataset.k];if(v!==undefined)e.textContent=v});
   document.title=t.s_title;sel.value=c;chips.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
-  typeLive(t);if(push)history.replaceState(null,'','#'+c)}
+  cur=c;gallery(t);typeLive(t);if(push)history.replaceState(null,'','#'+c)}
 sel.onchange=()=>set(sel.value,true);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));

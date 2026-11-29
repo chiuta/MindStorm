@@ -10,6 +10,8 @@ MINDSTORM është një aplikacion privat Android/iOS për mbledhjet mes ortakëv
 
 **[Shkarko APK-në](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Shkarko IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Kodi burimor](https://github.com/chiuta/MindStorm)
 
+**[Udhëzues përdorimi](GUIDE.sq.md)** · **[▶ Mësim me video](docs/video/sq.mp4)**
+
 ## Çfarë bën
 
 - **Ju flisni, ajo shkruan** — Njohja e të folurit pa internet e kthen bisedën në tekst ndërsa ndodh, edhe me ekranin e fikur.

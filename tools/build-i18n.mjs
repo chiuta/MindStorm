@@ -54,6 +54,7 @@ const readme = (c) => {
     `# MINDSTORM`, '', `> ${t.s_tagline}`, '', switcher(c), '',
     `<div${d}>`, '', t.s_lead, '',
     `**[${t.s_dl}](${REPO}/releases/latest/download/mindstorm.apk)** · **[${t.s_ios_dl}](${REPO}/releases/latest/download/mindstorm.ipa)** · [${t.s_src}](${REPO})`, '',
+    `**[${t.g_title}](${c === 'en' ? 'GUIDE.md' : `GUIDE.${c}.md`})** · **[▶ ${t.g_video}](docs/video/${c}.mp4)**`, '',
     `## ${t.s_h_feat}`, '',
     ...[1, 2, 3, 4, 5, 6].map((i) => `- **${t['s_f' + i + 't']}** — ${t['s_f' + i + 'd']}`), '',
     `## ${t.s_h_how}`, '', `1. ${t.s_step1}`, `2. ${t.s_step2}`, `3. ${t.s_step3}`, '',
@@ -68,7 +69,7 @@ for (const [c] of LANGS) writeFileSync(join(root, c === 'en' ? 'README.md' : `RE
 // 3. presentation page
 const SITE_APP = ['imp_important', 'imp_principle', 'imp_trial', 'kind_decision', 'kind_decision_pl', 'kind_action', 'kind_action_pl', 'kind_risk', 'kind_note', 'rep_by_importance', 'rep_transcript', 'exp_md', 'exp_zip'];
 const tiers = Object.fromEntries([...VOSK.map((c) => [c, 'live']), ...WHISPER.map((c) => [c, 'near']), ...APPROX.map((c) => [c, 'approx'])]);
-const site = Object.fromEntries(LANGS.map(([c]) => [c, Object.fromEntries(Object.entries(data[c]).filter(([k]) => k.startsWith('s_') || SITE_APP.includes(k)).map(([k, v]) => [k, k === 's_langs' ? langsText(v) : v]))]));
+const site = Object.fromEntries(LANGS.map(([c]) => [c, Object.fromEntries(Object.entries(data[c]).filter(([k]) => k.startsWith('s_') || k.startsWith('g_') || SITE_APP.includes(k)).map(([k, v]) => [k, k === 's_langs' ? langsText(v) : v]))]));
 if (new Set([...VOSK, ...WHISPER, ...APPROX]).size !== LANGS.length) { console.error('coverage lists do not cover all languages'); process.exit(1); }
 const tpl = readFileSync(join(root, 'tools/site.template.html'), 'utf8');
 const html = tpl
@@ -78,8 +79,46 @@ const html = tpl
   .replace('/*__RTL__*/', JSON.stringify([...RTL]))
   .replace('/*__I18N__*/', JSON.stringify(site).replace(/</g, '\\u003c'))
   .replaceAll('__REPO__', REPO);
+const htmlDocs = html.replaceAll('__ASSETS__', '');
+const htmlRoot = html.replaceAll('__ASSETS__', 'docs/');
 mkdirSync(join(root, 'docs'), { recursive: true });
-writeFileSync(join(root, 'docs/index.html'), html);
+writeFileSync(join(root, 'docs/index.html'), htmlDocs);
 // Pages poate servi din rădăcină (CNAME-ul e acolo) sau din docs/: aceeași pagină în ambele locuri.
-writeFileSync(join(root, 'index.html'), html);
+writeFileSync(join(root, 'index.html'), htmlRoot);
 console.log(`ok: ${LANGS.length} languages, ${keys.length} keys each`);
+
+// 4. User guide in 27 languages: GUIDE.<code>.md (repo root) + docs/guide/<code>.html (with real screenshots and the video)
+const SHOTS = ['home', 'new', 'live', 'session', 'importance', 'speaker', 'export', 'settings', 'settings2'];
+const HEAD = { home: null, new: 'new_session', live: 'rec_start', session: 'view_time', importance: 'view_importance', speaker: 'view_speaker', export: 'export', settings: 'settings', settings2: 'set_model' };
+const lex = JSON.parse(readFileSync(join(root, 'shared/lexicon.json'), 'utf8'));
+const lexOf = (c) => lex.voice[c] || lex.voice[c.slice(0, 2)] || lex.voice.en;
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+mkdirSync(join(root, 'docs/guide'), { recursive: true });
+for (const [c] of LANGS) {
+  const t = data[c];
+  const ex = lexOf(c).example || '';
+  const head = (k) => (HEAD[k] ? t[HEAD[k]] : 'MINDSTORM');
+  // Markdown
+  const md = [`# ${t.g_title} — MINDSTORM`, '', t.g_intro, '',
+    `**[▶ ${t.g_video}](docs/video/${c}.mp4)**`, ''];
+  SHOTS.forEach((k, i) => {
+    md.push(`## ${i + 1}. ${head(k)}`, '', t['g_c_' + k], '',
+      `<img src="docs/shots/android/${c}-${k}.webp" width="240" alt="Android"> <img src="docs/shots/ios/${c}-${k}.webp" width="240" alt="iPhone">`, '');
+  });
+  md.push(`## ${t.set_voice}`, '', t.set_voice_hint, '', ex ? `> ${ex}` : '', '');
+  writeFileSync(join(root, c === 'en' ? 'GUIDE.md' : `GUIDE.${c}.md`), md.join('\n'));
+  // HTML
+  const steps = SHOTS.map((k, i) => `<section class="step"><div><h2><span class="n">${i + 1}</span>${esc(head(k))}</h2><p>${esc(t['g_c_' + k])}</p></div>` +
+    `<div class="pair"><figure><img loading="lazy" src="../shots/android/${c}-${k}.webp" alt="Android — ${esc(t['g_c_' + k])}"><figcaption>ANDROID</figcaption></figure>` +
+    `<figure><img loading="lazy" src="../shots/ios/${c}-${k}.webp" alt="iPhone — ${esc(t['g_c_' + k])}"><figcaption>IPHONE</figcaption></figure></div></section>`).join('\n');
+  const alt = LANGS.map(([x]) => `<link rel="alternate" hreflang="${x}" href="${x}.html">`).join('\n');
+  const opts = LANGS.map(([x, n]) => `<option value="${x}"${x === c ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  const page = readFileSync(join(root, 'tools/guide.template.html'), 'utf8')
+    .replaceAll('__LANGCODE__', c).replaceAll('__LANG__', c).replace('__DIR__', RTL.has(c) ? 'rtl' : 'ltr')
+    .replaceAll('__TITLE__', esc(t.g_title)).replaceAll('__INTRO__', esc(t.g_intro)).replace('__ALT__', alt)
+    .replace('__OPTIONS__', opts).replace('__STEPS__', steps).replace('__VOICE_H__', esc(t.set_voice))
+    .replace('__VOICE_P__', esc(t.set_voice_hint)).replace('__EXAMPLE__', esc(ex)).replace('__HOME__', '../index.html')
+    .replaceAll('__REPO__', REPO);
+  writeFileSync(join(root, 'docs/guide', c + '.html'), page);
+}
+console.log('guide: ' + LANGS.length + ' pages');

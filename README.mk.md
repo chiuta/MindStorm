@@ -10,6 +10,8 @@ MINDSTORM е приватна Android/iOS-апликација за состан
 
 **[Преземи го APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Преземи IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Изворен код](https://github.com/chiuta/MindStorm)
 
+**[Упатство за користење](GUIDE.mk.md)** · **[▶ Видео туторијал](docs/video/mk.mp4)**
+
 ## Што прави
 
 - **Вие зборувате, таа пишува** — Препознавањето говор офлајн го претвора разговорот во текст додека трае, дури и со изгаснат екран.

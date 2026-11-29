@@ -1,0 +1,65 @@
+# Anleitung — MINDSTORM
+
+Ein Rundgang durch jeden Bildschirm, mit echten Screenshots der App in Ihrer Sprache. Android und iPhone sehen ähnlich aus.
+
+**[▶ Video-Tutorial](docs/video/de.mp4)**
+
+## 1. MINDSTORM
+
+Ihre Besprechungen in einer Liste. Tippen Sie auf „+“ für eine neue oder öffnen Sie eine, um weiterzumachen.
+
+<img src="docs/shots/android/de-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-home.webp" width="240" alt="iPhone">
+
+## 2. Neue Sitzung
+
+Geben Sie der Besprechung Titel und Ort, tragen Sie die Teilnehmenden ein (durch Kommas getrennt) und bestätigen Sie, dass sie von der Aufzeichnung wissen.
+
+<img src="docs/shots/android/de-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-new.webp" width="240" alt="iPhone">
+
+## 3. Aufnehmen
+
+Tippen Sie auf die sprechende Person, dann auf das Mikrofon. Der Text erscheint beim Sprechen; Whisper schreibt jeden Satz direkt nach einer Pause.
+
+<img src="docs/shots/android/de-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-live.webp" width="240" alt="iPhone">
+
+## 4. Neueste zuerst
+
+Jede Notiz behält Zeitpunkt und Sprecher. ▶ spielt diese Stelle des Audios ab, um zu prüfen, was verstanden wurde, mit 0,75×, 1× oder 1,5×.
+
+<img src="docs/shots/android/de-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-session.webp" width="240" alt="iPhone">
+
+## 5. Nach Wichtigkeit
+
+Ansicht nach Wichtigkeit: wichtig, grundsätzlich, Probeidee. Per Tipp ändern oder laut sagen.
+
+<img src="docs/shots/android/de-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-importance.webp" width="240" alt="iPhone">
+
+## 6. Nach Sprecher
+
+Ansicht nach Sprecher — oder nach Art (Entscheidung, Aufgabe, Frage, Risiko), nach Zeit oder nur mit Stern markierte Notizen.
+
+<img src="docs/shots/android/de-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-speaker.webp" width="240" alt="iPhone">
+
+## 7. Exportieren
+
+Exportieren Sie einen Bericht als Markdown, Text oder HTML oder das Paket, das CartaColibri importiert.
+
+<img src="docs/shots/android/de-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-export.webp" width="240" alt="iPhone">
+
+## 8. Einstellungen
+
+Einstellungen: Oberflächensprache, Erkennungssprache und -engine, Sprachbefehle, automatische Kennzeichnung.
+
+<img src="docs/shots/android/de-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-settings.webp" width="240" alt="iPhone">
+
+## 9. Offline-Modell
+
+Sprachmodelle zum Herunterladen, Audio behalten oder löschen, der zweite Durchgang mit höchster Qualität, der CartaColibri-Ordner.
+
+<img src="docs/shots/android/de-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-settings2.webp" width="240" alt="iPhone">
+
+## Sprachbefehle
+
+Beginne mit dem Befehlswort und einem Etikett, z. B. «%1$s …». Allein gesprochen, markiert es die vorherige Notiz.
+
+

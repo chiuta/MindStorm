@@ -1,0 +1,65 @@
+# באַנוצער־פֿירער — MINDSTORM
+
+אַ רונדגאַנג דורך יעדן עקראַן, מיט עכטע עקראַן־בילדער פֿון דער אַפּ אין אײַער שפּראַך. Android און iPhone זעען אויס ענלעך.
+
+**[▶ ווידעאָ־לעקציע](docs/video/yi.mp4)**
+
+## 1. MINDSTORM
+
+אײַערע זיצונגען אין איין רשימה. טאַפּט אויף „+“ פֿאַר אַ נײַע, אָדער עפֿנט איינע כּדי צו פֿאָרזעצן.
+
+<img src="docs/shots/android/yi-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-home.webp" width="240" alt="iPhone">
+
+## 2. נײַע זיצונג
+
+גיט דער זיצונג אַ טיטל און אַ אָרט, שרײַבט די באַטייליקטע (געשיידט מיט קאָמאַס) און באַשטעטיקט אַז זיי װײסן אַז מען רעקאָרדירט.
+
+<img src="docs/shots/android/yi-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-new.webp" width="240" alt="iPhone">
+
+## 3. אויפֿנעמען
+
+טאַפּט וועמען עס רעדט, דערנאָך דעם מיקראָפֿאָן. דער טעקסט דערשײַנט בעת איר רעדט; Whisper שרײַבט יעדן זאַץ גלײַך נאָך אַ פּויזע.
+
+<img src="docs/shots/android/yi-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-live.webp" width="240" alt="iPhone">
+
+## 4. די נײַסטע ערשט
+
+יעדע נאָטיץ האַלט איר צײַט און דעם רעדנער. ▶ שפּילט איבער יענעם אָרט פֿון דער אַודיאָ כּדי צו קאָנטראָלירן וואָס מען האָט פֿאַרשטאַנען, מיט 0,75×, 1× אָדער 1,5×.
+
+<img src="docs/shots/android/yi-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-session.webp" width="240" alt="iPhone">
+
+## 5. לויט וויכטיקייט
+
+אַנזיכט לױט וויכטיקײט: וויכטיק, לױט פּרינציפּ, פּרובֿ־אײַנפֿאַל. מען טוישט מיט אַ טאַפּ אָדער זאָגט אויס הויך.
+
+<img src="docs/shots/android/yi-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-importance.webp" width="240" alt="iPhone">
+
+## 6. לויט רעדנער
+
+אַנזיכט לױט רעדנער — אָדער לױט סאָרט (באַשלוס, אַקציע, פֿראַגע, ריזיקע), לױט צײַט, אָדער נאָר נאָטיצן מיט אַ שטערן.
+
+<img src="docs/shots/android/yi-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-speaker.webp" width="240" alt="iPhone">
+
+## 7. עקספּאָרטירן
+
+עקספּאָרטירט אַ באַריכט אין Markdown, טעקסט אָדער HTML, אָדער דעם פּעקל װאָס CartaColibri אימפּאָרטירט.
+
+<img src="docs/shots/android/yi-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-export.webp" width="240" alt="iPhone">
+
+## 8. באַשטימונגען
+
+אײַנשטעלונגען: שפּראַך פֿון אינטערפֿייס, שפּראַך און מאָטאָר פֿון דערקענונג, שטימע־באַפֿעלן, אויטאָמאַטישע מאַרקירונג.
+
+<img src="docs/shots/android/yi-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-settings.webp" width="240" alt="iPhone">
+
+## 9. מאָדעל אָן אינטערנעץ
+
+רעדע־מאָדעלן צו אראָפּלאָדן, אַודיאָ אויפֿהאַלטן אָדער אויסמעקן, די צווייטע דורכגאַנג מיט העכסטער קוואַליטעט, דער CartaColibri־טעקע.
+
+<img src="docs/shots/android/yi-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-settings2.webp" width="240" alt="iPhone">
+
+## שטים־באַפֿעלן
+
+הײבט אָן מיטן באַפֿעל־וואָרט און אַ טאַג, למשל „%1$s …“. אַליין געזאָגט, צייכנט עס אָפּ די פֿריִערדיקע נאָטיץ.
+
+

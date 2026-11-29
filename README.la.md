@@ -10,6 +10,8 @@ MINDSTORM est applicatio Android/iOS privata pro conventibus sociorum: in teleph
 
 **[APK descarca](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[IPA deferre](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Codex fontis](https://github.com/chiuta/MindStorm)
 
+**[Index usus](GUIDE.la.md)** · **[▶ Disciplina per video](docs/video/la.mp4)**
+
 ## Quid faciat
 
 - **Tu loqueris, illa scribit** — Agnitio vocis sine rete colloquium in textum vertit dum fit, etiam obscurato velo.

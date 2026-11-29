@@ -10,6 +10,8 @@ A MINDSTORM privát Android/iOS-alkalmazás társak közötti megbeszélésekhez
 
 **[APK letöltése](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[IPA letöltése](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Forráskód](https://github.com/chiuta/MindStorm)
 
+**[Felhasználói útmutató](GUIDE.hu.md)** · **[▶ Videóbemutató](docs/video/hu.mp4)**
+
 ## Mit tud
 
 - **Beszél, ő ír** — Az offline hangfelismerés a beszélgetést közben szöveggé alakítja, kikapcsolt képernyővel is.

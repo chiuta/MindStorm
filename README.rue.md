@@ -10,6 +10,8 @@ MINDSTORM є приватна проґрама про Android/iOS про стр�
 
 **[Звантажити APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Скачати IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Выходный код](https://github.com/chiuta/MindStorm)
 
+**[Порадник хоснователя](GUIDE.rue.md)** · **[▶ Відео-науча](docs/video/rue.mp4)**
+
 ## Што робить
 
 - **Ты гваришь, она пише** — Розпознаваня бесіды без интернету робить з розмовы текст підчас розмовы, хоць бы і з выпнутым екраном.

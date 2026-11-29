@@ -10,6 +10,8 @@ MINDSTORM — частное приложение для Android/iOS для вс
 
 **[Скачать APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Скачать IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Исходный код](https://github.com/chiuta/MindStorm)
 
+**[Руководство пользователя](GUIDE.ru.md)** · **[▶ Видеоурок](docs/video/ru.mp4)**
+
 ## Что она умеет
 
 - **Вы говорите — она пишет** — Офлайн-распознавание речи превращает обсуждение в текст по ходу разговора, даже с выключенным экраном.

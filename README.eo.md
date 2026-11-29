@@ -10,6 +10,8 @@ MINDSTORM estas privata Android/iOS-aplikaĵo por kunsidoj inter partneroj: ĝi 
 
 **[Elŝuti la APK-on](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[Elŝuti la IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [Fontkodo](https://github.com/chiuta/MindStorm)
 
+**[Uzogvidilo](GUIDE.eo.md)** · **[▶ Video-lernilo](docs/video/eo.mp4)**
+
 ## Kion ĝi faras
 
 - **Vi parolas, ĝi skribas** — Senreta parolrekono ŝanĝas la diskuton en tekston dum ĝi okazas, eĉ kun elŝaltita ekrano.

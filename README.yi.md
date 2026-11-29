@@ -10,6 +10,8 @@ MINDSTORM איז אַ פּריוואַטע Android/iOS־אַפּ פֿאַר זי
 
 **[אַראָפּלאָדן דעם APK](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.apk)** · **[אַראָפּלאָדן דעם IPA](https://github.com/chiuta/MindStorm/releases/latest/download/mindstorm.ipa)** · [מקור־קאָד](https://github.com/chiuta/MindStorm)
 
+**[באַנוצער־פֿירער](GUIDE.yi.md)** · **[▶ ווידעאָ־לעקציע](docs/video/yi.mp4)**
+
 ## וואָס זי טוט
 
 - **איר רעדט, זי שרײַבט** — רעדע־דערקענונג אָן אינטערנעץ מאַכט פֿון דעם שמועס טעקסט בשעת עס גייט, אַפֿילו מיט אַ פֿינצטערן עקראַן.

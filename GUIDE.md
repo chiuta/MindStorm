@@ -1,0 +1,65 @@
+# User guide — MINDSTORM
+
+A tour of every screen, with real screenshots of the app in your language. Android and iPhone look alike.
+
+**[▶ Video tutorial](docs/video/en.mp4)**
+
+## 1. MINDSTORM
+
+Your meetings in one list. Tap “+” to start a new one, or open one to continue.
+
+<img src="docs/shots/android/en-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-home.webp" width="240" alt="iPhone">
+
+## 2. New session
+
+Give the meeting a title and a place, list the participants (comma-separated) and confirm they know the discussion is recorded.
+
+<img src="docs/shots/android/en-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-new.webp" width="240" alt="iPhone">
+
+## 3. Record
+
+Tap who is speaking, then the microphone. Text appears as you talk; Whisper writes each sentence right after a pause.
+
+<img src="docs/shots/android/en-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-live.webp" width="240" alt="iPhone">
+
+## 4. Newest first
+
+Every note keeps its time and speaker. ▶ replays that moment of the audio to check what was understood, at 0.75×, 1× or 1.5×.
+
+<img src="docs/shots/android/en-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-session.webp" width="240" alt="iPhone">
+
+## 5. By importance
+
+View by importance: important, in principle, trial idea. Change it with a tap, or say it aloud.
+
+<img src="docs/shots/android/en-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-importance.webp" width="240" alt="iPhone">
+
+## 6. By speaker
+
+View by speaker — or by type (decision, action, question, risk), by time, or only the starred notes.
+
+<img src="docs/shots/android/en-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-speaker.webp" width="240" alt="iPhone">
+
+## 7. Export
+
+Export a Markdown, text or HTML report, or the bundle CartaColibri imports.
+
+<img src="docs/shots/android/en-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-export.webp" width="240" alt="iPhone">
+
+## 8. Settings
+
+Settings: interface language, recognition language and engine, voice commands, automatic tagging.
+
+<img src="docs/shots/android/en-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-settings.webp" width="240" alt="iPhone">
+
+## 9. Offline model
+
+Speech models to download, keeping or deleting audio, the maximum-quality second pass, the CartaColibri folder.
+
+<img src="docs/shots/android/en-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-settings2.webp" width="240" alt="iPhone">
+
+## Voice commands
+
+Begin with the command word and a label, e.g. «%1$s …». Said on its own, it marks the previous note.
+
+

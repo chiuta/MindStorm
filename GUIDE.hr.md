@@ -1,0 +1,65 @@
+# Upute za korištenje — MINDSTORM
+
+Obilazak svakog zaslona sa stvarnim snimkama aplikacije na vašem jeziku. Android i iPhone izgledaju slično.
+
+**[▶ Video vodič](docs/video/hr.mp4)**
+
+## 1. MINDSTORM
+
+Vaši sastanci na jednom popisu. Dodirnite „+“ za novi ili otvorite postojeći da nastavite.
+
+<img src="docs/shots/android/hr-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-home.webp" width="240" alt="iPhone">
+
+## 2. Novi sastanak
+
+Sastanku dajte naslov i mjesto, upišite sudionike (odvojene zarezima) i potvrdite da znaju da se razgovor snima.
+
+<img src="docs/shots/android/hr-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-new.webp" width="240" alt="iPhone">
+
+## 3. Snimaj
+
+Dodirnite tko govori, zatim mikrofon. Tekst se pojavljuje dok govorite; Whisper zapisuje svaku rečenicu odmah nakon stanke.
+
+<img src="docs/shots/android/hr-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-live.webp" width="240" alt="iPhone">
+
+## 4. Najnovije prvo
+
+Svaka bilješka čuva svoj trenutak i govornika. ▶ ponovno pušta taj dio zvuka da provjerite što je razumjeto, brzinom 0,75×, 1× ili 1,5×.
+
+<img src="docs/shots/android/hr-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-session.webp" width="240" alt="iPhone">
+
+## 5. Po važnosti
+
+Prikaz po važnosti: važno, načelno, probna ideja. Mijenja se dodirom ili se izgovori naglas.
+
+<img src="docs/shots/android/hr-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-importance.webp" width="240" alt="iPhone">
+
+## 6. Po govorniku
+
+Prikaz po govorniku — ili po vrsti (odluka, radnja, pitanje, rizik), po vremenu ili samo označene bilješke.
+
+<img src="docs/shots/android/hr-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-speaker.webp" width="240" alt="iPhone">
+
+## 7. Izvezi
+
+Izvezite izvješće u Markdownu, tekstu ili HTML-u, ili paket koji CartaColibri uvozi.
+
+<img src="docs/shots/android/hr-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-export.webp" width="240" alt="iPhone">
+
+## 8. Postavke
+
+Postavke: jezik sučelja, jezik i modul prepoznavanja, glasovne naredbe, automatsko označavanje.
+
+<img src="docs/shots/android/hr-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-settings.webp" width="240" alt="iPhone">
+
+## 9. Model izvan mreže
+
+Govorni modeli za preuzimanje, zadržavanje ili brisanje zvuka, drugi prolaz najviše kvalitete, mapa CartaColibri.
+
+<img src="docs/shots/android/hr-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-settings2.webp" width="240" alt="iPhone">
+
+## Glasovne naredbe
+
+Počnite riječju-naredbom i oznakom, npr. «%1$s …». Izgovorena sama, označava prethodnu bilješku.
+
+
