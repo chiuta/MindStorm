@@ -3,12 +3,13 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject var t: I18n
     @EnvironmentObject var repo: Repo
-    @State private var creating = false
+    @State private var creating = Demo.shot == "new"
+    @State private var showSettings = Demo.opensSettings
     @State private var title = ""
     @State private var place = ""
     @State private var names = ""
     @State private var consent = false
-    @State private var open: String?
+    @State private var open: String? = Demo.opensSession ? Demo.sessionId : nil
 
     var body: some View {
         List {
@@ -26,7 +27,7 @@ struct HomeView: View {
         .navigationTitle("MINDSTORM")
         .navigationDestination(for: String.self) { SessionView(id: $0) }
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { NavigationLink(destination: SettingsView()) { Image(systemName: "gearshape") }.accessibilityLabel(t.t("settings")) }
+            ToolbarItem(placement: .topBarLeading) { Button { showSettings = true } label: { Image(systemName: "gearshape") }.accessibilityLabel(t.t("settings")) }
             ToolbarItem(placement: .topBarTrailing) { Button { creating = true } label: { Image(systemName: "plus") }.accessibilityLabel(t.t("new_session")) }
         }
         .sheet(isPresented: $creating) {
@@ -52,5 +53,6 @@ struct HomeView: View {
             }
         }
         .navigationDestination(item: $open) { SessionView(id: $0) }
+        .navigationDestination(isPresented: $showSettings) { SettingsView() }
     }
 }

@@ -69,3 +69,54 @@ jobs:
         with:
           name: shots-android
           path: shots-raw/en-*.png
+
+  ios:
+    if: inputs.platform != 'android'
+    runs-on: macos-26
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: latest
+      - run: node tools/build-ios-strings.mjs
+      - name: Proiect și build Debug pentru simulator
+        run: |
+          brew install xcodegen webp
+          cd ios && xcodegen generate
+          DEST=$(xcrun simctl list devices available | grep -m1 -o 'iPhone [^(]*' | sed 's/ *$//')
+          echo "DEST=$DEST" >> "$GITHUB_ENV"
+          xcodebuild build -project MindStorm.xcodeproj -scheme MindStorm -configuration Debug \
+            -destination "platform=iOS Simulator,name=$DEST" -derivedDataPath build \
+            -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO | tail -5
+      - name: Capturi (27 de limbi)
+        run: |
+          xcrun simctl boot "$DEST" || true
+          xcrun simctl bootstatus "$DEST" -b
+          xcrun simctl status_bar booted override --time 10:00 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          APP=$(ls -d ios/build/Build/Products/Debug-iphonesimulator/*.app | head -1)
+          xcrun simctl install booted "$APP"
+          mkdir -p shots-raw docs/shots/ios
+          for l in en ro fr it es pt de hu bg cs el hr mk pl ru sk sr uk tr sq hy eo la crh rmy rue yi; do
+            for s in home new live session importance speaker export settings settings2; do
+              xcrun simctl launch --terminate-running-process booted tf.trom.mindstorm -shot "$s" -lang "$l" > /dev/null
+              sleep 3
+              xcrun simctl io booted screenshot --type=png "shots-raw/$l-$s.png" > /dev/null 2>&1
+              cwebp -quiet -q 80 -resize 540 0 "shots-raw/$l-$s.png" -o "docs/shots/ios/$l-$s.webp"
+            done
+            echo "$l ok"
+          done
+          du -sh docs/shots/ios
+      - name: Comite
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/shots
+          git commit -m "Capturi reale iOS (simulator, 27 de limbi) [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push && break; sleep 10; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: shots-ios
+          path: shots-raw/en-*.png

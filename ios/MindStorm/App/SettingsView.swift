@@ -8,6 +8,7 @@ struct SettingsView: View {
     @State private var refresh = 0
 
     var body: some View {
+        ScrollViewReader { proxy in
         Form {
             Section(t.t("set_ui_lang")) {
                 Picker(t.t("set_ui_lang"), selection: $prefs.uiLang) {
@@ -52,9 +53,11 @@ struct SettingsView: View {
             Section(t.t("set_carta")) {
                 TextField(t.t("set_carta_path"), text: $prefs.cartaPath).textInputAutocapitalization(.never).autocorrectionDisabled()
             }
-            Section(t.t("about")) { Text(t.t("about_text")) }
+            Section(t.t("about")) { Text(t.t("about_text")).id("end") }
         }
         .navigationTitle(t.t("settings"))
+        .onAppear { if Demo.shot == "settings2" { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { proxy.scrollTo("end", anchor: .bottom) } } }
+        }
     }
 
     private func get(_ e: ModelStore.Entry) {

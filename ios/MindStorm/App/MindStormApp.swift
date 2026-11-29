@@ -7,6 +7,8 @@ struct MindStormApp: App {
     @StateObject private var repo = Repo.shared
     @StateObject private var rec = Recorder.shared
 
+    init() { Demo.start() }
+
     var body: some Scene {
         WindowGroup {
             NavigationStack { HomeView() }

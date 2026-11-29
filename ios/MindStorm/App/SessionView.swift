@@ -9,7 +9,8 @@ struct SessionView: View {
     @State private var editing: Note?
     @State private var editText = ""
     @State private var shareItem: ShareFile?
-    @State private var sort = "time"
+    @State private var sort = ["importance": "imp", "kind": "kind", "starred": "star"][Demo.shot ?? ""] ?? "time"
+    @State private var showExport = Demo.shot == "export"
     @StateObject private var player = NotePlayer.shared
 
     private var s: Session? { repo.sessions.first { $0.id == id } }
@@ -63,13 +64,15 @@ struct SessionView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Button(t.t("exp_md")) { export(s, "md") }
-                        Button(t.t("exp_txt")) { export(s, "txt") }
-                        Button(t.t("exp_html")) { export(s, "html") }
-                        Button(t.t("exp_zip")) { export(s, "zip") }
-                    } label: { Image(systemName: "square.and.arrow.up") }.accessibilityLabel(t.t("export"))
+                    Button { showExport = true } label: { Image(systemName: "square.and.arrow.up") }.accessibilityLabel(t.t("export"))
                 }
+            }
+            .confirmationDialog(t.t("export"), isPresented: $showExport, titleVisibility: .visible) {
+                Button(t.t("exp_md")) { export(s, "md") }
+                Button(t.t("exp_txt")) { export(s, "txt") }
+                Button(t.t("exp_html")) { export(s, "html") }
+                Button(t.t("exp_zip")) { export(s, "zip") }
+                Button(t.t("cancel"), role: .cancel) {}
             }
             .sheet(item: $shareItem) { ShareSheet(url: $0.url) }
             .alert(t.t("edit"), isPresented: Binding(get: { editing != nil }, set: { if !$0 { editing = nil } })) {
