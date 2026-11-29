@@ -34,15 +34,15 @@ struct SettingsView: View {
                         Text("\(e.file.replacingOccurrences(of: "ggml-", with: "").replacingOccurrences(of: ".bin", with: "")) · \(e.mb) MB")
                         Spacer()
                         if ModelStore.installed(e) && refresh >= 0 { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
-                        else if let p = dl[e.file] { Text("\(p)%").monospacedDigit() }
-                        else { Button(t.t("model_get")) { get(e) } }
+                        else if let p = dl[e.file] { Text(t.t("model_dl", p)).monospacedDigit() }
+                        else { Button(t.t("model_get", e.mb)) { get(e) } }
                     }
                 }
                 if failed { Text(t.t("model_fail")).foregroundStyle(.red) }
             }
             Section {
                 Toggle(t.t("set_voice"), isOn: $prefs.voiceCommands)
-                Text(t.t("set_voice_hint") + " " + VoiceCommands.example(prefs.recLang)).font(.caption).foregroundStyle(.secondary)
+                Text(t.t("set_voice_hint", VoiceCommands.example(prefs.recLang))).font(.caption).foregroundStyle(.secondary)
                 Toggle(t.t("set_autotag"), isOn: $prefs.autoTag)
             }
             Section(t.t("set_audio")) {

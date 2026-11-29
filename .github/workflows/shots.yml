@@ -112,7 +112,7 @@ jobs:
           for l in en ro fr it es pt de hu bg cs el hr mk pl ru sk sr uk tr sq hy eo la crh rmy rue yi; do
             for s in home new live session importance speaker export settings settings2; do
               xcrun simctl launch --terminate-running-process booted tf.trom.mindstorm -shot "$s" -lang "$l" > /dev/null
-              sleep 3
+              sleep 5
               xcrun simctl io booted screenshot --type=png "shots-raw/$l-$s.png" > /dev/null 2>&1
               cwebp -quiet -q 80 -resize 540 0 "shots-raw/$l-$s.png" -o "docs/shots/ios/$l-$s.webp"
             done
