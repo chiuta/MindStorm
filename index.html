@@ -249,7 +249,7 @@ const A='docs/',SHOTS=['home','new','live','session','importance','speaker','exp
 let plat='android',cur='en';
 function gallery(t){const g=document.getElementById('gal');g.textContent='';
   SHOTS.forEach(k=>{const f=document.createElement('figure'),i=document.createElement('img');i.loading='lazy';i.alt=t['g_c_'+k];
-    i.src=A+'shots/'+plat+'/'+cur+'-'+k+'.webp';i.onerror=()=>{f.style.display='none'};
+    i.src=A+'shots/'+plat+'/'+cur+'-'+k+'.webp';i.onerror=()=>{if(!i.dataset.f){i.dataset.f=1;i.src=A+'shots/'+(plat=='android'?'ios':'android')+'/'+cur+'-'+k+'.webp'}else f.style.display='none'};
     const c=document.createElement('figcaption');c.textContent=t['g_c_'+k];f.append(i,c);g.appendChild(f)});
   const v=document.getElementById('vid');const src=A+'video/'+cur+'.mp4';if(!v.src.endsWith(src))v.src=src;
   document.getElementById('gLink').href=A+'guide/'+cur+'.html'}

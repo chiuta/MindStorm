@@ -9,7 +9,16 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['en', 'ro', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'bg', 'cs', 'el', 'hr', 'mk', 'pl', 'ru', 'sk', 'sr', 'uk', 'tr', 'sq', 'hy', 'eo', 'la', 'crh', 'rmy', 'rue', 'yi'];
 const SHOTS = ['home', 'new', 'live', 'session', 'importance', 'speaker', 'export', 'settings', 'settings2'];
 const HEAD = { home: null, new: 'new_session', live: 'rec_start', session: 'view_time', importance: 'view_importance', speaker: 'view_speaker', export: 'export', settings: 'settings', settings2: 'set_model' };
-const want = process.argv.slice(2).length ? process.argv.slice(2) : LANGS;
+const args = process.argv.slice(2);
+const want = args.length ? args : LANGS;
+// Fără argumente: împarte limbile în procese paralele (JOBS, implicit 9), fiecare cu propriul director temporar.
+if (!args.length) {
+  const { spawn } = await import('node:child_process');
+  const jobs = Number(process.env.JOBS || 9);
+  const groups = Array.from({ length: jobs }, (_, i) => LANGS.filter((_, j) => j % jobs === i)).filter((g) => g.length);
+  const codes = await Promise.all(groups.map((g) => new Promise((res) => spawn('node', [fileURLToPath(import.meta.url), ...g], { stdio: 'inherit' }).on('exit', res))));
+  process.exit(codes.some((c) => c) ? 1 : 0);
+}
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const css = `*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden}
 body{font-family:"Noto Sans","DejaVu Sans","Liberation Sans",sans-serif;color:#f3eeff;background:radial-gradient(800px 560px at 85% -10%,#4a2bb0cc,transparent 60%),radial-gradient(700px 500px at -10% 90%,#0e8c76aa,transparent 60%),#0d0722;display:flex;align-items:center;padding:0 70px;gap:50px}
@@ -25,6 +34,7 @@ for (const c of want) {
   const t = JSON.parse(readFileSync(join(root, 'i18n', c + '.json'), 'utf8'));
   const dir = c === 'yi' ? 'rtl' : 'ltr';
   const tmp = join(root, '.video-tmp', c);
+  mkdirSync(join(root, '.video-tmp'), { recursive: true });
   rmSync(tmp, { recursive: true, force: true });
   mkdirSync(tmp, { recursive: true });
   const frames = []; // [png, seconds]
@@ -60,4 +70,4 @@ for (const c of want) {
   rmSync(tmp, { recursive: true, force: true });
   console.log(c, 'ok');
 }
-rmSync(join(root, '.video-tmp'), { recursive: true, force: true });
+try { rmSync(join(root, '.video-tmp'), { recursive: false }); } catch {}

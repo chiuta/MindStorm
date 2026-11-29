@@ -109,8 +109,8 @@ for (const [c] of LANGS) {
   writeFileSync(join(root, c === 'en' ? 'GUIDE.md' : `GUIDE.${c}.md`), md.join('\n'));
   // HTML
   const steps = SHOTS.map((k, i) => `<section class="step"><div><h2><span class="n">${i + 1}</span>${esc(head(k))}</h2><p>${esc(t['g_c_' + k])}</p></div>` +
-    `<div class="pair"><figure><img loading="lazy" src="../shots/android/${c}-${k}.webp" alt="Android — ${esc(t['g_c_' + k])}"><figcaption>ANDROID</figcaption></figure>` +
-    `<figure><img loading="lazy" src="../shots/ios/${c}-${k}.webp" alt="iPhone — ${esc(t['g_c_' + k])}"><figcaption>IPHONE</figcaption></figure></div></section>`).join('\n');
+    `<div class="pair"><figure><img loading="lazy" onerror="this.parentNode.remove()" src="../shots/android/${c}-${k}.webp" alt="Android — ${esc(t['g_c_' + k])}"><figcaption>ANDROID</figcaption></figure>` +
+    `<figure><img loading="lazy" onerror="this.parentNode.remove()" src="../shots/ios/${c}-${k}.webp" alt="iPhone — ${esc(t['g_c_' + k])}"><figcaption>IPHONE</figcaption></figure></div></section>`).join('\n');
   const alt = LANGS.map(([x]) => `<link rel="alternate" hreflang="${x}" href="${x}.html">`).join('\n');
   const opts = LANGS.map(([x, n]) => `<option value="${x}"${x === c ? ' selected' : ''}>${esc(n)}</option>`).join('');
   const page = readFileSync(join(root, 'tools/guide.template.html'), 'utf8')
