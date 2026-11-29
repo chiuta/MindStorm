@@ -152,5 +152,17 @@
   "s_d1": "Podpisujemy partnerstwo do końca kwartału.",
   "s_d2": "Finansowanie nie może zależeć od jednego klienta.",
   "s_d3": "Przetestować nową ofertę z trzema wspólnikami.",
-  "s_d4": "W piątek wysłać projekt raportu."
+  "s_d4": "W piątek wysłać projekt raportu.",
+  "g_title": "Instrukcja obsługi",
+  "g_intro": "Przegląd każdego ekranu z prawdziwymi zrzutami aplikacji w Twoim języku. Android i iPhone wyglądają podobnie.",
+  "g_video": "Samouczek wideo",
+  "g_c_home": "Twoje spotkania na jednej liście. Dotknij „+”, by dodać nowe, albo otwórz istniejące, by kontynuować.",
+  "g_c_new": "Nadaj spotkaniu tytuł i miejsce, wpisz uczestników (oddzielonych przecinkami) i potwierdź, że wiedzą o nagrywaniu.",
+  "g_c_live": "Dotknij osoby, która mówi, potem mikrofonu. Tekst pojawia się w trakcie mówienia; Whisper zapisuje każde zdanie zaraz po pauzie.",
+  "g_c_session": "Każda notatka zachowuje czas i mówcę. ▶ odtwarza ten fragment nagrania, byś sprawdził, co zrozumiano, w tempie 0,75×, 1× lub 1,5×.",
+  "g_c_importance": "Widok według ważności: ważne, zasadnicze, pomysł na próbę. Zmienisz go dotknięciem lub powiesz na głos.",
+  "g_c_speaker": "Widok według mówcy — albo według rodzaju (decyzja, zadanie, pytanie, ryzyko), czasu lub tylko notatki z gwiazdką.",
+  "g_c_export": "Wyeksportuj raport w Markdown, tekście lub HTML albo paczkę, którą importuje CartaColibri.",
+  "g_c_settings": "Ustawienia: język interfejsu, język i silnik rozpoznawania, polecenia głosowe, automatyczne oznaczanie.",
+  "g_c_settings2": "Modele mowy do pobrania, zachowanie lub usunięcie nagrań, drugi przebieg w najwyższej jakości, folder CartaColibri."
 }

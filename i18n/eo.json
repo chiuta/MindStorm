@@ -152,5 +152,17 @@
   "s_d1": "Ni subskribas la partnerecon antaŭ la fino de la trimonato.",
   "s_d2": "La financado ne dependu de unu kliento.",
   "s_d3": "Provi la novan proponon kun tri partneroj.",
-  "s_d4": "Vendrede sendi la skizon de la raporto."
+  "s_d4": "Vendrede sendi la skizon de la raporto.",
+  "g_title": "Uzogvidilo",
+  "g_intro": "Rondvizito de ĉiu ekrano, kun veraj ekrankopioj de la aplikaĵo en via lingvo. Android kaj iPhone aspektas simile.",
+  "g_video": "Video-lernilo",
+  "g_c_home": "Viaj kunvenoj en unu listo. Tuŝu «+» por nova, aŭ malfermu unu por daŭrigi.",
+  "g_c_new": "Donu al la kunveno titolon kaj lokon, listigu la partoprenantojn (apartigitajn per komoj) kaj konfirmu, ke ili scias pri la registrado.",
+  "g_c_live": "Tuŝu kiu parolas, poste la mikrofonon. La teksto aperas dum vi parolas; Whisper skribas ĉiun frazon tuj post paŭzo.",
+  "g_c_session": "Ĉiu noto konservas sian momenton kaj parolanton. ▶ reludas tiun parton de la sono por kontroli kio estis komprenita, per 0,75×, 1× aŭ 1,5×.",
+  "g_c_importance": "Vido laŭ graveco: grava, principa, provo-ideo. Ŝanĝu per tuŝo, aŭ diru voĉe.",
+  "g_c_speaker": "Vido laŭ parolanto — aŭ laŭ tipo (decido, ago, demando, risko), laŭ tempo, aŭ nur la steligitaj notoj.",
+  "g_c_export": "Eksportu raporton en Markdown, teksto aŭ HTML, aŭ la pakaĵon, kiun CartaColibri importas.",
+  "g_c_settings": "Agordoj: lingvo de interfaco, lingvo kaj motoro de rekono, voĉaj komandoj, aŭtomata etikedado.",
+  "g_c_settings2": "Paroladaj modeloj elŝutindaj, konservi aŭ forigi sonon, dua trairo de maksimuma kvalito, dosierujo de CartaColibri."
 }

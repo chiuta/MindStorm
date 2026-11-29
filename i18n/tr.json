@@ -152,5 +152,17 @@
   "s_d1": "Ortaklığı çeyrek sonuna kadar imzalıyoruz.",
   "s_d2": "Finansman tek bir müşteriye bağlı olmamalı.",
   "s_d3": "Yeni teklifi üç ortakla denemek.",
-  "s_d4": "Cuma günü rapor taslağını göndermek."
+  "s_d4": "Cuma günü rapor taslağını göndermek.",
+  "g_title": "Kullanım kılavuzu",
+  "g_intro": "Uygulamanın kendi dilinizdeki gerçek ekran görüntüleriyle her ekranın turu. Android ve iPhone benzer görünür.",
+  "g_video": "Video eğitim",
+  "g_c_home": "Toplantılarınız tek listede. Yenisi için «+» düğmesine dokunun ya da devam etmek için birini açın.",
+  "g_c_new": "Toplantıya bir başlık ve yer verin, katılımcıları yazın (virgülle ayırarak) ve kayıttan haberleri olduğunu onaylayın.",
+  "g_c_live": "Konuşana, ardından mikrofona dokunun. Metin konuştukça görünür; Whisper her cümleyi duraklamanın hemen ardından yazar.",
+  "g_c_session": "Her not zamanını ve konuşmacısını saklar. ▶ sesin o anını yeniden çalar; ne anlaşıldığını 0,75×, 1× veya 1,5× hızla denetleyin.",
+  "g_c_importance": "Önem görünümü: önemli, ilke olarak, deneme fikri. Dokunarak değiştirin ya da yüksek sesle söyleyin.",
+  "g_c_speaker": "Konuşmacıya göre — ya da türe (karar, eylem, soru, risk), zamana göre veya yalnızca yıldızlı notlar.",
+  "g_c_export": "Markdown, metin veya HTML rapor dışa aktarın ya da CartaColibri'nin içe aktardığı paketi.",
+  "g_c_settings": "Ayarlar: arayüz dili, tanıma dili ve motoru, sesli komutlar, otomatik etiketleme.",
+  "g_c_settings2": "İndirilecek konuşma modelleri, sesi saklama veya silme, en yüksek kaliteli ikinci geçiş, CartaColibri klasörü."
 }

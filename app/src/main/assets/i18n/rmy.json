@@ -102,5 +102,9 @@
  "model_whisper": "Whisper (bi internetosko, transkribil palal sakoi pauza, zoralo sigo)",
  "model_approx": "Vaš custi čhib nane model; hasnil pes i maj paše: %1$s.",
  "set_refine": "Maj mištö kvaliteto palal o regiscripe",
- "set_refine_hint": "Kana ačhes, sa o regiscripe transkribilpe nevones le maj mištone instalime Whisper modelosa (maj goni, maj sigure) the o texto andro sigo korigil pe. O avaz ačhol dži kaj te mekhel."
+ "set_refine_hint": "Kana ačhes, sa o regiscripe transkribilpe nevones le maj mištone instalime Whisper modelosa (maj goni, maj sigure) the o texto andro sigo korigil pe. O avaz ačhol dži kaj te mekhel.",
+ "s_d1": "Gejnaras e partneripe angla o agor le tromesečosko.",
+ "s_d2": "O finansiribe nane te ačhel pe jekh klijento.",
+ "s_d3": "Te probujis e nevi ofertia le trinenca partnerenca.",
+ "s_d4": "Ando petko te bičhal o taslagos le raportosko."
 }

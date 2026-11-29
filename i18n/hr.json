@@ -152,5 +152,17 @@
   "s_d1": "Partnerstvo potpisujemo do kraja kvartala.",
   "s_d2": "Financiranje ne smije ovisiti o jednom klijentu.",
   "s_d3": "Isprobati novu ponudu s troje partnera.",
-  "s_d4": "U petak poslati nacrt izvješća."
+  "s_d4": "U petak poslati nacrt izvješća.",
+  "g_title": "Upute za korištenje",
+  "g_intro": "Obilazak svakog zaslona sa stvarnim snimkama aplikacije na vašem jeziku. Android i iPhone izgledaju slično.",
+  "g_video": "Video vodič",
+  "g_c_home": "Vaši sastanci na jednom popisu. Dodirnite „+“ za novi ili otvorite postojeći da nastavite.",
+  "g_c_new": "Sastanku dajte naslov i mjesto, upišite sudionike (odvojene zarezima) i potvrdite da znaju da se razgovor snima.",
+  "g_c_live": "Dodirnite tko govori, zatim mikrofon. Tekst se pojavljuje dok govorite; Whisper zapisuje svaku rečenicu odmah nakon stanke.",
+  "g_c_session": "Svaka bilješka čuva svoj trenutak i govornika. ▶ ponovno pušta taj dio zvuka da provjerite što je razumjeto, brzinom 0,75×, 1× ili 1,5×.",
+  "g_c_importance": "Prikaz po važnosti: važno, načelno, probna ideja. Mijenja se dodirom ili se izgovori naglas.",
+  "g_c_speaker": "Prikaz po govorniku — ili po vrsti (odluka, radnja, pitanje, rizik), po vremenu ili samo označene bilješke.",
+  "g_c_export": "Izvezite izvješće u Markdownu, tekstu ili HTML-u, ili paket koji CartaColibri uvozi.",
+  "g_c_settings": "Postavke: jezik sučelja, jezik i modul prepoznavanja, glasovne naredbe, automatsko označavanje.",
+  "g_c_settings2": "Govorni modeli za preuzimanje, zadržavanje ili brisanje zvuka, drugi prolaz najviše kvalitete, mapa CartaColibri."
 }

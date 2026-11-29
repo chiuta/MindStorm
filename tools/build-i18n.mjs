@@ -36,11 +36,11 @@ for (const [c] of LANGS) {
 }
 if (bad) { console.error(`${bad} problem(s)`); process.exit(1); }
 
-// 1. app assets (everything except site keys)
+// 1. app assets (everything except site/guide keys; s_d1..s_d4 are the demo-mode sample notes)
 const outDir = join(root, 'app/src/main/assets/i18n');
 mkdirSync(outDir, { recursive: true });
 for (const [c] of LANGS) {
-  const o = Object.fromEntries(Object.entries(data[c]).filter(([k]) => !k.startsWith('s_')));
+  const o = Object.fromEntries(Object.entries(data[c]).filter(([k]) => (!k.startsWith('s_') || /^s_d[1-4]$/.test(k)) && !k.startsWith('g_')));
   writeFileSync(join(outDir, c + '.json'), JSON.stringify(o, null, 1) + '\n');
 }
 

@@ -152,5 +152,17 @@
   "s_d1": "Wir unterzeichnen die Partnerschaft bis Quartalsende.",
   "s_d2": "Die Finanzierung darf nicht von einem Kunden abhängen.",
   "s_d3": "Das neue Angebot mit drei Partnern testen.",
-  "s_d4": "Den Berichtsentwurf am Freitag senden."
+  "s_d4": "Den Berichtsentwurf am Freitag senden.",
+  "g_title": "Anleitung",
+  "g_intro": "Ein Rundgang durch jeden Bildschirm, mit echten Screenshots der App in Ihrer Sprache. Android und iPhone sehen ähnlich aus.",
+  "g_video": "Video-Tutorial",
+  "g_c_home": "Ihre Besprechungen in einer Liste. Tippen Sie auf „+“ für eine neue oder öffnen Sie eine, um weiterzumachen.",
+  "g_c_new": "Geben Sie der Besprechung Titel und Ort, tragen Sie die Teilnehmenden ein (durch Kommas getrennt) und bestätigen Sie, dass sie von der Aufzeichnung wissen.",
+  "g_c_live": "Tippen Sie auf die sprechende Person, dann auf das Mikrofon. Der Text erscheint beim Sprechen; Whisper schreibt jeden Satz direkt nach einer Pause.",
+  "g_c_session": "Jede Notiz behält Zeitpunkt und Sprecher. ▶ spielt diese Stelle des Audios ab, um zu prüfen, was verstanden wurde, mit 0,75×, 1× oder 1,5×.",
+  "g_c_importance": "Ansicht nach Wichtigkeit: wichtig, grundsätzlich, Probeidee. Per Tipp ändern oder laut sagen.",
+  "g_c_speaker": "Ansicht nach Sprecher — oder nach Art (Entscheidung, Aufgabe, Frage, Risiko), nach Zeit oder nur mit Stern markierte Notizen.",
+  "g_c_export": "Exportieren Sie einen Bericht als Markdown, Text oder HTML oder das Paket, das CartaColibri importiert.",
+  "g_c_settings": "Einstellungen: Oberflächensprache, Erkennungssprache und -engine, Sprachbefehle, automatische Kennzeichnung.",
+  "g_c_settings2": "Sprachmodelle zum Herunterladen, Audio behalten oder löschen, der zweite Durchgang mit höchster Qualität, der CartaColibri-Ordner."
 }

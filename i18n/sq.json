@@ -152,5 +152,17 @@
   "s_d1": "E nënshkruajmë partneritetin deri në fund të tremujorit.",
   "s_d2": "Financimi nuk duhet të varet nga një klient i vetëm.",
   "s_d3": "Ta provojmë ofertën e re me tre partnerë.",
-  "s_d4": "Të dërgohet e premtja drafti i raportit."
+  "s_d4": "Të dërgohet e premtja drafti i raportit.",
+  "g_title": "Udhëzues përdorimi",
+  "g_intro": "Një shëtitje nëpër çdo ekran, me pamje reale të aplikacionit në gjuhën tuaj. Android dhe iPhone duken njësoj.",
+  "g_video": "Mësim me video",
+  "g_c_home": "Mbledhjet tuaja në një listë. Prekni «+» për një të re ose hapni një për të vazhduar.",
+  "g_c_new": "Jepini mbledhjes një titull dhe vend, shkruani pjesëmarrësit (të ndarë me presje) dhe konfirmoni se e dinë që biseda regjistrohet.",
+  "g_c_live": "Prekni kush po flet, pastaj mikrofonin. Teksti shfaqet ndërsa flisni; Whisper shkruan çdo fjali menjëherë pas pauzës.",
+  "g_c_session": "Çdo shënim ruan çastin dhe folësin. ▶ riluan atë pjesë të audios për të kontrolluar çfarë u kuptua, me 0,75×, 1× ose 1,5×.",
+  "g_c_importance": "Pamje sipas rëndësisë: e rëndësishme, në parim, ide provë. Ndryshohet me një prekje ose thuhet me zë.",
+  "g_c_speaker": "Pamje sipas folësit — ose sipas llojit (vendim, veprim, pyetje, rrezik), sipas kohës, ose vetëm shënimet me yll.",
+  "g_c_export": "Eksportoni një raport Markdown, tekst ose HTML, ose paketën që importon CartaColibri.",
+  "g_c_settings": "Cilësimet: gjuha e ndërfaqes, gjuha dhe motori i njohjes, komandat zanore, etiketimi automatik.",
+  "g_c_settings2": "Modelet e të folurit për shkarkim, mbajtja ose fshirja e audios, kalimi i dytë me cilësi maksimale, dosja e CartaColibri."
 }

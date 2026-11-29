@@ -102,5 +102,9 @@
  "model_whisper": "Whisper (offline, transcrie după fiecare pauză, aproape în direct)",
  "model_approx": "Pentru această limbă nu există model; se folosește cea mai apropiată: %1$s.",
  "set_refine": "Calitate maximă după înregistrare",
- "set_refine_hint": "La oprire, întreaga înregistrare se transcrie din nou cu cel mai bun model Whisper instalat (mai lent, mai exact), iar textul din direct se corectează. Audio se păstrează până se termină."
+ "set_refine_hint": "La oprire, întreaga înregistrare se transcrie din nou cu cel mai bun model Whisper instalat (mai lent, mai exact), iar textul din direct se corectează. Audio se păstrează până se termină.",
+ "s_d1": "Semnăm parteneriatul până la sfârșitul trimestrului.",
+ "s_d2": "Finanțarea nu trebuie să depindă de un singur client.",
+ "s_d3": "Testăm oferta nouă cu trei asociați.",
+ "s_d4": "Trimite vineri proiectul de raport."
 }

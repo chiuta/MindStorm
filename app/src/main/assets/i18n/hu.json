@@ -102,5 +102,9 @@
  "model_whisper": "Whisper (offline, minden szünet után átírja, majdnem élőben)",
  "model_approx": "Ehhez a nyelvhez nincs modell; a legközelebbit használja: %1$s.",
  "set_refine": "Maximális minőség a felvétel után",
- "set_refine_hint": "Leállításkor a teljes felvétel újra átírásra kerül a legjobb telepített Whisper-modellel (lassabb, pontosabb), és az élő szöveg javul. A hang a befejezésig megmarad."
+ "set_refine_hint": "Leállításkor a teljes felvétel újra átírásra kerül a legjobb telepített Whisper-modellel (lassabb, pontosabb), és az élő szöveg javul. A hang a befejezésig megmarad.",
+ "s_d1": "A negyedév végéig aláírjuk a partnerséget.",
+ "s_d2": "A finanszírozás nem függhet egyetlen ügyféltől.",
+ "s_d3": "Az új ajánlatot három társsal kipróbálni.",
+ "s_d4": "Pénteken elküldeni a jelentéstervezetet."
 }

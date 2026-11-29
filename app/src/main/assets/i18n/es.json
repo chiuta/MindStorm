@@ -102,5 +102,9 @@
  "model_whisper": "Whisper (sin conexión, transcribe tras cada pausa, casi en directo)",
  "model_approx": "No hay modelo para este idioma; se usa el más cercano: %1$s.",
  "set_refine": "Máxima calidad tras la grabación",
- "set_refine_hint": "Al detener, toda la grabación se transcribe de nuevo con el mejor modelo Whisper instalado (más lento, más preciso) y se corrige el texto en directo. El audio se conserva hasta que termine."
+ "set_refine_hint": "Al detener, toda la grabación se transcribe de nuevo con el mejor modelo Whisper instalado (más lento, más preciso) y se corrige el texto en directo. El audio se conserva hasta que termine.",
+ "s_d1": "Firmamos la alianza antes de que acabe el trimestre.",
+ "s_d2": "La financiación no debe depender de un solo cliente.",
+ "s_d3": "Probar la nueva oferta con tres socios.",
+ "s_d4": "Enviar el borrador del informe el viernes."
 }

@@ -152,5 +152,17 @@
   "s_d1": "We sign the partnership by the end of the quarter.",
   "s_d2": "Funding must not depend on one client.",
   "s_d3": "Pilot the new offer with three associates.",
-  "s_d4": "Send the draft report on Friday."
+  "s_d4": "Send the draft report on Friday.",
+  "g_title": "User guide",
+  "g_intro": "A tour of every screen, with real screenshots of the app in your language. Android and iPhone look alike.",
+  "g_video": "Video tutorial",
+  "g_c_home": "Your meetings in one list. Tap “+” to start a new one, or open one to continue.",
+  "g_c_new": "Give the meeting a title and a place, list the participants (comma-separated) and confirm they know the discussion is recorded.",
+  "g_c_live": "Tap who is speaking, then the microphone. Text appears as you talk; Whisper writes each sentence right after a pause.",
+  "g_c_session": "Every note keeps its time and speaker. ▶ replays that moment of the audio to check what was understood, at 0.75×, 1× or 1.5×.",
+  "g_c_importance": "View by importance: important, in principle, trial idea. Change it with a tap, or say it aloud.",
+  "g_c_speaker": "View by speaker — or by type (decision, action, question, risk), by time, or only the starred notes.",
+  "g_c_export": "Export a Markdown, text or HTML report, or the bundle CartaColibri imports.",
+  "g_c_settings": "Settings: interface language, recognition language and engine, voice commands, automatic tagging.",
+  "g_c_settings2": "Speech models to download, keeping or deleting audio, the maximum-quality second pass, the CartaColibri folder."
 }

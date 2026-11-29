@@ -102,5 +102,9 @@
  "model_whisper": "Whisper (offline, transkrybuje po każdej pauzie, prawie na żywo)",
  "model_approx": "Dla tego języka nie ma modelu; używany jest najbliższy: %1$s.",
  "set_refine": "Maksymalna jakość po nagraniu",
- "set_refine_hint": "Po zatrzymaniu całe nagranie jest transkrybowane ponownie najlepszym zainstalowanym modelem Whisper (wolniej, dokładniej), a tekst na żywo zostaje poprawiony. Dźwięk jest przechowywany do końca."
+ "set_refine_hint": "Po zatrzymaniu całe nagranie jest transkrybowane ponownie najlepszym zainstalowanym modelem Whisper (wolniej, dokładniej), a tekst na żywo zostaje poprawiony. Dźwięk jest przechowywany do końca.",
+ "s_d1": "Podpisujemy partnerstwo do końca kwartału.",
+ "s_d2": "Finansowanie nie może zależeć od jednego klienta.",
+ "s_d3": "Przetestować nową ofertę z trzema wspólnikami.",
+ "s_d4": "W piątek wysłać projekt raportu."
 }

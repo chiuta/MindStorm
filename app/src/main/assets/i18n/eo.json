@@ -102,5 +102,9 @@
  "model_whisper": "Whisper (senrete, transskribas post ĉiu paŭzo, preskaŭ rekte)",
  "model_approx": "Por ĉi tiu lingvo ne ekzistas modelo; oni uzas la plej proksiman: %1$s.",
  "set_refine": "Maksimuma kvalito post la registrado",
- "set_refine_hint": "Kiam vi haltigas, la tuta registrado denove estas transskribata per la plej bona instalita Whisper-modelo (pli malrapide, pli precize) kaj la viva teksto estas korektata. La sono restas ĝis la fino."
+ "set_refine_hint": "Kiam vi haltigas, la tuta registrado denove estas transskribata per la plej bona instalita Whisper-modelo (pli malrapide, pli precize) kaj la viva teksto estas korektata. La sono restas ĝis la fino.",
+ "s_d1": "Ni subskribas la partnerecon antaŭ la fino de la trimonato.",
+ "s_d2": "La financado ne dependu de unu kliento.",
+ "s_d3": "Provi la novan proponon kun tri partneroj.",
+ "s_d4": "Vendrede sendi la skizon de la raporto."
 }

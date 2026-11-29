@@ -102,5 +102,9 @@
  "model_whisper": "Whisper (offline, prepisuje po každej pauze, takmer naživo)",
  "model_approx": "Pre tento jazyk model neexistuje; použije sa najbližší: %1$s.",
  "set_refine": "Maximálna kvalita po nahrávaní",
- "set_refine_hint": "Po zastavení sa celá nahrávka prepíše znova najlepším nainštalovaným modelom Whisper (pomalšie, presnejšie) a text naživo sa opraví. Zvuk sa uchováva do dokončenia."
+ "set_refine_hint": "Po zastavení sa celá nahrávka prepíše znova najlepším nainštalovaným modelom Whisper (pomalšie, presnejšie) a text naživo sa opraví. Zvuk sa uchováva do dokončenia.",
+ "s_d1": "Partnerstvo podpíšeme do konca štvrťroka.",
+ "s_d2": "Financovanie nesmie závisieť od jedného klienta.",
+ "s_d3": "Vyskúšať novú ponuku s tromi spoločníkmi.",
+ "s_d4": "V piatok poslať návrh správy."
 }

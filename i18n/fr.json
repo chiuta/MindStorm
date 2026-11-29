@@ -152,5 +152,17 @@
   "s_d1": "Nous signons le partenariat avant la fin du trimestre.",
   "s_d2": "Le financement ne doit pas dépendre d'un seul client.",
   "s_d3": "Tester la nouvelle offre avec trois associés.",
-  "s_d4": "Envoyer le projet de rapport vendredi."
+  "s_d4": "Envoyer le projet de rapport vendredi.",
+  "g_title": "Guide d'utilisation",
+  "g_intro": "Un tour de chaque écran, avec de vraies captures de l'application dans votre langue. Android et iPhone se ressemblent.",
+  "g_video": "Tutoriel vidéo",
+  "g_c_home": "Vos réunions dans une seule liste. Touchez « + » pour en créer une, ou ouvrez-en une pour continuer.",
+  "g_c_new": "Donnez un titre et un lieu à la réunion, listez les participants (séparés par des virgules) et confirmez qu'ils savent que la discussion est enregistrée.",
+  "g_c_live": "Touchez la personne qui parle, puis le micro. Le texte apparaît pendant que vous parlez ; Whisper écrit chaque phrase juste après une pause.",
+  "g_c_session": "Chaque note garde son moment et son intervenant. ▶ rejoue ce passage de l'audio pour vérifier ce qui a été compris, à 0,75×, 1× ou 1,5×.",
+  "g_c_importance": "Affichage par importance : important, par principe, idée à l'essai. Changez-la d'un toucher, ou dites-la à voix haute.",
+  "g_c_speaker": "Affichage par intervenant — ou par type (décision, action, question, risque), par heure, ou seulement les notes étoilées.",
+  "g_c_export": "Exportez un rapport Markdown, texte ou HTML, ou le paquet qu'importe CartaColibri.",
+  "g_c_settings": "Réglages : langue de l'interface, langue et moteur de reconnaissance, commandes vocales, étiquetage automatique.",
+  "g_c_settings2": "Modèles vocaux à télécharger, conservation ou suppression de l'audio, deuxième passe de qualité maximale, dossier CartaColibri."
 }

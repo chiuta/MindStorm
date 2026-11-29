@@ -102,5 +102,9 @@
  "model_whisper": "Whisper (internetsiz, her fasıldan soñ metinge çevire, deñ-degil kanlı)",
  "model_approx": "Bu til içün model yoq; eñ yaqını qullanıla: %1$s.",
  "set_refine": "Yazuvdan soñ añ yuqarı keyfiyet",
- "set_refine_hint": "Toqtatqanda, bütün yazuv eñ yahşı kurulğan Whisper modeli ile yañıdan metinge çevrile (yavaş, ama añ doğru) ve kanlı metin tüzetile. Ses bitkenge qadar saqlana."
+ "set_refine_hint": "Toqtatqanda, bütün yazuv eñ yahşı kurulğan Whisper modeli ile yañıdan metinge çevrile (yavaş, ama añ doğru) ve kanlı metin tüzetile. Ses bitkenge qadar saqlana.",
+ "s_d1": "Ortaqlıqnı çeyrek soñuna qadar imzalaymız.",
+ "s_d2": "Finanslama bir müşteriye bağlı olmamalı.",
+ "s_d3": "Yañı teklifni üç ortaq ile denemek.",
+ "s_d4": "Cumada rapor taslağını yollamaq."
 }

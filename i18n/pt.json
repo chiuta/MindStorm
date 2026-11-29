@@ -152,5 +152,17 @@
   "s_d1": "Assinamos a parceria até ao fim do trimestre.",
   "s_d2": "O financiamento não deve depender de um só cliente.",
   "s_d3": "Testar a nova oferta com três sócios.",
-  "s_d4": "Enviar o rascunho do relatório na sexta."
+  "s_d4": "Enviar o rascunho do relatório na sexta.",
+  "g_title": "Guia de utilização",
+  "g_intro": "Uma visita a cada ecrã, com capturas reais da aplicação na sua língua. Android e iPhone são parecidos.",
+  "g_video": "Tutorial em vídeo",
+  "g_c_home": "As suas reuniões numa só lista. Toque em «+» para criar uma nova, ou abra uma para continuar.",
+  "g_c_new": "Dê à reunião um título e um local, indique os participantes (separados por vírgulas) e confirme que sabem que a conversa é gravada.",
+  "g_c_live": "Toque em quem está a falar e depois no microfone. O texto surge enquanto fala; o Whisper escreve cada frase logo após uma pausa.",
+  "g_c_session": "Cada nota guarda o seu momento e quem falou. ▶ reproduz esse ponto do áudio para verificar o que foi entendido, a 0,75×, 1× ou 1,5×.",
+  "g_c_importance": "Vista por importância: importante, de princípio, ideia de teste. Altera-se com um toque, ou diga-a em voz alta.",
+  "g_c_speaker": "Vista por orador — ou por tipo (decisão, ação, pergunta, risco), por hora, ou só as notas com estrela.",
+  "g_c_export": "Exporte um relatório em Markdown, texto ou HTML, ou o pacote que o CartaColibri importa.",
+  "g_c_settings": "Definições: língua da interface, língua e motor de reconhecimento, comandos de voz, etiquetagem automática.",
+  "g_c_settings2": "Modelos de voz a descarregar, manter ou apagar o áudio, a segunda passagem de qualidade máxima, a pasta do CartaColibri."
 }

@@ -152,5 +152,17 @@
   "s_d1": "Partnerstvo podpíšeme do konca štvrťroka.",
   "s_d2": "Financovanie nesmie závisieť od jedného klienta.",
   "s_d3": "Vyskúšať novú ponuku s tromi spoločníkmi.",
-  "s_d4": "V piatok poslať návrh správy."
+  "s_d4": "V piatok poslať návrh správy.",
+  "g_title": "Návod na použitie",
+  "g_intro": "Prehliadka každej obrazovky so skutočnými snímkami aplikácie vo vašom jazyku. Android a iPhone vyzerajú podobne.",
+  "g_video": "Videonávod",
+  "g_c_home": "Vaše stretnutia v jednom zozname. Ťuknutím na „+“ založíte nové, alebo otvoríte existujúce a pokračujete.",
+  "g_c_new": "Dajte stretnutiu názov a miesto, vypíšte účastníkov (oddelených čiarkami) a potvrďte, že vedia o nahrávaní.",
+  "g_c_live": "Ťuknite na toho, kto hovorí, potom na mikrofón. Text sa objavuje pri rozprávaní; Whisper zapíše každú vetu hneď po pauze.",
+  "g_c_session": "Každá poznámka si pamätá čas a rečníka. ▶ prehrá to miesto v zvuku, aby ste overili, čomu sa porozumelo, rýchlosťou 0,75×, 1× alebo 1,5×.",
+  "g_c_importance": "Zobrazenie podľa dôležitosti: dôležité, zásadné, skúšobný nápad. Zmeníte ho ťuknutím alebo poviete nahlas.",
+  "g_c_speaker": "Zobrazenie podľa rečníka — alebo podľa druhu (rozhodnutie, úloha, otázka, riziko), času, prípadne len poznámky s hviezdičkou.",
+  "g_c_export": "Exportujte správu v Markdowne, texte alebo HTML, prípadne balík, ktorý CartaColibri importuje.",
+  "g_c_settings": "Nastavenia: jazyk rozhrania, jazyk a modul rozpoznávania, hlasové príkazy, automatické označovanie.",
+  "g_c_settings2": "Hlasové modely na stiahnutie, uchovanie alebo zmazanie zvuku, druhý prechod s najvyššou kvalitou, priečinok CartaColibri."
 }

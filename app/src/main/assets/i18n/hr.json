@@ -102,5 +102,9 @@
  "model_whisper": "Whisper (izvanmrežno, prepisuje nakon svake stanke, gotovo uživo)",
  "model_approx": "Za ovaj jezik nema modela; koristi se najbliži: %1$s.",
  "set_refine": "Maksimalna kvaliteta nakon snimanja",
- "set_refine_hint": "Pri zaustavljanju cijela se snimka ponovno prepisuje najboljim instaliranim modelom Whisper (sporije, točnije), a tekst uživo se ispravlja. Zvuk se čuva do završetka."
+ "set_refine_hint": "Pri zaustavljanju cijela se snimka ponovno prepisuje najboljim instaliranim modelom Whisper (sporije, točnije), a tekst uživo se ispravlja. Zvuk se čuva do završetka.",
+ "s_d1": "Partnerstvo potpisujemo do kraja kvartala.",
+ "s_d2": "Financiranje ne smije ovisiti o jednom klijentu.",
+ "s_d3": "Isprobati novu ponudu s troje partnera.",
+ "s_d4": "U petak poslati nacrt izvješća."
 }

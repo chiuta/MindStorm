@@ -152,5 +152,17 @@
   "s_d1": "Firmamos la alianza antes de que acabe el trimestre.",
   "s_d2": "La financiación no debe depender de un solo cliente.",
   "s_d3": "Probar la nueva oferta con tres socios.",
-  "s_d4": "Enviar el borrador del informe el viernes."
+  "s_d4": "Enviar el borrador del informe el viernes.",
+  "g_title": "Guía de uso",
+  "g_intro": "Un recorrido por cada pantalla, con capturas reales de la aplicación en tu idioma. Android y iPhone son muy parecidos.",
+  "g_video": "Tutorial en vídeo",
+  "g_c_home": "Tus reuniones en una sola lista. Toca «+» para crear una nueva, o abre una para continuar.",
+  "g_c_new": "Pon a la reunión un título y un lugar, escribe los participantes (separados por comas) y confirma que saben que la conversación se graba.",
+  "g_c_live": "Toca quién habla y luego el micrófono. El texto aparece mientras hablas; Whisper escribe cada frase justo después de una pausa.",
+  "g_c_session": "Cada nota conserva su momento y su hablante. ▶ reproduce ese punto del audio para comprobar lo que se entendió, a 0,75×, 1× o 1,5×.",
+  "g_c_importance": "Vista por importancia: importante, de principio, idea de prueba. Se cambia con un toque, o dícelo en voz alta.",
+  "g_c_speaker": "Vista por hablante — o por tipo (decisión, acción, pregunta, riesgo), por hora, o solo las notas con estrella.",
+  "g_c_export": "Exporta un informe en Markdown, texto o HTML, o el paquete que importa CartaColibri.",
+  "g_c_settings": "Ajustes: idioma de la interfaz, idioma y motor de reconocimiento, comandos de voz, etiquetado automático.",
+  "g_c_settings2": "Modelos de voz para descargar, conservar o borrar el audio, la segunda pasada de máxima calidad, la carpeta de CartaColibri."
 }

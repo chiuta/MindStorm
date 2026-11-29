@@ -152,5 +152,17 @@
   "s_d1": "Semnăm parteneriatul până la sfârșitul trimestrului.",
   "s_d2": "Finanțarea nu trebuie să depindă de un singur client.",
   "s_d3": "Testăm oferta nouă cu trei asociați.",
-  "s_d4": "Trimite vineri proiectul de raport."
+  "s_d4": "Trimite vineri proiectul de raport.",
+  "g_title": "Ghid de utilizare",
+  "g_intro": "Un tur al fiecărui ecran, cu capturi reale ale aplicației în limba ta. Android și iPhone arată la fel.",
+  "g_video": "Tutorial video",
+  "g_c_home": "Ședințele tale într-o singură listă. Apasă „+” pentru una nouă sau deschide una ca să continui.",
+  "g_c_new": "Dă ședinței un titlu și un loc, scrie participanții (separați prin virgulă) și confirmă că știu că discuția e înregistrată.",
+  "g_c_live": "Atinge cine vorbește, apoi microfonul. Textul apare pe măsură ce vorbești; Whisper scrie fiecare frază imediat după pauză.",
+  "g_c_session": "Fiecare notă își păstrează momentul și vorbitorul. ▶ reascultă acel moment din audio, ca să verifici ce s-a înțeles, la 0,75×, 1× sau 1,5×.",
+  "g_c_importance": "Vedere după importanță: important, de principiu, idee de probă. O schimbi dintr-o atingere sau o spui cu voce tare.",
+  "g_c_speaker": "Vedere după vorbitor — sau după tip (decizie, acțiune, întrebare, risc), după timp, ori doar notele cu stea.",
+  "g_c_export": "Exportă un raport Markdown, text sau HTML, ori pachetul pe care îl importă CartaColibri.",
+  "g_c_settings": "Setări: limba interfeței, limba și motorul de recunoaștere, comenzi vocale, etichetare automată.",
+  "g_c_settings2": "Modele vocale de descărcat, păstrarea sau ștergerea audio, a doua trecere de calitate maximă, dosarul CartaColibri."
 }

@@ -152,5 +152,17 @@
   "s_d1": "Ortaqlıqnı çeyrek soñuna qadar imzalaymız.",
   "s_d2": "Finanslama bir müşteriye bağlı olmamalı.",
   "s_d3": "Yañı teklifni üç ortaq ile denemek.",
-  "s_d4": "Cumada rapor taslağını yollamaq."
+  "s_d4": "Cumada rapor taslağını yollamaq.",
+  "g_title": "Qullanuv qılavuzı",
+  "g_intro": "Programmanıñ er bir ekranına tilińizde aqiqiy ekran körünişlerinen devir. Android ve iPhone beñzeydir.",
+  "g_video": "Video dersi",
+  "g_c_home": "Toplaşuvlarıñız bir cedvelde. Yañısı içün «+» tuşuna basıñız, yaki devam etmek içün birini açıñız.",
+  "g_c_new": "Toplaşuvğa ad ve yer berińiz, iştirakçilerni yazıñız (vergül ile ayırıp) ve yazıldığını bilgenlerini tasdıqlañız.",
+  "g_c_live": "Laf aytqanğa, soñra mikrofonğa basıñız. Metin laf aytqan sıradan körüne; Whisper er cümleni pauzadan soñ derhal yaza.",
+  "g_c_session": "Er nota öz vaqtını ve laf aytqanını saqlay. ▶ sesniñ o yerini tekrar çala, ne añlaşılğanını 0,75×, 1× yaki 1,5× tezlikte teşirmek içün.",
+  "g_c_importance": "Ehemiyetine köre körüniş: ehemiyetli, prensip olaraq, sınav fikiri. Basuv ile deñiştiriñiz yaki yuqarı ses ile aytıñız.",
+  "g_c_speaker": "Laf aytqanğa köre — yaki cinsine köre (qarar, areket, sual, tehlike), vaqıtqa köre, yaki yalıñız yıldızlı notalar.",
+  "g_c_export": "Markdown, metin yaki HTML raportı, yaki CartaColibri alğan paketni çıqarıñız.",
+  "g_c_settings": "Sazlamalar: arayüz tili, tanıma tili ve motoru, sesli komandalar, ög-kendi etiketleme.",
+  "g_c_settings2": "Yüklenir lafız modelleri, sesni saqlamaq yaki silmek, eñ yüksek keyfiyetli ekinci keçiş, CartaColibri cildi."
 }
