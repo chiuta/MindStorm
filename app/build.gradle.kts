@@ -12,8 +12,8 @@ android {
         applicationId = "tf.trom.mindstorm"
         minSdk = 30
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         // Vosk aduce biblioteci native: păstrăm doar arhitecturile telefoanelor reale (+ emulator x86_64).
         externalNativeBuild {
             cmake {
