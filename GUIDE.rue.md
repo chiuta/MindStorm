@@ -1,65 +1,63 @@
-# Порадник хоснователя — MINDSTORM
+# Упутство за кориснїка — MINDSTORM
 
-Обход кажного екрана з правдивыма знимками проґрамы вашов бесідов. Android і iPhone выглядають подобно.
+Обход кажди екран зоз правима сликами екрана апликациї у вашим язику. Android и iPhone выглєда подобно.
 
-**[▶ Відео-науча](docs/video/rue.mp4)**
+**[▶ Відео упутство](docs/video/en.mp4)**
 
 ## 1. MINDSTORM
 
-Вашы стрічі в єднім списку. Тыкньте «+» про нову або отворте єдну, жебы продовжовати.
+Ваши стрічі у єдним списку. Прицісни „+“ жебы почац нову або отвор єдну жебы продовжиц.
 
-<img src="docs/shots/android/rue-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-home.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-home.webp" width="240" alt="iPhone">
 
-## 2. Нове засїдань
+## 2. Нова сесия
 
-Дайте стрічі назву і місце, переписьте участників (через запятую) і потвердьте, же знають о записи.
+Дай стрічи наслов и место, наведзи участніков (роздзелєни запарту) и потвердз же знаю, же ше розгвара записує.
 
-<img src="docs/shots/android/rue-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-new.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-new.webp" width="240" alt="iPhone">
 
-## 3. Записати
+## 3. Записованє
 
-Тыкньте на того, хто говорить, потім на мікрофон. Текст являєся під час бесіды; Whisper записує кажде речіня гнеть по паузі.
+Прицісни хто ґвари, потим мікрофон. Текст ше явює док ґвариш; Whisper пише кажду реченїцу одразу по паузи.
 
-<img src="docs/shots/android/rue-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-live.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-live.webp" width="240" alt="iPhone">
 
-## 4. Найновшы перши
+## 4. Найновше найпред
 
-Кажда нотатка містить час і говорячого. ▶ заграє тот фраґмент записи, жебы перевірити, што было розумлено, скоростёв 0,75×, 1× або 1,5×.
+Кажда бешка задзержує свой час и ґовориоца. ▶ знова пущи тот момент звуку, жебы ше провирело цо ше понимало, на 0.75×, 1× або 1.5×.
 
-<img src="docs/shots/android/rue-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-session.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-session.webp" width="240" alt="iPhone">
 
-## 5. Подля важности
+## 5. По важносци
 
-Выгляд подля важности: важне, принципове, пробна ідея. Змінюєся дотыком або голосом.
+Погляд по важносци: важне, у принципе, пробна идея. Зміни го єдним дотиком або повидз на глас.
 
-<img src="docs/shots/android/rue-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-importance.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-importance.webp" width="240" alt="iPhone">
 
-## 6. Подля бесідника
+## 6. По ґовориоцу
 
-Выгляд подля говорячого — або подля типу (рішеня, дїя, питаня, риск), часу, або лем нотатки зо звіздочков.
+Погляд по ґовориоцу — або по типу (одлука, акция, питанє, ризик), по часу або лєм означени бешки.
 
-<img src="docs/shots/android/rue-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-speaker.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-speaker.webp" width="240" alt="iPhone">
 
 ## 7. Експорт
 
-Експортуйте звіт в Markdown, текстї або HTML, або пакет, котрый імпортує CartaColibri.
+Експортуй звит у Markdown, текстовим або HTML формату, або пакет, хтори CartaColibri імпортує.
 
-<img src="docs/shots/android/rue-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-export.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-export.webp" width="240" alt="iPhone">
 
-## 8. Наставіня
+## 8. Настави
 
-Наставліня: бесіда інтерфейсу, бесіда і мотор розпознаваня, голосовы приказы, автоматічне означаваня.
+Настави: язик интерфейсу, язик и двигатель препознаваня, ґласови команди, автоматичне означованє.
 
-<img src="docs/shots/android/rue-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-settings.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-settings.webp" width="240" alt="iPhone">
 
-## 9. Модель без интернету
+## 9. Офлайн модел
 
-Голосовы моделї на скачаня, задержаня або выдалїня звуку, друге перейдїня найвысшой якости, пріня CartaColibri.
+Ґовореньови модели за здобуванє, задзержованє або вимазованє звуку, друге преходзенє максималного квалитету, фолдер CartaColibri.
 
-<img src="docs/shots/android/rue-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-settings2.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-settings2.webp" width="240" alt="iPhone">
 
-## Голосовы команды
+## Ґласови команди
 
-Почніть зо слова-команды і мітки, напр. «%1$s …». Повідане окремо, означує попередню нотатку.
-
-
+Почни зоз командним словом и ознаку, пр. «%1$s …». Повидзене саме, означує попередню бешку.
