@@ -42,6 +42,6 @@ MINDSTORM format ve API-lerniñ açıq tarifleri boyunca sıfırdan yazıldı. �
 *Sekiz asıl til (ro, en, fr, it, es, pt, de, hu) haricindeki tercimeler maşina tercimesidir ve daa ana tilli insanlar tarafından tekşerilmedi. Tüzetmeler qabul etilir.*
 
 ---
-MIT lisenziyası · Alexio · trom.tf
+Apache-2.0 lisenziyası · Alexio · trom.tf
 
 </div>

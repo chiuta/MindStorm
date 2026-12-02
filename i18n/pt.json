@@ -128,7 +128,7 @@
   "s_h_clean": "Clean-room",
   "s_clean": "O MINDSTORM foi escrito do zero a partir de descrições públicas de formatos e APIs. Não contém código, textos ou dados de outras aplicações de notas ou de gravação.",
   "s_mt": "As traduções fora dos oito idiomas principais (ro, en, fr, it, es, pt, de, hu) são automáticas e ainda não foram revistas por falantes nativos. Correções são bem-vindas.",
-  "s_foot": "Licença MIT · Alexio · trom.tf",
+  "s_foot": "Licença Apache-2.0 · Alexio · trom.tf",
   "model_whisper": "Whisper (offline, transcreve após cada pausa, quase em direto)",
   "model_approx": "Não existe modelo para este idioma; usa-se o mais próximo: %1$s.",
   "set_refine": "Qualidade máxima após a gravação",

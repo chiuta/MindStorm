@@ -19,7 +19,7 @@ A MINDSTORM privát Android/iOS-alkalmazás társak közötti megbeszélésekhez
 - **Rendezés fontosság szerint** — Jelölje az ötleteket fontosnak, elvinek vagy kipróbálandónak; címkézze a döntéseket, teendőket, kérdéseket és kockázatokat — érintéssel vagy hanggal.
 - **Ki mit mondott** — Adja hozzá a résztvevőket, és érintse meg, ki beszél; nézze a jegyzeteket beszélő, fontosság vagy típus szerint.
 - **Közvetlenül a CartaColibribe** — Markdown-jelentés címkékkel, plusz a CartaColibri által olvasott importfájl: az ülései kereshető, idézhető dokumentumok lesznek.
-- **Privát és nyílt** — Nincs fiók, nincs felhő, nincs reklám, nincs követés. MIT-licenc, teljesen önállóan írva.
+- **Privát és nyílt** — Nincs fiók, nincs felhő, nincs reklám, nincs követés. Apache-2.0-licenc, teljesen önállóan írva.
 
 ## Hogyan működik
 

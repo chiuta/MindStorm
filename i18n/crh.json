@@ -128,7 +128,7 @@
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM format ve API-lerniñ açıq tarifleri boyunca sıfırdan yazıldı. İçinde başqa not yazuv yaki yazma programmalarından kod, metin yaki malümat yoqtır.",
   "s_mt": "Sekiz asıl til (ro, en, fr, it, es, pt, de, hu) haricindeki tercimeler maşina tercimesidir ve daa ana tilli insanlar tarafından tekşerilmedi. Tüzetmeler qabul etilir.",
-  "s_foot": "MIT lisenziyası · Alexio · trom.tf",
+  "s_foot": "Apache-2.0 lisenziyası · Alexio · trom.tf",
   "model_whisper": "Whisper (internetsiz, her fasıldan soñ metinge çevire, deñ-degil kanlı)",
   "model_approx": "Bu til içün model yoq; eñ yaqını qullanıla: %1$s.",
   "set_refine": "Yazuvdan soñ añ yuqarı keyfiyet",

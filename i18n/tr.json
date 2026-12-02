@@ -128,7 +128,7 @@
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM, biçimlerin ve API'lerin herkese açık tanımlarından sıfırdan yazıldı. Başka not alma veya kayıt uygulamalarından kod, metin ya da veri içermez.",
   "s_mt": "Sekiz temel dil (ro, en, fr, it, es, pt, de, hu) dışındaki çeviriler makine çevirisidir ve henüz anadili konuşanlarca gözden geçirilmemiştir. Düzeltmeler memnuniyetle karşılanır.",
-  "s_foot": "MIT lisansı · Alexio · trom.tf",
+  "s_foot": "Apache-2.0 lisansı · Alexio · trom.tf",
   "model_whisper": "Whisper (çevrimdışı, her duraklamadan sonra yazıya döker, neredeyse canlı)",
   "model_approx": "Bu dil için model yok; en yakın dil kullanılır: %1$s.",
   "set_refine": "Kayıttan sonra azami kalite",

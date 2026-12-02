@@ -128,7 +128,7 @@
   "s_h_clean": "Clean-room",
   "s_clean": "MINDSTORM ab initio scriptus est ex descriptionibus publicis formarum et API. Codicem, textus vel data ex aliis applicationibus notarum vel recordationis non continet.",
   "s_mt": "Versiones praeter octo linguas fundamentales (ro, en, fr, it, es, pt, de, hu) machinales sunt neque adhuc a nativis recognitae. Correctiones gratae sunt.",
-  "s_foot": "Licentia MIT · Alexio · trom.tf",
+  "s_foot": "Licentia Apache-2.0 · Alexio · trom.tf",
   "model_whisper": "Whisper (sine rete, post singulas intermissiones transcribit, paene in vivo)",
   "model_approx": "Pro hac lingua exemplar non est; proxima adhibetur: %1$s.",
   "set_refine": "Summa qualitas post recordationem",

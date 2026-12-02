@@ -19,7 +19,7 @@ MINDSTORM estas privata Android/iOS-aplikaĵo por kunsidoj inter partneroj: ĝi 
 - **Ordigo laŭ graveco** — Markuru ideojn kiel gravajn, principajn aŭ por provo; etikedu decidojn, taskojn, demandojn kaj riskojn — per tuŝo aŭ voĉo.
 - **Kiu kion diris** — Aldonu partoprenantojn kaj tuŝu kiu parolas; rigardu la notojn laŭ parolanto, graveco aŭ speco.
 - **Rekte en CartaColibri** — Markdown-raporto kun etikedoj kaj importa dosiero, kiun CartaColibri legas: viaj kunsidoj fariĝas serĉeblaj, citeblaj dokumentoj.
-- **Privata kaj malferma** — Sen konto, sen nubo, sen reklamoj, sen spurado. MIT-licenco, verkita de nulo.
+- **Privata kaj malferma** — Sen konto, sen nubo, sen reklamoj, sen spurado. Apache-2.0-licenco, verkita de nulo.
 
 ## Kiel ĝi funkcias
 

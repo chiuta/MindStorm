@@ -19,7 +19,7 @@ MINDSTORM ist eine private Android/iOS-App für Besprechungen unter Gesellschaft
 - **Nach Wichtigkeit ordnen** — Markieren Sie Ideen als wichtig, grundsätzlich oder Testidee; kennzeichnen Sie Entscheidungen, Aufgaben, Fragen und Risiken — per Fingertipp oder Stimme.
 - **Wer hat was gesagt** — Teilnehmer hinzufügen und antippen, wer spricht; Notizen nach Sprecher, Wichtigkeit oder Typ ansehen.
 - **Direkt in CartaColibri** — Ein Markdown-Bericht mit Schlagwörtern plus die Importdatei, die CartaColibri liest: Ihre Sitzungen werden durchsuchbare, zitierfähige Dokumente.
-- **Privat und offen** — Kein Konto, keine Cloud, keine Werbung, kein Tracking. MIT-Lizenz, von Grund auf geschrieben.
+- **Privat und offen** — Kein Konto, keine Cloud, keine Werbung, kein Tracking. Apache-2.0-Lizenz, von Grund auf geschrieben.
 
 ## So funktioniert es
 

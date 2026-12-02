@@ -42,6 +42,6 @@ MINDSTORM, biçimlerin ve API'lerin herkese açık tanımlarından sıfırdan ya
 *Sekiz temel dil (ro, en, fr, it, es, pt, de, hu) dışındaki çeviriler makine çevirisidir ve henüz anadili konuşanlarca gözden geçirilmemiştir. Düzeltmeler memnuniyetle karşılanır.*
 
 ---
-MIT lisansı · Alexio · trom.tf
+Apache-2.0 lisansı · Alexio · trom.tf
 
 </div>

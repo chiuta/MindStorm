@@ -19,7 +19,7 @@ MINDSTORM si privatno Android/iOS aplikacija vaš o sastipe maškar ortaci: regi
 - **Ureder pale zuralipe** — Markin e misaja sar zurale, po principo vaj vaš probuipe; markin odluke, butja, pučipa the rizikurja — le anglencar vaj le glasosa.
 - **Kon so phendja** — Thov participantija the čhiv e anglen kon vakerel; dikh e notice pale vakerdo, zuralipe vaj felo.
 - **Direktno ande CartaColibri** — Markdown izvešćajo le etiketenca the fajli vaš import so ladžarel CartaColibri: ti sastipe ovena dokumentija so šaj te rodes the te citirines.
-- **Privatno the putardo** — Bi akaunto, bi oblako, bi reklame, bi dikhipe. MIT licenca, ghelo ramome katar o jekh.
+- **Privatno the putardo** — Bi akaunto, bi oblako, bi reklame, bi dikhipe. Apache-2.0 licenca, ghelo ramome katar o jekh.
 
 ## Sar kerel buti
 
