@@ -19,7 +19,7 @@ MINDSTORM je súkromná aplikácia pre Android/iOS na rokovania medzi spoloční
 - **Triedenie podľa významu** — Označte nápady ako dôležité, zásadné alebo na vyskúšanie; označte rozhodnutia, úlohy, otázky a riziká — dotykom alebo hlasom.
 - **Kto čo povedal** — Pridajte účastníkov a ťuknite na toho, kto hovorí; poznámky zobrazte podľa rečníka, dôležitosti alebo druhu.
 - **Priamo do CartaColibri** — Správa v Markdowne so štítkami a importný súbor, ktorý číta CartaColibri: z rokovaní sa stanú dokumenty, v ktorých sa dá hľadať a ktoré sa dajú citovať.
-- **Súkromná a otvorená** — Bez účtu, bez cloudu, bez reklám, bez sledovania. Licencia MIT, napísané od nuly.
+- **Súkromná a otvorená** — Bez účtu, bez cloudu, bez reklám, bez sledovania. Licencia Apache-2.0, napísané od nuly.
 
 ## Ako to funguje
 
@@ -42,6 +42,6 @@ MINDSTORM bol napísaný od nuly podľa verejných opisov formátov a API. Neobs
 *Preklady mimo ôsmich základných jazykov (ro, en, fr, it, es, pt, de, hu) sú strojové a zatiaľ ich nekontrolovali rodení hovoriaci. Opravy vítame.*
 
 ---
-Licencia MIT · Alexio · trom.tf
+Licencia Apache-2.0 · Alexio · trom.tf
 
 </div>

@@ -42,6 +42,6 @@ MINDSTORM was written from scratch from public descriptions of formats and APIs.
 *Translations other than the core eight (ro, en, fr, it, es, pt, de, hu) are machine translations, not yet reviewed by native speakers. Corrections are welcome.*
 
 ---
-MIT licence · Alexio · trom.tf
+Apache License 2.0 · Alexio · trom.tf
 
 </div>

@@ -42,6 +42,6 @@ MINDSTORM ghelo ramome katar o jekh pale o publikune dikhipe le formatenge the A
 *E prevodurja avral e oxto bazna čhiba (ro, en, fr, it, es, pt, de, hu) si mašinaqe the ašti na dikhle le manušenge so vakeren len sar dajaki čhib. Ladžano si e ispravke.*
 
 ---
-MIT licenca · Alexio · trom.tf
+Apache-2.0 licenca · Alexio · trom.tf
 
 </div>

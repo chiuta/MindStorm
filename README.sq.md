@@ -19,7 +19,7 @@ MINDSTORM është një aplikacion privat Android/iOS për mbledhjet mes ortakëv
 - **Rendit sipas rëndësisë** — Shënoni idetë si të rëndësishme, parimore ose për provë; etiketoni vendimet, veprimet, pyetjet dhe rreziqet — me prekje ose me zë.
 - **Kush çfarë tha** — Shtoni pjesëmarrësit dhe prekni kush flet; shikoni shënimet sipas folësit, rëndësisë ose llojit.
 - **Drejt e në CartaColibri** — Një raport Markdown me etiketa dhe skedari i importit që lexon CartaColibri: mbledhjet tuaja bëhen dokumente të kërkueshme dhe të citueshme.
-- **Private dhe e hapur** — Pa llogari, pa re, pa reklama, pa gjurmim. Licencë MIT, shkruar nga e para.
+- **Private dhe e hapur** — Pa llogari, pa re, pa reklama, pa gjurmim. Licencë Apache-2.0, shkruar nga e para.
 
 ## Si funksionon
 
@@ -42,6 +42,6 @@ MINDSTORM u shkrua nga e para sipas përshkrimeve publike të formateve dhe API-
 *Përkthimet jashtë tetë gjuhëve bazë (ro, en, fr, it, es, pt, de, hu) janë automatike dhe ende nuk i kanë parë folës amtarë. Korrigjimet janë të mirëpritura.*
 
 ---
-Licencë MIT · Alexio · trom.tf
+Licencë Apache-2.0 · Alexio · trom.tf
 
 </div>

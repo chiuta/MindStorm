@@ -42,6 +42,6 @@ MINDSTORM je napisan od nule prema javnim opisima formata i API-ja. Ne sadrži k
 *Prijevodi izvan osam osnovnih jezika (ro, en, fr, it, es, pt, de, hu) strojni su i još ih nisu pregledali izvorni govornici. Ispravci su dobrodošli.*
 
 ---
-MIT licencija · Alexio · trom.tf
+Apache-2.0 licencija · Alexio · trom.tf
 
 </div>

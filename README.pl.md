@@ -19,7 +19,7 @@ MINDSTORM to prywatna aplikacja na Android/iOS/iOS do spotkań wspólników: nag
 - **Porządek według wagi** — Oznaczaj pomysły jako ważne, zasadnicze lub do wypróbowania; etykietuj decyzje, zadania, pytania i ryzyka — dotykiem lub głosem.
 - **Kto co powiedział** — Dodaj uczestników i dotknij tego, kto mówi; przeglądaj notatki według mówcy, ważności lub rodzaju.
 - **Prosto do CartaColibri** — Raport w Markdownie z etykietami oraz plik importu, który czyta CartaColibri: spotkania stają się dokumentami do przeszukiwania i cytowania.
-- **Prywatna i otwarta** — Bez konta, bez chmury, bez reklam, bez śledzenia. Licencja MIT, napisana od zera.
+- **Prywatna i otwarta** — Bez konta, bez chmury, bez reklam, bez śledzenia. Licencja Apache-2.0, napisana od zera.
 
 ## Jak to działa
 
@@ -42,6 +42,6 @@ MINDSTORM napisano od zera na podstawie publicznych opisów formatów i API. Nie
 *Tłumaczenia poza ośmioma językami podstawowymi (ro, en, fr, it, es, pt, de, hu) są maszynowe i nie sprawdzili ich jeszcze rodzimi użytkownicy. Poprawki mile widziane.*
 
 ---
-Licencja MIT · Alexio · trom.tf
+Licencja Apache-2.0 · Alexio · trom.tf
 
 </div>

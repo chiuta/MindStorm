@@ -1,16 +1,5 @@
-MINDSTORM — third-party components
+MindStorm
+Copyright 2026 Alexandru-Ionuț Chiuță (Alexio) <alexio@trom.tf>
 
-Vosk API (com.alphacephei:vosk-android) — Apache License 2.0
-  https://github.com/alphacep/vosk-api
-  Speech models are downloaded by the user on demand from alphacephei.com
-  and keep their own licences (mostly Apache-2.0); they are not bundled.
-
-JNA (net.java.dev.jna:jna) — Apache License 2.0 / LGPL-2.1
-  https://github.com/java-native-access/jna
-
-AndroidX, Jetpack Compose, Kotlin, kotlinx.coroutines — Apache License 2.0.
-
-whisper.cpp / ggml — MIT License, Copyright (c) 2023-2026 The ggml authors
-  https://github.com/ggml-org/whisper.cpp  (v1.9.6, CPU part only, in app/src/main/cpp/whisper.cpp/); iOS: official v1.8.7 xcframework (ios/Packages/Whisper)
-  OpenAI Whisper models (MIT) in ggml format, downloaded by the user on demand from
-  huggingface.co/ggerganov/whisper.cpp; they are not bundled.
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Versions released before 2026-12-02 were released under the MIT License.

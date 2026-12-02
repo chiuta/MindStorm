@@ -42,6 +42,6 @@ A MINDSTORM-ot nulláról írtuk, formátumok és API-k nyilvános leírásai al
 *A nyolc alapnyelven (ro, en, fr, it, es, pt, de, hu) kívüli fordítások gépiek, anyanyelvi beszélők még nem nézték át. A javításokat szívesen fogadjuk.*
 
 ---
-MIT-licenc · Alexio · trom.tf
+Apache-2.0-licenc · Alexio · trom.tf
 
 </div>

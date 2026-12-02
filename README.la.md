@@ -42,6 +42,6 @@ MINDSTORM ab initio scriptus est ex descriptionibus publicis formarum et API. Co
 *Versiones praeter octo linguas fundamentales (ro, en, fr, it, es, pt, de, hu) machinales sunt neque adhuc a nativis recognitae. Correctiones gratae sunt.*
 
 ---
-Licentia MIT · Alexio · trom.tf
+Licentia Apache-2.0 · Alexio · trom.tf
 
 </div>

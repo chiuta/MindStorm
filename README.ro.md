@@ -19,7 +19,7 @@ MINDSTORM este o aplicație Android/iOS privată pentru ședințe între asocia�
 - **Ordonezi după ce contează** — Marchezi ideile ca importante, de principiu sau de probă; etichetezi decizii, acțiuni, întrebări și riscuri — cu degetul sau cu vocea.
 - **Cine ce a spus** — Adaugi participanții și atingi cine vorbește; vezi notele pe vorbitori, pe importanță sau pe tip.
 - **Direct în CartaColibri** — Un raport Markdown cu etichete, plus fișierul de import pe care îl citește CartaColibri: ședințele devin documente căutabile și citabile.
-- **Privată și deschisă** — Fără cont, fără cloud, fără reclame, fără urmărire. Licență MIT, scrisă de la zero.
+- **Privată și deschisă** — Fără cont, fără cloud, fără reclame, fără urmărire. Licență Apache-2.0, scrisă de la zero.
 
 ## Cum funcționează
 
@@ -42,6 +42,6 @@ MINDSTORM a fost scrisă de la zero, după descrieri publice de formate și API-
 *Traducerile în afara celor opt de bază (ro, en, fr, it, es, pt, de, hu) sunt traduceri automate, încă nerevizuite de vorbitori nativi. Corecturile sunt binevenite.*
 
 ---
-Licență MIT · Alexio · trom.tf
+Licență Apache-2.0 · Alexio · trom.tf
 
 </div>

@@ -42,6 +42,6 @@ MINDSTORM wurde von Grund auf nach öffentlichen Beschreibungen von Formaten und
 *Übersetzungen außerhalb der acht Kernsprachen (ro, en, fr, it, es, pt, de, hu) sind maschinell und noch nicht von Muttersprachlern geprüft. Korrekturen sind willkommen.*
 
 ---
-MIT-Lizenz · Alexio · trom.tf
+Apache-2.0-Lizenz · Alexio · trom.tf
 
 </div>

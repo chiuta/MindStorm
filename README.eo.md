@@ -42,6 +42,6 @@ MINDSTORM estis verkita de nulo laŭ publikaj priskriboj de formatoj kaj API-oj.
 *Tradukoj ekster la ok bazaj lingvoj (ro, en, fr, it, es, pt, de, hu) estas maŝinaj kaj ankoraŭ ne kontrolitaj de denaskaj parolantoj. Korektoj estas bonvenaj.*
 
 ---
-MIT-licenco · Alexio · trom.tf
+Apache-2.0-licenco · Alexio · trom.tf
 
 </div>

@@ -19,7 +19,7 @@ O MINDSTORM é uma aplicação Android/iOS privada para reuniões entre sócios:
 - **Ordene pelo que importa** — Marque ideias como importantes, de princípio ou de teste; etiquete decisões, ações, perguntas e riscos — ao toque ou por voz.
 - **Quem disse o quê** — Adicione os participantes e toque em quem fala; veja as notas por interlocutor, por importância ou por tipo.
 - **Direto para o CartaColibri** — Um relatório Markdown com etiquetas, mais o ficheiro de importação que o CartaColibri lê: as reuniões tornam-se documentos pesquisáveis e citáveis.
-- **Privada e aberta** — Sem conta, sem nuvem, sem anúncios, sem rastreio. Licença MIT, escrita do zero.
+- **Privada e aberta** — Sem conta, sem nuvem, sem anúncios, sem rastreio. Licença Apache-2.0, escrita do zero.
 
 ## Como funciona
 
@@ -42,6 +42,6 @@ O MINDSTORM foi escrito do zero a partir de descrições públicas de formatos e
 *As traduções fora dos oito idiomas principais (ro, en, fr, it, es, pt, de, hu) são automáticas e ainda não foram revistas por falantes nativos. Correções são bem-vindas.*
 
 ---
-Licença MIT · Alexio · trom.tf
+Licença Apache-2.0 · Alexio · trom.tf
 
 </div>
