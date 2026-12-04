@@ -1,65 +1,65 @@
-# Návod k použití — MINDSTORM
+# Uživatelská příručka — MINDSTORM
 
-Prohlídka každé obrazovky se skutečnými snímky aplikace ve vašem jazyce. Android a iPhone vypadají podobně.
+Průvodce každou obrazovkou se skutečnými snímky aplikace ve vašem jazyce. Android a iPhone vypadají podobně.
 
-**[▶ Videonávod](docs/video/cs.mp4)**
+**[▶ Videonávod](docs/video/en.mp4)**
 
 ## 1. MINDSTORM
 
-Vaše schůzky v jednom seznamu. Klepnutím na „+“ založíte novou, nebo otevřete existující a pokračujete.
+Vaše schůzky v jednom seznamu. Klepnutím na „+“ začnete novou, nebo otevřete existující a pokračujte.
 
-<img src="docs/shots/android/cs-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-home.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-home.webp" width="240" alt="iPhone">
 
-## 2. Nové jednání
+## 2. Nová relace
 
-Dejte schůzce název a místo, vypište účastníky (oddělené čárkami) a potvrďte, že vědí o nahrávání.
+Dejte schůzce název a místo, vypište účastníky (oddělené čárkami) a potvrďte, že vědí, že se diskuse nahrává.
 
-<img src="docs/shots/android/cs-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-new.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-new.webp" width="240" alt="iPhone">
 
-## 3. Nahrávat
+## 3. Nahrávání
 
-Klepněte na toho, kdo mluví, pak na mikrofon. Text se objevuje při mluvení; Whisper zapíše každou větu hned po pauze.
+Klepněte na toho, kdo mluví, a pak na mikrofon. Text se objevuje, jak mluvíte; Whisper zapisuje každou větu hned po pauze.
 
-<img src="docs/shots/android/cs-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-live.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-live.webp" width="240" alt="iPhone">
 
 ## 4. Nejnovější první
 
-Každá poznámka si pamatuje čas a mluvčího. ▶ přehraje to místo ve zvuku, abyste ověřili, čemu se rozumělo, rychlostí 0,75×, 1× nebo 1,5×.
+Každá poznámka si uchovává svůj čas a mluvčího. ▶ přehraje daný okamžik zvuku, abyste si ověřili, co bylo pochopeno, rychlostí 0,75×, 1× nebo 1,5×.
 
-<img src="docs/shots/android/cs-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-session.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-session.webp" width="240" alt="iPhone">
 
 ## 5. Podle důležitosti
 
-Zobrazení podle důležitosti: důležité, zásadní, zkušební nápad. Změníte ho klepnutím nebo řeknete nahlas.
+Zobrazení podle důležitosti: důležité, v principu, zkusmý nápad. Změníte ji klepnutím, nebo to řeknete nahlas.
 
-<img src="docs/shots/android/cs-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-importance.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-importance.webp" width="240" alt="iPhone">
 
-## 6. Podle řečníka
+## 6. Podle mluvčího
 
-Zobrazení podle mluvčího — nebo podle druhu (rozhodnutí, úkol, otázka, riziko), času, případně jen poznámky s hvězdičkou.
+Zobrazení podle mluvčího — nebo podle typu (rozhodnutí, akce, otázka, riziko), podle času, nebo jen označené poznámky s hvězdičkou.
 
-<img src="docs/shots/android/cs-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-speaker.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-speaker.webp" width="240" alt="iPhone">
 
-## 7. Exportovat
+## 7. Export
 
-Exportujte zprávu v Markdownu, textu nebo HTML, případně balíček, který CartaColibri importuje.
+Exportujte zprávu ve formátu Markdown, textu nebo HTML, nebo balíček, který CartaColibri importuje.
 
-<img src="docs/shots/android/cs-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-export.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-export.webp" width="240" alt="iPhone">
 
 ## 8. Nastavení
 
-Nastavení: jazyk rozhraní, jazyk a modul rozpoznávání, hlasové příkazy, automatické štítkování.
+Nastavení: jazyk rozhraní, jazyk a engine rozpoznávání, hlasové příkazy, automatické označování.
 
-<img src="docs/shots/android/cs-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-settings.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-settings.webp" width="240" alt="iPhone">
 
 ## 9. Offline model
 
-Hlasové modely ke stažení, uchování nebo smazání zvuku, druhý průchod s nejvyšší kvalitou, složka CartaColibri.
+Modely řeči ke stažení, ponechání nebo smazání zvuku, druhý průchod s maximální kvalitou, složka CartaColibri.
 
-<img src="docs/shots/android/cs-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-settings2.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-settings2.webp" width="240" alt="iPhone">
 
 ## Hlasové příkazy
 
-Začněte příkazovým slovem a štítkem, např. «%1$s …». Řečeno samostatně, označí předchozí poznámku.
+Začněte příkazovým slovem a štítkem, např. «%1$s …». Řečeno samostatně označí předchozí poznámku.
 
 

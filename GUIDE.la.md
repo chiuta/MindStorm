@@ -1,65 +1,64 @@
-# Index usus — MINDSTORM
+# Manuale usoris — MINDSTORM
 
-Circuitus omnium tabularum cum veris imaginibus applicationis tua lingua. Android et iPhone similia videntur.
+Itinerarium per omne scraenum, cum imaginibus scraeni veris applicationis in lingua tua. Android et iPhone similes sunt.
 
-**[▶ Disciplina per video](docs/video/la.mp4)**
+**[▶ Tutorium video](docs/video/en.mp4)**
 
 ## 1. MINDSTORM
 
-Conventus tui in uno indice. Tange «+» pro novo, aut aperi unum ut pergas.
+Conventus tui in uno indice. «+» tange ut novum incipias, vel aliquem aperi ut pergas.
 
-<img src="docs/shots/android/la-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-home.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-home.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-home.webp" width="240" alt="iPhone">
 
-## 2. Novus conventus
+## 2. Nova sessio
 
-Conventui titulum et locum da, participes enumera (commatibus separatos) et confirma eos scire sermonem registrari.
+Conventui titulum et locum da, participes enumera (virgulis distinctos) et confirma eos scire disputationem registrari.
 
-<img src="docs/shots/android/la-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-new.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-new.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-new.webp" width="240" alt="iPhone">
 
-## 3. Recorda
+## 3. Registrare
 
-Tange qui loquitur, deinde microphonum. Textus apparet dum loqueris; Whisper omnem sententiam statim post pausam scribit.
+Tange quis loquatur, deinde microphonum. Textus dum loqueris apparet; Whisper quamque sententiam statim post pausam scribit.
 
-<img src="docs/shots/android/la-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-live.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-live.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-live.webp" width="240" alt="iPhone">
 
-## 4. Novissima prima
+## 4. Recentissima prima
 
-Quaeque nota tempus et loquentem servat. ▶ illum sonum iterum agit ut probes quid intellectum sit, celeritate 0,75×, 1× aut 1,5×.
+Quaeque nota tempus et loquentem servat. ▶ momentum illud soni repetit ut quod intellectum sit probetur, ad 0.75×, 1× vel 1.5×.
 
-<img src="docs/shots/android/la-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-session.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-session.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-session.webp" width="240" alt="iPhone">
 
 ## 5. Secundum momentum
 
-Aspectus secundum momentum: magni momenti, ex principio, idea experimenti. Tactu muta, aut voce dic.
+Species secundum momentum: magni momenti, in principio, idea experimenti. Tactu muta, vel voce dic.
 
-<img src="docs/shots/android/la-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-importance.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-importance.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-importance.webp" width="240" alt="iPhone">
 
 ## 6. Secundum loquentem
 
-Aspectus secundum loquentem — aut secundum genus (decretum, actio, quaestio, periculum), tempus, aut solas notas stellatas.
+Species secundum loquentem — vel secundum genus (decisio, actio, quaestio, periculum), secundum tempus, vel solum notae stellatae.
 
-<img src="docs/shots/android/la-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-speaker.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-speaker.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-speaker.webp" width="240" alt="iPhone">
 
-## 7. Exporta
+## 7. Exportare
 
-Refer relationem Markdown, textus aut HTML, aut fasciculum quem CartaColibri importat.
+Relationem Markdown, textus vel HTML exporta, vel fasciculum quem CartaColibri importat.
 
-<img src="docs/shots/android/la-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-export.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-export.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-export.webp" width="240" alt="iPhone">
 
-## 8. Ordinationes
+## 8. Optiones
 
-Optiones: lingua interfaciei, lingua et machina agnitionis, imperia vocalia, notatio automatica.
+Optiones: lingua interfaciei, lingua et machina cognitionis, mandata vocalia, notatio automatica.
 
-<img src="docs/shots/android/la-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-settings.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-settings.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-settings.webp" width="240" alt="iPhone">
 
-## 9. Exemplar sine rete
+## 9. Exemplar offline
 
-Exempla vocis deferenda, sonum servare aut delere, secundus transitus summae qualitatis, scrinium CartaColibri.
+Exemplaria loquelae deferenda, sonum servare vel delere, secunda transitio qualitatis maximae, plica CartaColibri.
 
-<img src="docs/shots/android/la-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-settings2.webp" width="240" alt="iPhone">
+<img src="docs/shots/android/en-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-settings2.webp" width="240" alt="iPhone">
 
 ## Mandata vocalia
 
-Incipe verbo mandati et tessera, v. g. «%1$s …». Seorsum dictum notam priorem signat.
-
+Incipe verbo mandati et etiquetta, exempli gratia «%1$s …». Per se dictum, notam praecedentem signat.
 
