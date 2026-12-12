@@ -25,8 +25,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: latest
-          check-latest: true
+          node-version: 24
       - name: Verifică versiunea Node (>= 24)
         run: node -e "if (+process.versions.node.split('.')[0] < 24) { console.error('Node prea vechi'); process.exit(1) }"
       - run: node tools/build-i18n.mjs
