@@ -19,7 +19,7 @@ MINDSTORM — şerikler arasındaki toplaşuvlar içün hususiy Android/iOS prog
 - **Ehemiyetine köre tertip** — Fikirlerni mühim, prensipli yaki sınav olaraq işaretleñiz; qararlarnı, vazifelerni, suallarnı ve riskelerni etiketleñiz — tokunuv yaki ses ile.
 - **Kim ne dedi** — Iştirakçilerni ekleñiz ve laf etkenge tokunıñız; notlarnı laf etkenge, ehemiyetke yaki cinske köre kördiñiz.
 - **Doğrudan CartaColibri-ge** — Etiketli Markdown raportı ve CartaColibri oqığan import dosyası: toplaşuvlarıñız qıdırıla ve añılıp olacaq vesiqalarğa çevrile.
-- **Hususiy ve açıq** — Hesapsız, bulutsız, reklamasız, közetüvsiz. MIT lisenziyası, sıfırdan yazılğan.
+- **Hususiy ve açıq** — Hesapsız, bulutsız, reklamasız, közetüvsiz. Apache-2.0 lisenziyası, sıfırdan yazılğan.
 
 ## Nasıl çalışa
 

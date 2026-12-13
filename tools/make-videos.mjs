@@ -52,7 +52,7 @@ for (const c of want) {
     const cap = t['g_c_' + k];
     add(String(i + 1).padStart(2, '0'), `<div class="logo">MINDSTORM</div><div class="t"><span class="n">${i + 1}</span><h2>${esc(head)}</h2><p>${esc(cap)}</p></div><div class="ph">${imgs}</div>`, '', Math.max(4.2, Math.min(8, 2.6 + cap.length / 17)));
   });
-  add('99', `<h1>MINDSTORM</h1><div class="s">${esc(t.s_dl)} · ${esc(t.s_ios_dl)}</div><div class="b">github.com/chiuta/MindStorm · MIT</div>`, 'c', 4);
+  add('99', `<h1>MINDSTORM</h1><div class="s">${esc(t.s_dl)} · ${esc(t.s_ios_dl)}</div><div class="b">github.com/chiuta/MindStorm · Apache-2.0</div>`, 'c', 4);
   // ffmpeg: xfade chain
   const tr = 0.6;
   const args = ['-y', '-loglevel', 'error'];

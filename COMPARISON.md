@@ -15,7 +15,7 @@ Everything about MINDSTORM below is in this repository; check it, don't take our
 | Live text while talking | Yes in all 27 (word by word with Vosk, sentence by sentence with Whisper) | Yes | Yes in a few languages | No | Rarely |
 | Maximum-quality second pass | Yes, optional (beam search, corrects the live text) | Provider decides | No | No | Sometimes |
 | Export | Markdown with front-matter, HTML, text, CartaColibri bundle | Provider formats | Share text/audio | Share audio | Text |
-| Source code | MIT, clean-room | Closed | Closed | Mixed | Mixed |
+| Source code | Apache-2.0, clean-room | Closed | Closed | Mixed | Mixed |
 
 ## What MINDSTORM does not do
 

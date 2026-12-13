@@ -19,7 +19,7 @@ MINDSTORM est applicatio Android/iOS privata pro conventibus sociorum: in teleph
 - **Ordo secundum momentum** — Ideas ut magni momenti, ex principio vel experiendas signa; decreta, munera, quaestiones et pericula nota — tactu vel voce.
 - **Quis quid dixerit** — Participes adde et tange quis loquatur; notas secundum loquentem, momentum vel genus vide.
 - **Directe in CartaColibri** — Relatio Markdown cum tesseris et tabula importationis quam CartaColibri legit: conventus tui documenta fiunt quae quaeri et citari possunt.
-- **Privata et aperta** — Sine ratione, sine nube, sine publicitate, sine vestigatione. Licentia MIT, ab initio scripta.
+- **Privata et aperta** — Sine ratione, sine nube, sine publicitate, sine vestigatione. Licentia Apache-2.0, ab initio scripta.
 
 ## Quomodo operatur
 

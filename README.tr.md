@@ -19,7 +19,7 @@ MINDSTORM, ortaklar arasındaki toplantılar için özel bir Android/iOS uygulam
 - **Önemine göre sırala** — Fikirleri önemli, ilkesel veya denenecek olarak işaretleyin; kararları, görevleri, soruları ve riskleri etiketleyin — dokunarak ya da sesle.
 - **Kim ne dedi** — Katılımcıları ekleyin ve konuşana dokunun; notları konuşmacıya, öneme veya türe göre görün.
 - **Doğrudan CartaColibri'ye** — Etiketli bir Markdown raporu ve CartaColibri'nin okuduğu içe aktarma dosyası: toplantılarınız aranabilir, alıntılanabilir belgelere dönüşür.
-- **Özel ve açık** — Hesap yok, bulut yok, reklam yok, izleme yok. MIT lisansı, sıfırdan yazıldı.
+- **Özel ve açık** — Hesap yok, bulut yok, reklam yok, izleme yok. Apache-2.0 lisansı, sıfırdan yazıldı.
 
 ## Nasıl çalışır
 

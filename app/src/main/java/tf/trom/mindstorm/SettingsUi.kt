@@ -202,7 +202,7 @@ fun SettingsScreen(onBack: () -> Unit) {
 
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             Section(I18n.t("about"))
-            Text("MINDSTORM $version · MIT", style = MaterialTheme.typography.bodyMedium)
+            Text("MINDSTORM $version · Apache-2.0", style = MaterialTheme.typography.bodyMedium)
             Text(I18n.t("about_text"), style = MaterialTheme.typography.bodySmall)
         }
     }

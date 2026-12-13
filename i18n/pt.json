@@ -116,7 +116,7 @@
   "s_f5t": "Direto para o CartaColibri",
   "s_f5d": "Um relatório Markdown com etiquetas, mais o ficheiro de importação que o CartaColibri lê: as reuniões tornam-se documentos pesquisáveis e citáveis.",
   "s_f6t": "Privada e aberta",
-  "s_f6d": "Sem conta, sem nuvem, sem anúncios, sem rastreio. Licença MIT, escrita do zero.",
+  "s_f6d": "Sem conta, sem nuvem, sem anúncios, sem rastreio. Licença Apache-2.0, escrita do zero.",
   "s_h_how": "Como funciona",
   "s_step1": "Crie uma sessão, adicione os participantes e confirme que sabem que a conversa é gravada.",
   "s_step2": "Prima Gravar. Toque no nome de quem fala à medida que a conversa avança; marque o que importa.",
