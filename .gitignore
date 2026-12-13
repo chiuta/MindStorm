@@ -8,3 +8,9 @@ local.properties
 .DS_Store
 .cxx/
 .video-tmp/
+
+# Never commit signing keys
+*.jks
+*.keystore
+*.p12
+*.pfx

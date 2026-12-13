@@ -2,6 +2,7 @@
 // Usage: node tools/build-i18n.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,6 +48,8 @@ for (const [c] of LANGS) {
 // 2. READMEs
 const REPO = 'https://github.com/chiuta/MindStorm';
 const switcher = (cur) => LANGS.map(([c, n]) => c === cur ? `**${n}**` : `[${n}](${c === 'en' ? 'README.md' : `README.${c}.md`})`).join(' · ');
+// Signing section: English for all languages except Romanian.
+const SIGN = {en: "## Signing the Android APK\n\nRelease APKs are signed **only** with a private key read from environment variables (`MINDSTORM_KEYSTORE`, `MINDSTORM_STORE_PASS`, `MINDSTORM_KEY_PASS`, `MINDSTORM_KEY_ALIAS`). Without them the build is signed with the Android debug key and named `mindstorm-test-INSECURE.apk`: never distribute it. No key is kept in the repository.\n\n1. Generate a key once and keep it and its passwords safe, outside the repo: `keytool -genkeypair -v -keystore mindstorm.jks -alias mindstorm -keyalg RSA -keysize 4096 -validity 10000`\n2. Add repository secrets (Settings, Secrets and variables, Actions): `ANDROID_KEYSTORE_B64` (output of `base64 -w0 mindstorm.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. A `v*` tag without them fails.\n3. Publish the certificate SHA-256 fingerprint (shown in the job summary, from `apksigner verify --print-certs`) so anyone can verify the APK.\n\nAPKs previously signed with the old public key (now removed) must be uninstalled and installed again once.\n", ro: "## Semnarea APK-ului Android\n\nAPK-urile de release se semneaz\u0103 **doar** cu o cheie privat\u0103, citit\u0103 din variabile de mediu (`MINDSTORM_KEYSTORE`, `MINDSTORM_STORE_PASS`, `MINDSTORM_KEY_PASS`, `MINDSTORM_KEY_ALIAS`). F\u0103r\u0103 ele, build-ul se semneaz\u0103 cu cheia debug Android \u0219i se nume\u0219te `mindstorm-test-INSECURE.apk`: nu \u00eel distribui. \u00cen repo nu se p\u0103streaz\u0103 nicio cheie.\n\n1. Genereaz\u0103 cheia o singur\u0103 dat\u0103 \u0219i p\u0103streaz\u0103-o, cu parolele, \u00een siguran\u021b\u0103, \u00een afara repo-ului: `keytool -genkeypair -v -keystore mindstorm.jks -alias mindstorm -keyalg RSA -keysize 4096 -validity 10000`\n2. Adaug\u0103 secretele repo-ului (Settings, Secrets and variables, Actions): `ANDROID_KEYSTORE_B64` (rezultatul `base64 -w0 mindstorm.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Un tag `v*` f\u0103r\u0103 ele e\u0219ueaz\u0103.\n3. Public\u0103 amprenta SHA-256 a certificatului (apare \u00een sumarul jobului, din `apksigner verify --print-certs`), ca oricine s\u0103 verifice APK-ul.\n\nAPK-urile semnate \u00eenainte cu vechea cheie public\u0103 (acum scoas\u0103) trebuie dezinstalate \u0219i reinstalate o dat\u0103.\n"};
 const readme = (c) => {
   const t = data[c];
   const d = RTL.has(c) ? ' dir="rtl"' : '';
@@ -60,7 +63,7 @@ const readme = (c) => {
     `## ${t.s_h_how}`, '', `1. ${t.s_step1}`, `2. ${t.s_step2}`, `3. ${t.s_step3}`, '',
     `## ${t.s_h_langs}`, '', langsText(t.s_langs), '',
     `## ${t.s_h_privacy}`, '', t.s_privacy, '',
-    `## ${t.s_h_clean}`, '', t.s_clean, '', `*${t.s_mt}*`, '', `---`, t.s_foot, '', `</div>`, '',
+    `## ${t.s_h_clean}`, '', t.s_clean, '', `*${t.s_mt}*`, '', SIGN[c === 'ro' ? 'ro' : 'en'], `---`, t.s_foot, '', `</div>`, '',
   ];
   return body.join('\n');
 };
@@ -79,8 +82,15 @@ const html = tpl
   .replace('/*__RTL__*/', JSON.stringify([...RTL]))
   .replace('/*__I18N__*/', JSON.stringify(site).replace(/</g, '\\u003c'))
   .replaceAll('__REPO__', REPO);
-const htmlDocs = html.replaceAll('__ASSETS__', '');
-const htmlRoot = html.replaceAll('__ASSETS__', 'docs/');
+
+function withCsp(h) {
+  const hs = [...h.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)]
+    .filter((m) => !/ld\+json/.test(m[1]))
+    .map((m) => `'sha256-${createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
+  return h.replace('__CSP_SCRIPT__', [...new Set(hs)].join(' '));
+}
+const htmlDocs = withCsp(html.replaceAll('__ASSETS__', ''));
+const htmlRoot = withCsp(html.replaceAll('__ASSETS__', 'docs/'));
 mkdirSync(join(root, 'docs'), { recursive: true });
 writeFileSync(join(root, 'docs/index.html'), htmlDocs);
 // Pages poate servi din rădăcină (CNAME-ul e acolo) sau din docs/: aceeași pagină în ambele locuri.

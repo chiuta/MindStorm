@@ -41,6 +41,16 @@ MINDSTORM a fost scrisă de la zero, după descrieri publice de formate și API-
 
 *Traducerile în afara celor opt de bază (ro, en, fr, it, es, pt, de, hu) sunt traduceri automate, încă nerevizuite de vorbitori nativi. Corecturile sunt binevenite.*
 
+## Semnarea APK-ului Android
+
+APK-urile de release se semnează **doar** cu o cheie privată, citită din variabile de mediu (`MINDSTORM_KEYSTORE`, `MINDSTORM_STORE_PASS`, `MINDSTORM_KEY_PASS`, `MINDSTORM_KEY_ALIAS`). Fără ele, build-ul se semnează cu cheia debug Android și se numește `mindstorm-test-INSECURE.apk`: nu îl distribui. În repo nu se păstrează nicio cheie.
+
+1. Generează cheia o singură dată și păstrează-o, cu parolele, în siguranță, în afara repo-ului: `keytool -genkeypair -v -keystore mindstorm.jks -alias mindstorm -keyalg RSA -keysize 4096 -validity 10000`
+2. Adaugă secretele repo-ului (Settings, Secrets and variables, Actions): `ANDROID_KEYSTORE_B64` (rezultatul `base64 -w0 mindstorm.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Un tag `v*` fără ele eșuează.
+3. Publică amprenta SHA-256 a certificatului (apare în sumarul jobului, din `apksigner verify --print-certs`), ca oricine să verifice APK-ul.
+
+APK-urile semnate înainte cu vechea cheie publică (acum scoasă) trebuie dezinstalate și reinstalate o dată.
+
 ---
 Licență Apache-2.0 · Alexio · trom.tf
 

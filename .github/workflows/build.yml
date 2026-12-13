@@ -52,20 +52,46 @@ jobs:
           gradle-version: '8.14.3'
       - name: Unit tests
         run: gradle --no-daemon testDebugUnitTest
-      - name: Build release APK
+      - name: Build release APK (signed only with the private key from secrets)
         env:
-          MINDSTORM_KEYSTORE_B64: ${{ secrets.MINDSTORM_KEYSTORE_B64 }}
-          MINDSTORM_STORE_PASS: ${{ secrets.MINDSTORM_STORE_PASS }}
-          MINDSTORM_KEY_PASS: ${{ secrets.MINDSTORM_KEY_PASS }}
-          MINDSTORM_KEY_ALIAS: ${{ secrets.MINDSTORM_KEY_ALIAS }}
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          IS_TAG: ${{ startsWith(github.ref, 'refs/tags/') }}
         run: |
-          if [ -n "$MINDSTORM_KEYSTORE_B64" ]; then
-            echo "$MINDSTORM_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/mindstorm.jks"
-            export MINDSTORM_KEYSTORE="$RUNNER_TEMP/mindstorm.jks"
+          if [ -n "$ANDROID_KEYSTORE_B64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            (umask 077; echo "$ANDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks")
+            export MINDSTORM_KEYSTORE="$RUNNER_TEMP/release.jks"
+            export MINDSTORM_STORE_PASS="$ANDROID_KEYSTORE_PASSWORD"
+            export MINDSTORM_KEY_ALIAS="$ANDROID_KEY_ALIAS"
+            export MINDSTORM_KEY_PASS="$ANDROID_KEY_PASSWORD"
+            echo "RELEASE_SIGNED=true" >> "$GITHUB_ENV"
+          elif [ "$IS_TAG" = "true" ]; then
+            echo "::error::Tagged release without signing secrets (ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD). Refusing to build."
+            exit 1
           else
-            unset MINDSTORM_STORE_PASS MINDSTORM_KEY_PASS MINDSTORM_KEY_ALIAS
+            echo "::warning::Signing secrets missing: building an INSECURE test APK signed with the debug key (not published)."
+            echo "RELEASE_SIGNED=false" >> "$GITHUB_ENV"
           fi
           gradle --no-daemon assembleRelease
+      - name: Print signing certificate (SHA-256)
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          for apk in app/build/outputs/apk/release/*.apk; do
+            out=$("$APKSIGNER" verify --print-certs "$apk")
+            echo "$out"
+            {
+              echo "### Signing certificate: $(basename "$apk")"
+              echo '```'
+              echo "$out" | grep -i "SHA-256"
+              echo '```'
+              [ "$RELEASE_SIGNED" = "true" ] || echo "**INSECURE TEST BUILD (debug key): do not distribute.**"
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
       - name: APK contents (native Whisper + Vosk libraries, 27 languages)
         run: |
           apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
@@ -83,7 +109,7 @@ jobs:
           name: mindstorm-apk
           path: app/build/outputs/apk/release/*.apk
       - name: Publish release (version from build.gradle.kts)
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && env.RELEASE_SIGNED == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

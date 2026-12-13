@@ -25,15 +25,24 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
-    // Semnare stabilă: actualizările se instalează peste versiunea veche doar dacă cheia rămâne aceeași.
-    // Cheia proprie: MINDSTORM_KEYSTORE (cale), MINDSTORM_STORE_PASS, MINDSTORM_KEY_PASS, MINDSTORM_KEY_ALIAS;
-    // altfel se folosește tools/mindstorm-public.jks (cheie publică, doar pentru sideload).
+    // Semnare release: DOAR din variabile de mediu (MINDSTORM_KEYSTORE, MINDSTORM_STORE_PASS, MINDSTORM_KEY_PASS, MINDSTORM_KEY_ALIAS).
+    // Fără ele, build-ul se semnează cu cheia debug Android și iese ca "mindstorm-test-INSECURE.apk":
+    // nu se instalează peste o versiune publicată și nu se distribuie. Nicio cheie nu este păstrată în repo.
+    val ksPath: String? = System.getenv("MINDSTORM_KEYSTORE")
+    val ksStorePass: String? = System.getenv("MINDSTORM_STORE_PASS")
+    val ksKeyPass: String? = System.getenv("MINDSTORM_KEY_PASS")
+    val ksAlias: String? = System.getenv("MINDSTORM_KEY_ALIAS")
+    val hasReleaseKey = !ksPath.isNullOrBlank() && file(ksPath).isFile &&
+        !ksStorePass.isNullOrEmpty() && !ksKeyPass.isNullOrEmpty() && !ksAlias.isNullOrBlank()
+
     signingConfigs {
-        create("mindstorm") {
-            storeFile = file(System.getenv("MINDSTORM_KEYSTORE") ?: "../tools/mindstorm-public.jks")
-            storePassword = System.getenv("MINDSTORM_STORE_PASS") ?: "mindstorm-public"
-            keyAlias = System.getenv("MINDSTORM_KEY_ALIAS") ?: "mindstorm"
-            keyPassword = System.getenv("MINDSTORM_KEY_PASS") ?: "mindstorm-public"
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(ksPath!!)
+                storePassword = ksStorePass
+                keyAlias = ksAlias
+                keyPassword = ksKeyPass
+            }
         }
     }
 
@@ -43,7 +52,18 @@ android {
         release {
             // JNA (folosit de Vosk) se strică ușor la minificare; păstrăm APK-ul nemicșorat în 0.1.
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("mindstorm")
+            signingConfig = if (hasReleaseKey) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
+        }
+    }
+
+    if (!hasReleaseKey) {
+        applicationVariants.all {
+            if (buildType.name == "release") {
+                outputs.all {
+                    (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
+                        "mindstorm-test-INSECURE.apk"
+                }
+            }
         }
     }
 
