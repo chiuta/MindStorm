@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eNCADHpwBFs+PF6Kl+QbFpQ91hQrmUkj6AAOrRSaEEU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1o73VJxA+d+F39dFxolsE7AlB2VqiS+CPHIApSeP7iM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MINDSTORM</title>
 <meta name="description" content="MINDSTORM — private meeting notes: record, transcribe, sort by importance, export to CartaColibri. Android and iPhone, 27 languages.">
@@ -16,6 +16,8 @@
 body{margin:0;font:17px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Armenian","Noto Sans Hebrew","Noto Sans Greek",sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 85% -8%,#4a2bb0aa,transparent 60%),radial-gradient(800px 600px at -10% 20%,#0e8c7655,transparent 60%),radial-gradient(700px 500px at 60% 110%,#b3235a44,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
 a{color:var(--p2)}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:#0d072299;border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
@@ -142,7 +144,7 @@ footer{padding:44px 0 64px;text-align:center;color:var(--mut);font-size:14px;bor
     <div class="phone"><div class="screen" dir="auto">
       <div class="rec"><i></i>REC 00:12:48</div>
       <div class="wave" id="wave"></div>
-      <div class="live" id="live"></div>
+      <div class="live" id="live" aria-hidden="true"></div>
       <div class="note" style="--c:#ff5c8a"><small><span data-k="imp_important"></span> · <span data-k="kind_decision"></span></small><span data-k="s_d1"></span></div>
       <div class="note" style="--c:#ffc107"><small><span data-k="imp_principle"></span> · <span data-k="kind_risk"></span></small><span data-k="s_d2"></span></div>
       <div class="note" style="--c:#1de9b6"><small data-k="imp_trial"></small><span data-k="s_d3"></span></div>
@@ -156,7 +158,7 @@ footer{padding:44px 0 64px;text-align:center;color:var(--mut);font-size:14px;bor
   <div class="shots">
     <figure style="margin:0"><div class="phone"><div class="screen" dir="auto">
       <div class="rec"><i></i>REC 00:12:48</div><div class="wave" id="wave2"></div>
-      <div class="live" id="live2"></div>
+      <div class="live" id="live2" aria-hidden="true"></div>
       <div class="chips"><b>Ana</b><b class="on">Bogdan</b><b>Cezar</b></div>
       <div class="note" style="--c:#ffc107"><small data-k="imp_principle"></small><span data-k="s_d2"></span></div>
     </div></div><figcaption class="cap" data-k="s_shot1"></figcaption></figure>
@@ -185,8 +187,9 @@ footer{padding:44px 0 64px;text-align:center;color:var(--mut);font-size:14px;bor
   <h2 data-k="g_title"></h2>
   <p class="gi" data-k="g_intro"></p>
   <div class="vid"><video id="vid" controls preload="none" playsinline></video></div>
-  <div class="tabs"><button id="tAnd" class="on">Android</button><button id="tIos">iPhone</button><a class="btn sec sm" id="gLink" href="#" data-k="g_title"></a></div>
-  <div class="gal" id="gal"></div>
+  <div class="tabs"><button id="tAnd" class="on" aria-pressed="true">Android</button><button id="tIos" aria-pressed="false">iPhone</button><a class="btn sec sm" id="gLink" href="#" data-k="g_title"></a></div>
+  <div class="gal" id="gal" role="region" aria-label="Screenshots" tabindex="0"></div>
+  <div class="sr" id="status" role="status" aria-live="polite"></div>
 </section>
 
 <section class="rv" id="feat">
@@ -256,13 +259,13 @@ function gallery(t){const g=document.getElementById('gal');g.textContent='';
   document.getElementById('gLink').href=A+'guide/'+cur+'.html'}
 document.getElementById('tAnd').onclick=()=>{plat='android';tabs();set(cur)};
 document.getElementById('tIos').onclick=()=>{plat='ios';tabs();set(cur)};
-function tabs(){document.getElementById('tAnd').classList.toggle('on',plat=='android');document.getElementById('tIos').classList.toggle('on',plat=='ios')}
+function tabs(){document.getElementById('tAnd').classList.toggle('on',plat=='android');document.getElementById('tIos').classList.toggle('on',plat=='ios');for(const [i,p] of [['tAnd','android'],['tIos','ios']])document.getElementById(i).setAttribute('aria-pressed',plat==p)}
 let timer;
 function typeLive(t){clearTimeout(timer);const words=(t.s_d1+' '+t.s_d3).split(' ');const els=['live','live2'].map(i=>document.getElementById(i));let i=0;
   (function step(){const s=words.slice(0,i).join(' ');els.forEach(e=>{e.textContent='';e.append(s);});i=i>=words.length?0:i+1;timer=setTimeout(step,i==1?1600:330)})()}
 function set(c,push){const t=Object.assign({},I18N.en,I18N[c]);document.documentElement.lang=c;document.documentElement.dir=RTL.has(c)?'rtl':'ltr';
   document.querySelectorAll('[data-k]').forEach(e=>{const v=t[e.dataset.k];if(v!==undefined)e.textContent=v});
-  document.title=t.s_title;sel.value=c;chips.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+  document.title=t.s_title;sel.value=c;chips.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.c===c);b.setAttribute('aria-pressed',b.dataset.c===c)});document.getElementById('status').textContent=(plat=='ios'?'iPhone · ':'Android · ')+sel.options[sel.selectedIndex].textContent;
   cur=c;gallery(t);typeLive(t);if(push)history.replaceState(null,'','#'+c)}
 sel.onchange=()=>set(sel.value,true);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});

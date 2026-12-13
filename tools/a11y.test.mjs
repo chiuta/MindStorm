@@ -1,0 +1,11 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///home/claude/audit/repos/MindStorm/index.html');
+await p.click('#tIos');
+const a=await p.getAttribute('#tIos','aria-pressed'), st=await p.textContent('#status');
+await p.selectOption('#lang','de');const st2=await p.textContent('#status');
+await p.focus('#tAnd');const ol=await p.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle);
+await p.keyboard.press('Tab');
+console.log(a,st,'|',st2,ol,errs);
+if(a!=='true'||!st.includes('iPhone')||!st2.includes('Deutsch')&&!st2.includes('German')||errs.length)process.exit(1);
+await b.close();

@@ -1,4 +1,7 @@
 # Changelog
+## Unreleased
+- Presentation page accessibility: visible focus rings on links/buttons/select, aria-pressed on platform tabs and language chips, polite status announcement when language/platform changes, decorative typing demo hidden from screen readers (tools/a11y.test.mjs).
+
 
 ## 0.2.0
 - Audio is now kept on the phone by default (Settings: 7 days / delete after transcription); playback speed 0.75× / 1× / 1.5× on the ▶ button; iOS app; direct download links; presentation page with section links.
