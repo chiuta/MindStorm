@@ -58,6 +58,24 @@ Sprachmodelle zum Herunterladen, Audio behalten oder löschen, der zweite Durchg
 
 <img src="docs/shots/android/de-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-settings2.webp" width="240" alt="iPhone">
 
+## 10. Tresor
+
+Der Tresor: einfache Markdown-Notizen. Suchen Sie mit Operatoren (tag:#x, path:, "phrase", -word, OR), öffnen Sie die heutige Notiz oder senden Sie eine beliebige Besprechung hierher.
+
+<img src="docs/shots/android/de-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-vault.webp" width="240" alt="iPhone">
+
+## 11. Vorschau
+
+Vorschau mit [[links]], eingebetteten Abschnitten, Aufgaben und Hinweisboxen. Der Tab Links zeigt Backlinks, unverlinkte Erwähnungen und fehlende Notizen.
+
+<img src="docs/shots/android/de-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Graph
+
+Der Graph Ihrer Notizen: Tippen Sie auf einen Knoten, um ihn zu öffnen. Jede Notiz hat außerdem ihren eigenen lokalen Graphen.
+
+<img src="docs/shots/android/de-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Sprachbefehle
 
 Beginne mit dem Befehlswort und einem Etikett, z. B. «%1$s …». Allein gesprochen, markiert es die vorherige Notiz.

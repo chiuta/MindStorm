@@ -58,6 +58,24 @@ Modelli vocali da scaricare, conservazione o eliminazione dell'audio, seconda pa
 
 <img src="docs/shots/android/it-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/it-settings2.webp" width="240" alt="iPhone">
 
+## 10. Archivio
+
+L'archivio: semplici note Markdown. Cerca con gli operatori (tag:#x, path:, "phrase", -word, OR), apri la nota di oggi o invia qui qualsiasi riunione.
+
+<img src="docs/shots/android/it-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/it-vault.webp" width="240" alt="iPhone">
+
+## 11. Anteprima
+
+Anteprima con [[links]], sezioni incorporate, attività e riquadri evidenziati. La scheda Collegamenti mostra i collegamenti in entrata, le menzioni non collegate e le note mancanti.
+
+<img src="docs/shots/android/it-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/it-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Grafo
+
+Il grafo delle tue note: tocca un nodo per aprirlo. Ogni nota ha anche il proprio grafo locale.
+
+<img src="docs/shots/android/it-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/it-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Comandi vocali
 
 Inizia con la parola di comando e un'etichetta, ad es. «%1$s …». Detta da sola, segna la nota precedente.

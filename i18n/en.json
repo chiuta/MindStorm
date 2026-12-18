@@ -133,8 +133,8 @@
   "model_approx": "No model exists for this language; the closest one is used instead: %1$s.",
   "set_refine": "Maximum quality after recording",
   "set_refine_hint": "When you stop, the whole recording is transcribed again with the best installed Whisper model (slower, more accurate) and the live text is corrected. The audio is kept until it finishes.",
-  "s_f7t": "Near-live in 27 languages",
-  "s_f7d": "Vosk shows words as you speak; Whisper writes each sentence a moment after the pause. Both run on the phone.",
+  "s_f7t": "Vault: linked notes",
+  "s_f7d": "A local Markdown notebook beside your meetings: [[links]], backlinks, tags, search, queries, graph, flashcards. Send any meeting to it.",
   "s_f8t": "Maximum-quality second pass",
   "s_f8d": "After the meeting, the best Whisper model transcribes it again and corrects the live text; your marks and edits are kept.",
   "s_h_plat": "Android and iPhone",
@@ -202,5 +202,10 @@
   "v_board": "Board",
   "v_canvas": "Canvas",
   "v_hint": "Notes are plain .md files: [[links]], #tags, properties, - [ ] tasks.",
-  "v_mode_clean": "Vault mode is clean-room: written from the public descriptions of Markdown and JSON Canvas, with no code from any other app."
+  "v_mode_clean": "Vault mode is clean-room: written from the public descriptions of Markdown and JSON Canvas, with no code from any other app.",
+  "g_c_vault": "The vault: plain Markdown notes. Search with operators (tag:#x, path:, \"phrase\", -word, OR), open today's note, or send any meeting here.",
+  "g_c_vaultnote": "Preview with [[links]], embedded sections, tasks and callouts. The Links tab shows backlinks, mentions without a link and missing notes.",
+  "g_c_vaultgraph": "The graph of your notes: tap a node to open it. Every note also has its own local graph.",
+  "s_f9t": "Near-live in 27 languages",
+  "s_f9d": "Vosk shows words as you speak; Whisper writes each sentence a moment after the pause. Both run on the phone."
 }

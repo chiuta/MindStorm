@@ -58,6 +58,24 @@
 
 <img src="docs/shots/android/yi-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-settings2.webp" width="240" alt="iPhone">
 
+## 10. טרעזאָר
+
+דער טרעזאָר: פּשוטע Markdown־נאָטיצן. זוכט מיט אָפּעראַטאָרן ‎(tag:#x, path:, "phrase", -word, OR)‎, עפֿנט די הײַנטיקע נאָטיץ אָדער שיקט אַהער יעדע זיצונג.
+
+<img src="docs/shots/android/yi-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-vault.webp" width="240" alt="iPhone">
+
+## 11. פֿאָרויסבליק
+
+פֿאָרויסבליק מיט ‎[[links]]‎, איינגעבעטע אָפּטיילן, אויפֿגאַבעס און אויסגעהויבענע קעסטלעך. דער טאַב לינקס ווײַזט צוריק־לינקס, דערמאָנונגען אָן לינק און פֿעלנדיקע נאָטיצן.
+
+<img src="docs/shots/android/yi-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. גראַף
+
+דער גראַף פֿון אײַערע נאָטיצן: רירט אָן אַ קנופּ כּדי עס צו עפֿענען. יעדע נאָטיץ האָט אויך איר אייגענעם לאָקאַלן גראַף.
+
+<img src="docs/shots/android/yi-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-vaultgraph.webp" width="240" alt="iPhone">
+
 ## שטים־באַפֿעלן
 
 הײבט אָן מיטן באַפֿעל־וואָרט און אַ טאַג, למשל „%1$s …“. אַליין געזאָגט, צייכנט עס אָפּ די פֿריִערדיקע נאָטיץ.

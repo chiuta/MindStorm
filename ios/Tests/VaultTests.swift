@@ -203,4 +203,35 @@ final class VaultTests: XCTestCase {
         for bad in ["../x.md", "/etc/x.md", "a/../../x.md"] { XCTAssertFalse(VaultStore.save(dir, bad, "x"), bad) }
         try? FileManager.default.removeItem(at: dir)
     }
+
+    func testLineOpsIndentMoveTodo() {
+        let txt = "- one\n  - child\n- two\n- three"
+        XCTAssertEqual(LineOps.indent(txt, 2).0, "- one\n  - child\n  - two\n- three")
+        XCTAssertEqual(LineOps.indent(txt, 0).0, txt)
+        XCTAssertEqual(LineOps.outdent(txt, 1).0, "- one\n- child\n- two\n- three")
+        let up = LineOps.move(txt, 2, -1)
+        XCTAssertEqual(up.0, "- two\n- one\n  - child\n- three")
+        XCTAssertEqual(up.1, 0)
+        let down = LineOps.move(txt, 0, 1)
+        XCTAssertEqual(down.0, "- two\n- one\n  - child\n- three")
+        XCTAssertEqual(down.1, 1)
+        XCTAssertEqual(LineOps.move(txt, 3, 1).0, txt)
+        XCTAssertEqual(LineOps.cycleTodo("- one", 0).0, "- TODO one")
+        XCTAssertEqual(LineOps.cycleTodo("- TODO one", 0).0, "- DOING one")
+        XCTAssertEqual(LineOps.cycleTodo("- DOING one", 0).0, "- DONE one")
+        XCTAssertEqual(LineOps.cycleTodo("- DONE one", 0).0, "- one")
+        XCTAssertEqual(LineOps.lineAt("a\nb\nc", 4), 2)
+        XCTAssertEqual(LineOps.offsetOf("a\nb\nc", 2), 4)
+    }
+
+    func testKanbanRewriteKeepsHeader() {
+        let txt = "---\nkanban-plugin: board\n---\n\n# My board\n\n## Todo\n- a\n## Done\n- b\n"
+        XCTAssertTrue(Kanban.isBoard(txt))
+        let cols = Kanban.move(Kanban.parse(txt), from: 0, card: 0, to: 1, at: 0)
+        let out = Kanban.rewrite(txt, cols)
+        XCTAssertTrue(out.hasPrefix("---\nkanban-plugin: board\n---\n\n# My board"))
+        XCTAssertEqual(Kanban.parse(out), cols)
+        XCTAssertTrue(Kanban.isBoard(Kanban.template))
+        XCTAssertEqual(Kanban.parse(Kanban.template).map { $0.name }, ["To do", "Doing", "Done"])
+    }
 }

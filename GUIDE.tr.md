@@ -58,6 +58,24 @@ Ayarlar: arayüz dili, tanıma dili ve motoru, sesli komutlar, otomatik etiketle
 
 <img src="docs/shots/android/tr-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/tr-settings2.webp" width="240" alt="iPhone">
 
+## 10. Kasa
+
+Kasa: düz Markdown notları. Operatörlerle arayın (tag:#x, path:, "phrase", -word, OR), bugünün notunu açın veya buraya herhangi bir toplantı gönderin.
+
+<img src="docs/shots/android/tr-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/tr-vault.webp" width="240" alt="iPhone">
+
+## 11. Önizleme
+
+[[links]], gömülü bölümler, görevler ve vurgulu kutularla önizleme. Bağlantılar sekmesi geri bağlantıları, bağlantısız anmaları ve eksik notları gösterir.
+
+<img src="docs/shots/android/tr-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/tr-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Grafik
+
+Notlarınızın grafiği: açmak için bir düğüme dokunun. Her notun ayrıca kendi yerel grafiği vardır.
+
+<img src="docs/shots/android/tr-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/tr-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Sesli komutlar
 
 Komut sözcüğüyle ve bir etiketle başlayın, örn. «%1$s …». Tek başına söylenirse önceki notu işaretler.

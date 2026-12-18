@@ -19,6 +19,12 @@ final class VaultRepo: ObservableObject {
 
     func save(_ path: String, _ text: String) { VaultStore.save(dir, path, text); vault.put(path, text); rev += 1 }
 
+    /// Scrie un fișier care nu e notă Markdown (de ex. .canvas), fără să-l pună în index.
+    func saveRaw(_ path: String, _ text: String) { VaultStore.save(dir, path, text) }
+
+    /// Doar pentru modul demo: golește vault-ul.
+    func clear() { for p in vault.paths { VaultStore.delete(dir, p); vault.remove(p) }; rev += 1 }
+
     func delete(_ path: String) { VaultStore.delete(dir, path); vault.remove(path); rev += 1 }
 
     @discardableResult
@@ -52,12 +58,15 @@ final class VaultRepo: ObservableObject {
         rev += 1
     }
 
-    /// Arhivă .html (un fișier pe notă) într-un dosar temporar, pentru partajare.
-    func publishFolder() -> URL? {
-        let out = FileManager.default.temporaryDirectory.appendingPathComponent("vault-web", isDirectory: true)
-        try? FileManager.default.removeItem(at: out)
-        try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
-        for (n, h) in VHtml.site(vault) { try? h.write(to: out.appendingPathComponent(n), atomically: true, encoding: .utf8) }
-        return out
+    private func tempZip(_ name: String, _ files: [(String, Data)]) -> ShareFile {
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        try? Zip.build(files).write(to: u, options: .atomic)
+        return ShareFile(url: u)
     }
+
+    /// Tot vault-ul ca .zip (pentru partajare sau copie de siguranță).
+    func vaultZip() -> ShareFile { tempZip("vault.zip", vault.paths.map { ($0, Data((vault.text($0) ?? "").utf8)) }) }
+
+    /// Site static (o pagină .html pe notă + index), ca .zip.
+    func siteZip() -> ShareFile { tempZip("vault-web.zip", VHtml.site(vault).sorted { $0.key < $1.key }.map { ($0.key, Data($0.value.utf8)) }) }
 }

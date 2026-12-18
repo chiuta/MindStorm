@@ -1,15 +1,19 @@
 import SwiftUI
+import UIKit
 
 private enum VTab: String, CaseIterable { case notes, tasks, tags, graph, cards, query }
 
 struct VaultView: View {
     @EnvironmentObject var t: I18n
     @ObservedObject private var repo = VaultRepo.shared
-    @State private var tab: VTab = Demo.shot == "vault" ? .notes : .notes
+    @State private var tab: VTab = Demo.shot == "vaultgraph" ? .graph : .notes
     @State private var query = ""
-    @State private var open: String? = nil
+    @State private var open: String? = Demo.shot == "vaultnote" ? "Launch.md" : nil
     @State private var creating = false
+    @State private var creatingBoard = false
+    @State private var pendingTemplate: String? = nil
     @State private var newTitle = ""
+    @State private var shareItem: ShareFile? = nil
 
     private var v: Vault { repo.vault }
 
@@ -28,28 +32,50 @@ struct VaultView: View {
         }
         .navigationTitle(t.t("v_vault"))
         .navigationDestination(item: $open) { NoteView(path: $0) }
+        .sheet(item: $shareItem) { ShareSheet(url: $0.url) }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button(t.t("v_daily")) { open = repo.daily() }
-                    Button(t.t("v_new")) { creating = true }
+                    Button(t.t("v_new")) { pendingTemplate = nil; creating = true }
+                    let templates = v.paths.filter { $0.hasPrefix("Templates/") }
+                    if !templates.isEmpty {
+                        Menu(t.t("v_new") + " ▸") {
+                            ForEach(templates, id: \.self) { p in Button(Md.baseName(p)) { pendingTemplate = p; creating = true } }
+                        }
+                    }
+                    Button(t.t("v_board")) { creatingBoard = true }
                     Button(t.t("v_create_missing")) { repo.createMissing() }
-                    if let url = repo.publishFolder() { ShareLink(t.t("v_publish"), item: url) }
+                    Button(t.t("v_export")) { shareItem = repo.vaultZip() }
+                    Button(t.t("v_publish")) { shareItem = repo.siteZip() }
                 } label: { Image(systemName: "ellipsis.circle") }
             }
         }
         .alert(t.t("v_new"), isPresented: $creating) {
             TextField(t.t("v_title"), text: $newTitle)
             Button(t.t("cancel"), role: .cancel) { newTitle = "" }
-            Button(t.t("start")) {
-                let clean = RX(#"[\\:*?"<>|#^\[\]]"#).replace(newTitle) { _ in " " }.trimmed
-                newTitle = ""
-                if clean.isEmpty { return }
-                let p = clean.hasSuffix(".md") ? clean : clean + ".md"
-                if repo.vault.text(p) == nil { repo.save(p, "# \(Md.baseName(p))\n\n") }
-                open = p
-            }
+            Button(t.t("start")) { create(board: false) }
         }
+        .alert(t.t("v_board"), isPresented: $creatingBoard) {
+            TextField(t.t("v_title"), text: $newTitle)
+            Button(t.t("cancel"), role: .cancel) { newTitle = "" }
+            Button(t.t("start")) { create(board: true) }
+        }
+    }
+
+    private func create(board: Bool) {
+        let clean = RX(#"[\\:*?"<>|#^\[\]]"#).replace(newTitle) { _ in " " }.trimmed
+        newTitle = ""
+        if clean.isEmpty { return }
+        let p = clean.hasSuffix(".md") ? clean : clean + ".md"
+        if repo.vault.text(p) == nil {
+            var body = "# \(Md.baseName(p))\n\n"
+            if board { body = Kanban.template }
+            else if let tp = pendingTemplate { body = repo.vault.applyTemplate(repo.vault.text(tp) ?? "", title: Md.baseName(p), date: repo.today()) }
+            repo.save(p, body)
+        }
+        pendingTemplate = nil
+        open = p
     }
 
     @ViewBuilder private var content: some View {
@@ -205,7 +231,8 @@ struct NoteView: View {
     @EnvironmentObject var t: I18n
     @ObservedObject private var repo = VaultRepo.shared
     @State private var text = ""
-    @State private var mode = 0
+    @State private var cursor = 0
+    @State private var mode = Demo.shot == "vaultnote" ? 1 : 0
     @State private var open: String? = nil
     @State private var renaming = false
     @State private var newName = ""
@@ -217,10 +244,24 @@ struct NoteView: View {
     var body: some View {
         VStack(spacing: 0) {
             Picker("", selection: $mode) {
-                Text(t.t("v_edit")).tag(0); Text(t.t("v_preview")).tag(1); Text(t.t("v_links")).tag(2); Text(t.t("v_graph")).tag(3)
+                Text(t.t("v_edit")).tag(0); Text(t.t("v_preview")).tag(1)
+                if Kanban.isBoard(text) { Text(t.t("v_board")).tag(4) }
+                Text(t.t("v_links")).tag(2); Text(t.t("v_graph")).tag(3)
             }.pickerStyle(.segmented).padding(8)
             switch mode {
-            case 0: TextEditor(text: $text).font(.body.monospaced()).padding(.horizontal, 6)
+            case 0:
+                VStack(spacing: 0) {
+                    HStack {
+                        Button("⇥") { edit { LineOps.indent($0, $1) } }
+                        Button("⇤") { edit { LineOps.outdent($0, $1) } }
+                        Button("↑") { edit { LineOps.move($0, $1, -1) } }
+                        Button("↓") { edit { LineOps.move($0, $1, 1) } }
+                        Button("☑") { edit { LineOps.cycleTodo($0, $1) } }
+                        Spacer()
+                    }.buttonStyle(.bordered).padding(.horizontal, 8)
+                    CodeEditor(text: $text, cursor: $cursor).padding(.horizontal, 6)
+                }
+            case 4: BoardView(text: text) { nt in text = nt; repo.save(path, nt) }
             case 1: preview
             case 2: links
             default: GraphCanvas(graph: v.localGraph(path, depth: 2), center: path) { open = $0 }.padding(8)
@@ -256,6 +297,13 @@ struct NoteView: View {
         }
     }
 
+    private func edit(_ op: (String, Int) -> (String, Int)) {
+        let (nt, nl) = op(text, LineOps.lineAt(text, cursor))
+        text = nt
+        let ls = nt.lines
+        cursor = LineOps.offsetOf(nt, nl) + (nl < ls.count ? ls[nl].count : 0)
+    }
+
     private var preview: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 6) {
@@ -282,6 +330,7 @@ struct NoteView: View {
         let missing = Array(Set(v.outgoing(path).filter { v.resolve($0.target, from: path) == nil }.map { $0.target })).sorted()
         return List {
             Text(t.t("v_words", v.words(path))).font(.caption).foregroundStyle(.secondary)
+            Button(t.t("v_canvas")) { repo.saveRaw(Md.baseName(path) + ".canvas", CanvasIo.write(CanvasIo.fromGraph(v.localGraph(path, depth: 2), center: path))) }
             section(t.t("v_backlinks"), back)
             section(t.t("v_outgoing"), out)
             section(t.t("v_unlinked"), v.unlinkedMentions(path))
@@ -291,5 +340,103 @@ struct NoteView: View {
 
     @ViewBuilder private func section(_ title: String, _ items: [String]) -> some View {
         if !items.isEmpty { Section(title) { ForEach(items, id: \.self) { p in Button(Md.baseName(p)) { open = p } } } }
+    }
+}
+
+/// Editor de text cu acces la poziția cursorului (TextEditor din iOS 17 nu o expune).
+struct CodeEditor: UIViewRepresentable {
+    @Binding var text: String
+    /// Poziția cursorului în caractere (nu în unități UTF-16).
+    @Binding var cursor: Int
+
+    func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+    func makeUIView(context: Context) -> UITextView {
+        let v = UITextView()
+        v.delegate = context.coordinator
+        v.font = UIFont.monospacedSystemFont(ofSize: 15, weight: .regular)
+        v.backgroundColor = .clear
+        v.text = text
+        return v
+    }
+
+    func updateUIView(_ v: UITextView, context: Context) {
+        context.coordinator.parent = self
+        if v.text != text { v.text = text }
+        let want = CodeEditor.utf16(text, cursor)
+        if v.selectedRange.location != want || v.selectedRange.length != 0 { v.selectedRange = NSRange(location: want, length: 0) }
+    }
+
+    /// Poziție UTF-16 (UITextView) -> număr de caractere (Swift).
+    static func chars(_ s: String, _ utf16: Int) -> Int {
+        let ns = s as NSString
+        return ns.substring(to: min(max(utf16, 0), ns.length)).count
+    }
+
+    /// Număr de caractere (Swift) -> poziție UTF-16 (UITextView).
+    static func utf16(_ s: String, _ chars: Int) -> Int {
+        String(s.prefix(max(chars, 0))).utf16.count
+    }
+
+    final class Coordinator: NSObject, UITextViewDelegate {
+        var parent: CodeEditor
+        init(_ p: CodeEditor) { parent = p }
+        func textViewDidChange(_ tv: UITextView) { parent.text = tv.text }
+        func textViewDidChangeSelection(_ tv: UITextView) {
+            let n = CodeEditor.chars(tv.text, tv.selectedRange.location)
+            if parent.cursor != n { DispatchQueue.main.async { self.parent.cursor = n } }
+        }
+    }
+}
+
+/// Tablă Kanban: coloane `## Nume` cu carduri `- [ ] text`; mutarea unui card rescrie nota.
+struct BoardView: View {
+    @EnvironmentObject var t: I18n
+    let text: String
+    let onChange: (String) -> Void
+    @State private var adding: [Int: String] = [:]
+
+    var body: some View {
+        let cols = Kanban.parse(text)
+        ScrollView(.horizontal) {
+            HStack(alignment: .top, spacing: 10) {
+                ForEach(Array(cols.enumerated()), id: \.offset) { ci, c in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("\(c.name) (\(c.cards.count))").font(.subheadline.bold())
+                        ForEach(Array(c.cards.enumerated()), id: \.offset) { i, card in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(card)
+                                HStack {
+                                    if ci > 0 { Button("←") { onChange(Kanban.rewrite(text, Kanban.move(cols, from: ci, card: i, to: ci - 1))) } }
+                                    if ci < cols.count - 1 { Button("→") { onChange(Kanban.rewrite(text, Kanban.move(cols, from: ci, card: i, to: ci + 1))) } }
+                                    Button("✕") { onChange(Kanban.rewrite(text, remove(cols, ci, i))) }
+                                }.buttonStyle(.borderless)
+                            }
+                            .padding(8).frame(maxWidth: .infinity, alignment: .leading)
+                            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 8))
+                        }
+                        HStack {
+                            TextField("+", text: Binding(get: { adding[ci] ?? "" }, set: { adding[ci] = $0 })).textFieldStyle(.roundedBorder)
+                            Button(t.t("add")) {
+                                let a = (adding[ci] ?? "").trimmed
+                                if a.isEmpty { return }
+                                adding[ci] = nil
+                                onChange(Kanban.rewrite(text, cols.enumerated().map { (k, x) in k == ci ? Column(name: x.name, cards: x.cards + [a]) : x }))
+                            }
+                        }
+                    }
+                    .frame(width: 230).padding(10)
+                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                }
+            }.padding()
+        }
+    }
+
+    private func remove(_ cols: [Column], _ ci: Int, _ i: Int) -> [Column] {
+        cols.enumerated().map { (k, x) in
+            var c = x
+            if k == ci { c.cards.remove(at: i) }
+            return c
+        }
     }
 }

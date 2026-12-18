@@ -5,7 +5,7 @@ struct HomeView: View {
     @EnvironmentObject var repo: Repo
     @State private var creating = Demo.shot == "new"
     @State private var showSettings = Demo.opensSettings
-    @State private var showVault = false
+    @State private var showVault = Demo.opensVault
     @State private var title = ""
     @State private var place = ""
     @State private var names = ""

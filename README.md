@@ -20,6 +20,7 @@ MINDSTORM is a private Android/iOS app for meetings between partners: it records
 - **Who said what** — Add the participants and tap who is speaking; view the notes by speaker, by importance or by type.
 - **Straight into CartaColibri** — A Markdown report with tags, plus the import file CartaColibri reads: your meetings become searchable, citable documents.
 - **Private and open** — No account, no cloud, no ads, no tracking. Apache-2.0 licence, written from scratch.
+- **Vault: linked notes** — A local Markdown notebook beside your meetings: [[links]], backlinks, tags, search, queries, graph, flashcards. Send any meeting to it.
 
 ## How it works
 

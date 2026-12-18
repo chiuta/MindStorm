@@ -20,6 +20,7 @@ MINDSTORM — şerikler arasındaki toplaşuvlar içün hususiy Android/iOS prog
 - **Kim ne dedi** — Iştirakçilerni ekleñiz ve laf etkenge tokunıñız; notlarnı laf etkenge, ehemiyetke yaki cinske köre kördiñiz.
 - **Doğrudan CartaColibri-ge** — Etiketli Markdown raportı ve CartaColibri oqığan import dosyası: toplaşuvlarıñız qıdırıla ve añılıp olacaq vesiqalarğa çevrile.
 - **Hususiy ve açıq** — Hesapsız, bulutsız, reklamasız, közetüvsiz. Apache-2.0 lisenziyası, sıfırdan yazılğan.
+- **Kasa: bağlı notlar** — Toplaşuvlarıñız yanında mahalliy Markdown defteri: [[links]], keri bağlantılar, etiketler, qıdıruv, soravlar, graf, kartlar. İstegen toplaşuvnı oña yiberiñiz.
 
 ## Nasıl çalışa
 

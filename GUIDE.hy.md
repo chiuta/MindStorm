@@ -58,6 +58,24 @@
 
 <img src="docs/shots/android/hy-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/hy-settings2.webp" width="240" alt="iPhone">
 
+## 10. Պահոց
+
+Պահոցը՝ պարզ Markdown նոթեր։ Որոնեք օպերատորներով (tag:#x, path:, "phrase", -word, OR), բացեք այսօրվա նոթը կամ ուղարկեք այստեղ ցանկացած հանդիպում։
+
+<img src="docs/shots/android/hy-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/hy-vault.webp" width="240" alt="iPhone">
+
+## 11. Նախադիտում
+
+Նախադիտում [[links]], ներկառուցված բաժիններով, առաջադրանքներով և ընդգծված բլոկներով։ «Հղումներ» ներդիրը ցույց է տալիս հետադարձ հղումները, չկապակցված հիշատակումները և բացակայող նոթերը։
+
+<img src="docs/shots/android/hy-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/hy-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Գրաֆ
+
+Ձեր նոթերի գրաֆը։ Հպեք հանգույցին՝ այն բացելու համար։ Յուրաքանչյուր նոթ ունի նաև իր տեղային գրաֆը։
+
+<img src="docs/shots/android/hy-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/hy-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Ձայնային հրամաններ
 
 Սկսեք հրամանի բառով և պիտակով, օրինակ՝ «%1$s …»։ Առանձին ասվելիս նշում է նախորդ նոթը։

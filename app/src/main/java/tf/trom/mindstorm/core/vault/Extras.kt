@@ -98,6 +98,19 @@ object Kanban {
     fun write(cols: List<Column>, title: String = "Board"): String =
         "---\nkanban-plugin: board\n---\n\n# $title\n\n" + cols.joinToString("\n") { c -> "## ${c.name}\n\n" + c.cards.joinToString("") { "- [ ] $it\n" } }
 
+    /** Pune coloanele înapoi în text: păstrează proprietățile și tot ce e înainte de prima secțiune `## `. */
+    fun rewrite(text: String, cols: List<Column>): String {
+        val lines = text.split("\n")
+        val start = Md.frontmatter(text).second
+        val idx = (start until lines.size).firstOrNull { lines[it].trim().startsWith("## ") } ?: lines.size
+        val head = lines.subList(0, idx).joinToString("\n").trimEnd()
+        return head + "\n\n" + cols.joinToString("\n") { c -> "## ${c.name}\n\n" + c.cards.joinToString("") { "- [ ] $it\n" } }
+    }
+
+    fun isBoard(text: String): Boolean = Md.frontmatter(text).first.containsKey("kanban-plugin")
+
+    const val TEMPLATE = "---\nkanban-plugin: board\n---\n\n## To do\n\n## Doing\n\n## Done\n"
+
     fun move(cols: List<Column>, from: Int, card: Int, to: Int, at: Int = Int.MAX_VALUE): List<Column> {
         if (from !in cols.indices || to !in cols.indices || card !in cols[from].cards.indices) return cols
         val item = cols[from].cards[card]
@@ -161,6 +174,75 @@ object Outline {
     fun resolveRef(v: Vault, id: String): String? = v.paths.firstNotNullOfOrNull { p -> parse(v.text(p) ?: "").firstOrNull { it.id == id }?.text }
 
     fun cycle(marker: String?): String? = when (marker) { null -> "TODO"; "TODO" -> "DOING"; "DOING" -> "DONE"; else -> null }
+}
+
+/** Operații pe liniile unui text cu liste (pentru butoanele editorului): fiecare întoarce (text nou, linia nouă). */
+object LineOps {
+    private fun depth(l: String): Int { var d = 0; for (c in l) { if (c == ' ') d++ else if (c == '\t') d += 2 else break }; return d }
+
+    private fun end(lines: List<String>, i: Int): Int {
+        var e = i + 1
+        while (e < lines.size && lines[e].isNotBlank() && depth(lines[e]) > depth(lines[i])) e++
+        return e
+    }
+
+    private fun out(lines: List<String>, line: Int) = lines.joinToString("\n") to line
+
+    fun indent(text: String, line: Int): Pair<String, Int> {
+        val l = text.split("\n")
+        if (line <= 0 || line >= l.size || l[line].isBlank() || l[line - 1].isBlank()) return text to line
+        val e = end(l, line)
+        return out(l.mapIndexed { j, x -> if (j in line until e) "  $x" else x }, line)
+    }
+
+    fun outdent(text: String, line: Int): Pair<String, Int> {
+        val l = text.split("\n")
+        if (line !in l.indices || depth(l[line]) == 0) return text to line
+        val e = end(l, line)
+        return out(l.mapIndexed { j, x -> if (j in line until e) x.removePrefix("  ").let { y -> if (y.length == x.length && x.startsWith("\t")) x.substring(1) else y } else x }, line)
+    }
+
+    fun move(text: String, line: Int, dir: Int): Pair<String, Int> {
+        val l = text.split("\n")
+        if (line !in l.indices || l[line].isBlank()) return text to line
+        val e = end(l, line)
+        val me = l.subList(line, e)
+        if (dir < 0) {
+            var p = line - 1
+            while (p >= 0 && l[p].isNotBlank() && depth(l[p]) > depth(l[line])) p--
+            if (p < 0 || l[p].isBlank() || depth(l[p]) < depth(l[line])) return text to line
+            return out(l.subList(0, p) + me + l.subList(p, line) + l.subList(e, l.size), p)
+        }
+        if (e >= l.size || l[e].isBlank() || depth(l[e]) < depth(l[line])) return text to line
+        val ne = end(l, e)
+        return out(l.subList(0, line) + l.subList(e, ne) + me + l.subList(ne, l.size), line + (ne - e))
+    }
+
+    /** Bifează ciclic: nimic -> TODO -> DOING -> DONE -> nimic, pe o linie de listă. */
+    fun cycleTodo(text: String, line: Int): Pair<String, Int> {
+        val l = text.split("\n").toMutableList()
+        if (line !in l.indices) return text to line
+        val m = Regex("""^(\s*(?:[-*+]\s+)?)(TODO|DOING|DONE) (.*)$""").matchEntire(l[line])
+        l[line] = if (m != null) {
+            val next = Outline.cycle(m.groupValues[2])
+            m.groupValues[1] + (if (next != null) "$next " else "") + m.groupValues[3]
+        } else {
+            val b = Regex("""^(\s*[-*+]\s+)(.*)$""").matchEntire(l[line])
+            if (b != null) b.groupValues[1] + "TODO " + b.groupValues[2] else "- TODO " + l[line].trimStart()
+        }
+        return out(l, line)
+    }
+
+    /** Numărul liniei (de la 0) în care se află cursorul. */
+    fun lineAt(text: String, cursor: Int): Int = text.substring(0, cursor.coerceIn(0, text.length)).count { it == '\n' }
+
+    /** Poziția de început a liniei [line]. */
+    fun offsetOf(text: String, line: Int): Int {
+        var off = 0
+        val l = text.split("\n")
+        for (j in 0 until line.coerceIn(0, l.size)) off += l[j].length + 1
+        return off.coerceAtMost(text.length)
+    }
 }
 
 // ---- Flashcards cu repetare spațiată (SM-2) ---------------------------------------------------

@@ -6,6 +6,7 @@ import android.content.pm.ApplicationInfo
 import tf.trom.mindstorm.core.Importance
 import tf.trom.mindstorm.core.Kind
 import tf.trom.mindstorm.core.Note
+import tf.trom.mindstorm.core.Session
 import tf.trom.mindstorm.core.WavWriter
 import java.io.File
 import kotlin.math.PI
@@ -55,9 +56,30 @@ object Demo {
         sessionId = s.id
         Repo.open(s.id)
         Repo.speaker.value = ana.id
+        seedVault(Repo.load(s.id) ?: s)
         if (shot == "live") {
             Rec.update { it.copy(running = true, sessionId = s.id, elapsedMs = 90_000, partial = I18n.t("s_d4").take(28)) }
         }
+    }
+
+    /** Un vault mic, cu legături între note, ca să arate bine lista, previzualizarea și graful. */
+    private fun seedVault(meeting: Session) {
+        VaultRepo.clear()
+        val day = VaultRepo.today()
+        val pages = linkedMapOf(
+            "Welcome.md" to "# Welcome\nA local notebook next to your meetings. Start with [[Projects]] and [[Ideas]].\n\n#start\n",
+            "Projects.md" to "---\ntags: [project]\nstatus: active\n---\n# Projects\n- [[Launch]]\n- [[Guide]]\n",
+            "Launch.md" to "---\ntags: [project]\nstatus: active\ndue: 2026-12-24\n---\n# Launch\n## Goals\nShip the guide and the video. See [[Guide]] and [[Welcome]].\n\n- [ ] Write the guide 📅 2026-12-24\n- [x] Record the tutorial\n\n![[Guide#Steps]]\n",
+            "Guide.md" to "---\ntags: [project]\nstatus: draft\n---\n# Guide\n## Steps\n1. Record with [[Videos]]\n2. Check the notes\n3. Publish\n",
+            "Videos.md" to "# Videos\nTutorial for [[Guide]]. Screenshots come from the real app.\n",
+            "Ideas.md" to "# Ideas\nBack to [[Welcome]].\nCapital of Romania::Bucharest\nThe {{c1::vault}} is plain Markdown #idea\n",
+            "Daily/$day.md" to "# $day\n\n## Tasks\n\n- [ ] Review [[Launch]]\n\n## Notes\nThought for [[Ideas]].\n",
+            "Ana.md" to "# Ana\nDesign lead. Joins the [[Launch]] meetings.\n",
+            "Mihai.md" to "# Mihai\nEngineering. Owns [[Guide]].\n",
+            "Elena.md" to "# Elena\nProduct.\n",
+        )
+        for ((p, t) in pages) VaultRepo.save(p, t)
+        VaultRepo.fromSession(meeting)
     }
 
     private fun writeTone(f: File, seconds: Int) {
@@ -74,6 +96,7 @@ object Demo {
         null -> null
         "settings", "settings2" -> Screen.SETTINGS
         "home", "new" -> Screen.HOME
+        "vault", "vaultnote", "vaultgraph" -> Screen.VAULT
         else -> Screen.SESSION
     }
 }

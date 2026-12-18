@@ -58,6 +58,24 @@
 
 <img src="docs/shots/android/sr-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/sr-settings2.webp" width="240" alt="iPhone">
 
+## 10. Сеф
+
+Сеф: обичне Markdown белешке. Претражујте операторима (tag:#x, path:, "phrase", -word, OR), отворите данашњу белешку или овамо пошаљите било који састанак.
+
+<img src="docs/shots/android/sr-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/sr-vault.webp" width="240" alt="iPhone">
+
+## 11. Преглед
+
+Преглед са [[links]], уграђеним одељцима, задацима и истакнутим оквирима. Картица „Везе“ приказује повратне везе, неповезана помињања и белешке које недостају.
+
+<img src="docs/shots/android/sr-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/sr-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Граф
+
+Граф ваших белешки: додирните чвор да бисте га отворили. Свака белешка има и свој локални граф.
+
+<img src="docs/shots/android/sr-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/sr-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Гласовне команде
 
 Почните речју-командом и ознаком, нпр. «%1$s …». Изговорена сама, означава претходну белешку.

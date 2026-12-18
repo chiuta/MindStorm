@@ -58,6 +58,24 @@
 
 <img src="docs/shots/android/mk-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/mk-settings2.webp" width="240" alt="iPhone">
 
+## 10. Сеф
+
+Сефот: обични белешки во Markdown. Пребарувајте со оператори (tag:#x, path:, "phrase", -word, OR), отворете ја денешната белешка или испратете овде каков било состанок.
+
+<img src="docs/shots/android/mk-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/mk-vault.webp" width="240" alt="iPhone">
+
+## 11. Преглед
+
+Преглед со [[links]], вгнездени делови, задачи и истакнати кутии. Јазичето „Врски“ ги прикажува повратните врски, неповрзаните спомнувања и недостасувачките белешки.
+
+<img src="docs/shots/android/mk-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/mk-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Граф
+
+Графот на вашите белешки: допрете јазол за да го отворите. Секоја белешка има и свој локален граф.
+
+<img src="docs/shots/android/mk-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/mk-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Гласовни команди
 
 Започнете со командниот збор и ознака, на пр. «%1$s …». Изговорена сама, ја означува претходната белешка.

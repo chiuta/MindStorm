@@ -58,6 +58,24 @@ Modèles vocaux à télécharger, conservation ou suppression de l'audio, deuxi�
 
 <img src="docs/shots/android/fr-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/fr-settings2.webp" width="240" alt="iPhone">
 
+## 10. Coffre
+
+Le coffre : de simples notes Markdown. Recherchez avec des opérateurs (tag:#x, path:, "phrase", -word, OR), ouvrez la note du jour ou envoyez-y n'importe quelle réunion.
+
+<img src="docs/shots/android/fr-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/fr-vault.webp" width="240" alt="iPhone">
+
+## 11. Aperçu
+
+Aperçu avec [[links]], sections intégrées, tâches et encadrés. L'onglet Liens affiche les rétroliens, les mentions sans lien et les notes manquantes.
+
+<img src="docs/shots/android/fr-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/fr-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Graphe
+
+Le graphe de vos notes : touchez un nœud pour l'ouvrir. Chaque note a aussi son propre graphe local.
+
+<img src="docs/shots/android/fr-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/fr-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Commandes vocales
 
 Commencez par le mot-commande et une étiquette, p. ex. «%1$s …». Dite seule, elle marque la note précédente.

@@ -58,6 +58,24 @@ Modelos de voz a descarregar, manter ou apagar o áudio, a segunda passagem de q
 
 <img src="docs/shots/android/pt-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/pt-settings2.webp" width="240" alt="iPhone">
 
+## 10. Cofre
+
+O cofre: notas Markdown simples. Pesquise com operadores (tag:#x, path:, "phrase", -word, OR), abra a nota de hoje ou envie para aqui qualquer reunião.
+
+<img src="docs/shots/android/pt-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/pt-vault.webp" width="240" alt="iPhone">
+
+## 11. Pré-visualização
+
+Pré-visualização com [[links]], secções incorporadas, tarefas e destaques. O separador Ligações mostra ligações de retorno, menções sem ligação e notas em falta.
+
+<img src="docs/shots/android/pt-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/pt-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Grafo
+
+O grafo das suas notas: toque num nó para o abrir. Cada nota tem também o seu grafo local.
+
+<img src="docs/shots/android/pt-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/pt-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Comandos de voz
 
 Comece com a palavra de comando e uma etiqueta, p. ex. «%1$s …». Dita sozinha, marca a nota anterior.

@@ -17,6 +17,7 @@ import tf.trom.mindstorm.core.vault.Cards
 import tf.trom.mindstorm.core.vault.Dates
 import tf.trom.mindstorm.core.vault.Html
 import tf.trom.mindstorm.core.vault.Kanban
+import tf.trom.mindstorm.core.vault.LineOps
 import tf.trom.mindstorm.core.vault.MeetingNote
 import tf.trom.mindstorm.core.vault.Md
 import tf.trom.mindstorm.core.vault.Outline
@@ -239,5 +240,36 @@ class VaultTest {
         val z = VaultStore.zip(VaultStore.load(dir))
         assertEquals(listOf("a/b.md"), VaultStore.unzip(z).paths)
         dir.deleteRecursively()
+    }
+
+    @Test fun lineOpsIndentMoveTodo() {
+        val txt = "- one\n  - child\n- two\n- three"
+        assertEquals("- one\n  - child\n  - two\n- three", LineOps.indent(txt, 2).first)
+        assertEquals(txt, LineOps.indent(txt, 0).first)
+        assertEquals("- one\n- child\n- two\n- three", LineOps.outdent(txt, 1).first)
+        val up = LineOps.move(txt, 2, -1)
+        assertEquals("- two\n- one\n  - child\n- three", up.first)
+        assertEquals(0, up.second)
+        val down = LineOps.move(txt, 0, +1)
+        assertEquals("- two\n- one\n  - child\n- three", down.first)
+        assertEquals(1, down.second)
+        assertEquals(txt, LineOps.move(txt, 3, +1).first)
+        assertEquals("- TODO one", LineOps.cycleTodo("- one", 0).first)
+        assertEquals("- DOING one", LineOps.cycleTodo("- TODO one", 0).first)
+        assertEquals("- DONE one", LineOps.cycleTodo("- DOING one", 0).first)
+        assertEquals("- one", LineOps.cycleTodo("- DONE one", 0).first)
+        assertEquals(2, LineOps.lineAt("a\nb\nc", 4))
+        assertEquals(4, LineOps.offsetOf("a\nb\nc", 2))
+    }
+
+    @Test fun kanbanRewriteKeepsHeader() {
+        val txt = "---\nkanban-plugin: board\n---\n\n# My board\n\n## Todo\n- a\n## Done\n- b\n"
+        assertTrue(Kanban.isBoard(txt))
+        val cols = Kanban.move(Kanban.parse(txt), 0, 0, 1, 0)
+        val out = Kanban.rewrite(txt, cols)
+        assertTrue(out.startsWith("---\nkanban-plugin: board\n---\n\n# My board"))
+        assertEquals(cols, Kanban.parse(out))
+        assertTrue(Kanban.isBoard(Kanban.TEMPLATE))
+        assertEquals(listOf("To do", "Doing", "Done"), Kanban.parse(Kanban.TEMPLATE).map { it.name })
     }
 }

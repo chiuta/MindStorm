@@ -56,7 +56,7 @@ const readme = (c) => {
     `**[${t.s_dl}](${REPO}/releases/latest/download/mindstorm.apk)** · **[${t.s_ios_dl}](${REPO}/releases/latest/download/mindstorm.ipa)** · [${t.s_src}](${REPO})`, '',
     `**[${t.g_title}](${c === 'en' ? 'GUIDE.md' : `GUIDE.${c}.md`})** · **[▶ ${t.g_video}](docs/video/${c}.mp4)**`, '',
     `## ${t.s_h_feat}`, '',
-    ...[1, 2, 3, 4, 5, 6].map((i) => `- **${t['s_f' + i + 't']}** — ${t['s_f' + i + 'd']}`), '',
+    ...[1, 2, 3, 4, 5, 6, 7].map((i) => `- **${t['s_f' + i + 't']}** — ${t['s_f' + i + 'd']}`), '',
     `## ${t.s_h_how}`, '', `1. ${t.s_step1}`, `2. ${t.s_step2}`, `3. ${t.s_step3}`, '',
     `## ${t.s_h_langs}`, '', langsText(t.s_langs), '',
     `## ${t.s_h_privacy}`, '', t.s_privacy, '',
@@ -89,8 +89,8 @@ writeFileSync(join(root, 'index.html'), htmlRoot);
 console.log(`ok: ${LANGS.length} languages, ${keys.length} keys each`);
 
 // 4. User guide in 27 languages: GUIDE.<code>.md (repo root) + docs/guide/<code>.html (with real screenshots and the video)
-const SHOTS = ['home', 'new', 'live', 'session', 'importance', 'speaker', 'export', 'settings', 'settings2'];
-const HEAD = { home: null, new: 'new_session', live: 'rec_start', session: 'view_time', importance: 'view_importance', speaker: 'view_speaker', export: 'export', settings: 'settings', settings2: 'set_model' };
+const SHOTS = ['home', 'new', 'live', 'session', 'importance', 'speaker', 'export', 'settings', 'settings2', 'vault', 'vaultnote', 'vaultgraph'];
+const HEAD = { home: null, new: 'new_session', live: 'rec_start', session: 'view_time', importance: 'view_importance', speaker: 'view_speaker', export: 'export', settings: 'settings', settings2: 'set_model', vault: 'v_vault', vaultnote: 'v_preview', vaultgraph: 'v_graph' };
 const lex = JSON.parse(readFileSync(join(root, 'shared/lexicon.json'), 'utf8'));
 const lexOf = (c) => lex.voice[c] || lex.voice[c.slice(0, 2)] || lex.voice.en;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

@@ -20,6 +20,7 @@ MINDSTORM este o aplicație Android/iOS privată pentru ședințe între asocia�
 - **Cine ce a spus** — Adaugi participanții și atingi cine vorbește; vezi notele pe vorbitori, pe importanță sau pe tip.
 - **Direct în CartaColibri** — Un raport Markdown cu etichete, plus fișierul de import pe care îl citește CartaColibri: ședințele devin documente căutabile și citabile.
 - **Privată și deschisă** — Fără cont, fără cloud, fără reclame, fără urmărire. Licență Apache-2.0, scrisă de la zero.
+- **Seif: note legate** — Un caiet Markdown local, lângă ședințele tale: [[links]], legături inverse, etichete, căutare, interogări, graf, cartonașe. Trimite-i orice ședință.
 
 ## Cum funcționează
 

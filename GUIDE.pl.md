@@ -58,6 +58,24 @@ Modele mowy do pobrania, zachowanie lub usunięcie nagrań, drugi przebieg w naj
 
 <img src="docs/shots/android/pl-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/pl-settings2.webp" width="240" alt="iPhone">
 
+## 10. Skarbiec
+
+Skarbiec: zwykłe notatki Markdown. Szukaj za pomocą operatorów (tag:#x, path:, "phrase", -word, OR), otwórz dzisiejszą notatkę albo wyślij tu dowolne spotkanie.
+
+<img src="docs/shots/android/pl-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/pl-vault.webp" width="240" alt="iPhone">
+
+## 11. Podgląd
+
+Podgląd z [[links]], osadzonymi sekcjami, zadaniami i wyróżnionymi ramkami. Karta Linki pokazuje linki zwrotne, wzmianki bez linku i brakujące notatki.
+
+<img src="docs/shots/android/pl-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/pl-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Graf
+
+Graf Twoich notatek: dotknij węzła, aby go otworzyć. Każda notatka ma też własny graf lokalny.
+
+<img src="docs/shots/android/pl-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/pl-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Polecenia głosowe
 
 Zacznij od słowa-polecenia i etykiety, np. «%1$s …». Wypowiedziane samo, oznacza poprzednią notatkę.

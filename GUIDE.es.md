@@ -58,6 +58,24 @@ Modelos de voz para descargar, conservar o borrar el audio, la segunda pasada de
 
 <img src="docs/shots/android/es-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/es-settings2.webp" width="240" alt="iPhone">
 
+## 10. Bóveda
+
+La bóveda: notas Markdown simples. Busca con operadores (tag:#x, path:, "phrase", -word, OR), abre la nota de hoy o envía aquí cualquier reunión.
+
+<img src="docs/shots/android/es-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/es-vault.webp" width="240" alt="iPhone">
+
+## 11. Vista previa
+
+Vista previa con [[links]], secciones incrustadas, tareas y recuadros. La pestaña Enlaces muestra retroenlaces, menciones sin enlace y notas faltantes.
+
+<img src="docs/shots/android/es-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/es-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Grafo
+
+El grafo de tus notas: toca un nodo para abrirlo. Cada nota tiene además su propio grafo local.
+
+<img src="docs/shots/android/es-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/es-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Comandos de voz
 
 Empieza con la palabra de comando y una etiqueta, p. ej. «%1$s …». Dicha sola, marca la nota anterior.

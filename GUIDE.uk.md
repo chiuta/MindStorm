@@ -58,6 +58,24 @@
 
 <img src="docs/shots/android/uk-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/uk-settings2.webp" width="240" alt="iPhone">
 
+## 10. Сховище
+
+Сховище: звичайні нотатки Markdown. Шукайте за допомогою операторів (tag:#x, path:, "phrase", -word, OR), відкрийте нотатку на сьогодні або надішліть сюди будь-яку нараду.
+
+<img src="docs/shots/android/uk-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/uk-vault.webp" width="240" alt="iPhone">
+
+## 11. Перегляд
+
+Перегляд із [[links]], вбудованими розділами, завданнями та виносками. Вкладка «Посилання» показує зворотні посилання, згадки без посилань і відсутні нотатки.
+
+<img src="docs/shots/android/uk-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/uk-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Граф
+
+Граф ваших нотаток: торкніться вузла, щоб відкрити його. Кожна нотатка має також власний локальний граф.
+
+<img src="docs/shots/android/uk-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/uk-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Голосові команди
 
 Почніть із слова-команди та мітки, наприклад «%1$s …». Сказана окремо, команда позначає попередню нотатку.

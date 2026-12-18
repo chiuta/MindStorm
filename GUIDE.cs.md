@@ -58,6 +58,24 @@ Hlasové modely ke stažení, uchování nebo smazání zvuku, druhý průchod s
 
 <img src="docs/shots/android/cs-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-settings2.webp" width="240" alt="iPhone">
 
+## 10. Trezor
+
+Trezor: prosté Markdown poznámky. Hledejte pomocí operátorů (tag:#x, path:, "phrase", -word, OR), otevřete dnešní poznámku nebo sem pošlete libovolné jednání.
+
+<img src="docs/shots/android/cs-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-vault.webp" width="240" alt="iPhone">
+
+## 11. Náhled
+
+Náhled s [[links]], vloženými sekcemi, úkoly a zvýrazněnými bloky. Karta Odkazy ukazuje zpětné odkazy, nepropojené zmínky a chybějící poznámky.
+
+<img src="docs/shots/android/cs-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Graf
+
+Graf vašich poznámek: klepnutím na uzel jej otevřete. Každá poznámka má také svůj vlastní místní graf.
+
+<img src="docs/shots/android/cs-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/cs-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Hlasové příkazy
 
 Začněte příkazovým slovem a štítkem, např. «%1$s …». Řečeno samostatně, označí předchozí poznámku.

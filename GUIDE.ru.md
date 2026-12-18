@@ -58,6 +58,24 @@
 
 <img src="docs/shots/android/ru-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/ru-settings2.webp" width="240" alt="iPhone">
 
+## 10. Хранилище
+
+Хранилище: обычные заметки Markdown. Ищите с операторами (tag:#x, path:, "phrase", -word, OR), откройте заметку на сегодня или отправьте сюда любое совещание.
+
+<img src="docs/shots/android/ru-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/ru-vault.webp" width="240" alt="iPhone">
+
+## 11. Просмотр
+
+Просмотр с [[links]], встроенными разделами, задачами и выносками. Вкладка «Ссылки» показывает обратные ссылки, упоминания без ссылок и отсутствующие заметки.
+
+<img src="docs/shots/android/ru-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/ru-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Граф
+
+Граф ваших заметок: коснитесь узла, чтобы открыть его. У каждой заметки есть и свой локальный граф.
+
+<img src="docs/shots/android/ru-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/ru-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Голосовые команды
 
 Начните с командного слова и метки, например «%1$s …». Сказанная отдельно, команда помечает предыдущую заметку.

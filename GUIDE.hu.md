@@ -58,6 +58,24 @@ Letölthető beszédmodellek, a hang megtartása vagy törlése, a legjobb minő
 
 <img src="docs/shots/android/hu-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/hu-settings2.webp" width="240" alt="iPhone">
 
+## 10. Széf
+
+A széf: egyszerű Markdown-jegyzetek. Keressen operátorokkal (tag:#x, path:, "phrase", -word, OR), nyissa meg a mai jegyzetet, vagy küldjön ide bármilyen értekezletet.
+
+<img src="docs/shots/android/hu-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/hu-vault.webp" width="240" alt="iPhone">
+
+## 11. Előnézet
+
+Előnézet [[links]], beágyazott szakaszok, feladatok és kiemelt dobozok megjelenítésével. A Hivatkozások fül a visszahivatkozásokat, a hivatkozás nélküli említéseket és a hiányzó jegyzeteket mutatja.
+
+<img src="docs/shots/android/hu-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/hu-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Gráf
+
+A jegyzetei gráfja: koppintson egy csomópontra a megnyitásához. Minden jegyzetnek saját helyi gráfja is van.
+
+<img src="docs/shots/android/hu-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/hu-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Hangparancsok
 
 Kezdd a parancsszóval és egy címkével, pl. «%1$s …». Önmagában kimondva az előző jegyzetet jelöli meg.

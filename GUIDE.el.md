@@ -58,6 +58,24 @@
 
 <img src="docs/shots/android/el-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/el-settings2.webp" width="240" alt="iPhone">
 
+## 10. Θησαυροφυλάκιο
+
+Το θησαυροφυλάκιο: απλές σημειώσεις Markdown. Αναζητήστε με τελεστές (tag:#x, path:, "phrase", -word, OR), ανοίξτε τη σημείωση της ημέρας ή στείλτε εδώ οποιαδήποτε συνάντηση.
+
+<img src="docs/shots/android/el-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/el-vault.webp" width="240" alt="iPhone">
+
+## 11. Προεπισκόπηση
+
+Προεπισκόπηση με [[links]], ενσωματωμένες ενότητες, εργασίες και επισημασμένα πλαίσια. Η καρτέλα Σύνδεσμοι δείχνει τους εισερχόμενους συνδέσμους, τις αναφορές χωρίς σύνδεσμο και τις σημειώσεις που λείπουν.
+
+<img src="docs/shots/android/el-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/el-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Γράφος
+
+Ο γράφος των σημειώσεών σας: πατήστε έναν κόμβο για να τον ανοίξετε. Κάθε σημείωση έχει και τον δικό της τοπικό γράφο.
+
+<img src="docs/shots/android/el-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/el-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Φωνητικές εντολές
 
 Ξεκινήστε με τη λέξη-εντολή και μια ετικέτα, π.χ. «%1$s …». Όταν λέγεται μόνη της, σημαδεύει την προηγούμενη σημείωση.

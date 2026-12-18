@@ -58,6 +58,24 @@ Modelja e vorbake vaš te skidines, te ustaves vaj te našaves o glaso, o dujto 
 
 <img src="docs/shots/android/rmy-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/rmy-settings2.webp" width="240" alt="iPhone">
 
+## 10. Seifo
+
+O seifo: sade Markdown notici. Rod le operatorenca (tag:#x, path:, "phrase", -word, OR), putar e notica avdive vaj bičhal akaj sesija so kames.
+
+<img src="docs/shots/android/rmy-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/rmy-vault.webp" width="240" alt="iPhone">
+
+## 11. Dikh anglal
+
+Dikh anglal le [[links]], ande-čhide sekciji, butja thaj izdvojime kutiji. O tab Linkija sikavel palutne linkija, phendipe bi linkosko thaj notici so nane.
+
+<img src="docs/shots/android/rmy-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/rmy-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Graf
+
+O graf tire noticengo: pritisnin pe čvor te putres les. Sako notica si-la vi pesko lokalno graf.
+
+<img src="docs/shots/android/rmy-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/rmy-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Glasosqe komande
 
 Počin le vakeripnaskoro lava the jekh etiketa, sar «%1$s …». Te phenes korkoro, markil i anglutni notica.

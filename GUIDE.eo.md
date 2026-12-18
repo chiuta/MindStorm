@@ -58,6 +58,24 @@ Paroladaj modeloj elŝutindaj, konservi aŭ forigi sonon, dua trairo de maksimum
 
 <img src="docs/shots/android/eo-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/eo-settings2.webp" width="240" alt="iPhone">
 
+## 10. Trezorejo
+
+La trezorejo: simplaj Markdown-notoj. Serĉu per operatoroj (tag:#x, path:, "phrase", -word, OR), malfermu la hodiaŭan noton aŭ sendu ĉi tien ajnan kunsidon.
+
+<img src="docs/shots/android/eo-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/eo-vault.webp" width="240" alt="iPhone">
+
+## 11. Antaŭvido
+
+Antaŭvido kun [[links]], enkorpigitaj sekcioj, taskoj kaj elstarigitaj skatoloj. La langeto Ligiloj montras retroligilojn, mencioin sen ligilo kaj mankantajn notojn.
+
+<img src="docs/shots/android/eo-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/eo-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Grafeo
+
+La grafeo de viaj notoj: tuŝu nodon por malfermi ĝin. Ĉiu noto havas ankaŭ sian propran lokan grafeon.
+
+<img src="docs/shots/android/eo-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/eo-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Voĉaj komandoj
 
 Komencu per la komanda vorto kaj etikedo, ekz. «%1$s …». Dirita sole, ĝi markas la antaŭan noton.

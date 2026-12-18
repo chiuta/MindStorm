@@ -58,6 +58,24 @@
 
 <img src="docs/shots/android/rue-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-settings2.webp" width="240" alt="iPhone">
 
+## 10. Сховище
+
+Сховище: звычайны нотаткы Markdown. Глядайте з операторами (tag:#x, path:, "phrase", -word, OR), одкрыйте днешню нотатку або пошліть сюды кажде засїданя.
+
+<img src="docs/shots/android/rue-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-vault.webp" width="240" alt="iPhone">
+
+## 11. Перегляд
+
+Перегляд з [[links]], вложеныма секціями, задачами і выдїленыма блоками. Закладка «Одказы» указує зворотны одказы, споминаня без одказу і бракуючі нотаткы.
+
+<img src="docs/shots/android/rue-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Граф
+
+Граф ваших нотаток: дотякните ся вузла, жебы го одкрыти. Кажда нотатка має і свій локалный граф.
+
+<img src="docs/shots/android/rue-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Голосовы команды
 
 Почніть зо слова-команды і мітки, напр. «%1$s …». Повідане окремо, означує попередню нотатку.

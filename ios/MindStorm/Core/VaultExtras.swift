@@ -220,6 +220,19 @@ enum Kanban {
         "---\nkanban-plugin: board\n---\n\n# \(title)\n\n" + cols.map { c in "## \(c.name)\n\n" + c.cards.map { "- [ ] \($0)\n" }.joined() }.joined(separator: "\n")
     }
 
+    static func isBoard(_ text: String) -> Bool { Md.frontmatter(text).0["kanban-plugin"] != nil }
+
+    static let template = "---\nkanban-plugin: board\n---\n\n## To do\n\n## Doing\n\n## Done\n"
+
+    /// Pune coloanele înapoi în text: păstrează proprietățile și tot ce e înainte de prima secțiune `## `.
+    static func rewrite(_ text: String, _ cols: [Column]) -> String {
+        let lines = text.lines
+        let start = Md.frontmatter(text).1
+        let idx = (start..<max(lines.count, start)).first { lines[$0].trimmed.hasPrefix("## ") } ?? lines.count
+        let head = lines[0..<idx].joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+        return head + "\n\n" + cols.map { c in "## \(c.name)\n\n" + c.cards.map { "- [ ] \($0)\n" }.joined() }.joined(separator: "\n")
+    }
+
     static func move(_ cols: [Column], from: Int, card: Int, to: Int, at: Int = Int.max) -> [Column] {
         guard cols.indices.contains(from), cols.indices.contains(to), cols[from].cards.indices.contains(card) else { return cols }
         let item = cols[from].cards[card]
@@ -287,6 +300,83 @@ enum Outline {
 
     static func cycle(_ m: String?) -> String? {
         switch m { case nil: return "TODO"; case "TODO"?: return "DOING"; case "DOING"?: return "DONE"; default: return nil }
+    }
+}
+
+/// Operații pe liniile unui text cu liste (pentru butoanele editorului): fiecare întoarce (text nou, linia nouă).
+enum LineOps {
+    private static func depth(_ l: String) -> Int {
+        var d = 0
+        for c in l { if c == " " { d += 1 } else if c == "\t" { d += 2 } else { break } }
+        return d
+    }
+
+    private static func end(_ l: [String], _ i: Int) -> Int {
+        var e = i + 1
+        while e < l.count && !l[e].trimmed.isEmpty && depth(l[e]) > depth(l[i]) { e += 1 }
+        return e
+    }
+
+    static func indent(_ text: String, _ line: Int) -> (String, Int) {
+        let l = text.lines
+        if line <= 0 || line >= l.count || l[line].trimmed.isEmpty || l[line - 1].trimmed.isEmpty { return (text, line) }
+        let e = end(l, line)
+        return (l.enumerated().map { (j, x) in j >= line && j < e ? "  " + x : x }.joined(separator: "\n"), line)
+    }
+
+    static func outdent(_ text: String, _ line: Int) -> (String, Int) {
+        let l = text.lines
+        if !l.indices.contains(line) || depth(l[line]) == 0 { return (text, line) }
+        let e = end(l, line)
+        return (l.enumerated().map { (j, x) -> String in
+            guard j >= line && j < e else { return x }
+            if x.hasPrefix("  ") { return String(x.dropFirst(2)) }
+            if x.hasPrefix("\t") { return String(x.dropFirst()) }
+            return x
+        }.joined(separator: "\n"), line)
+    }
+
+    static func move(_ text: String, _ line: Int, _ dir: Int) -> (String, Int) {
+        let l = text.lines
+        if !l.indices.contains(line) || l[line].trimmed.isEmpty { return (text, line) }
+        let e = end(l, line)
+        let me = Array(l[line..<e])
+        if dir < 0 {
+            var p = line - 1
+            while p >= 0 && !l[p].trimmed.isEmpty && depth(l[p]) > depth(l[line]) { p -= 1 }
+            if p < 0 || l[p].trimmed.isEmpty || depth(l[p]) < depth(l[line]) { return (text, line) }
+            return ((Array(l[0..<p]) + me + Array(l[p..<line]) + Array(l[e...])).joined(separator: "\n"), p)
+        }
+        if e >= l.count || l[e].trimmed.isEmpty || depth(l[e]) < depth(l[line]) { return (text, line) }
+        let ne = end(l, e)
+        return ((Array(l[0..<line]) + Array(l[e..<ne]) + me + Array(l[ne...])).joined(separator: "\n"), line + (ne - e))
+    }
+
+    /// Nimic -> TODO -> DOING -> DONE -> nimic, pe o linie de listă.
+    static func cycleTodo(_ text: String, _ line: Int) -> (String, Int) {
+        var l = text.lines
+        if !l.indices.contains(line) { return (text, line) }
+        if let m = RX(#"^(\s*(?:[-*+]\s+)?)(TODO|DOING|DONE) (.*)$"#).full(l[line]) {
+            let next = Outline.cycle(m[2])
+            l[line] = m[1] + (next.map { $0 + " " } ?? "") + m[3]
+        } else if let b = RX(#"^(\s*[-*+]\s+)(.*)$"#).full(l[line]) {
+            l[line] = b[1] + "TODO " + b[2]
+        } else {
+            l[line] = "- TODO " + l[line].trimmingCharacters(in: .whitespaces)
+        }
+        return (l.joined(separator: "\n"), line)
+    }
+
+    /// Numărul liniei (de la 0) în care se află poziția [cursor] (în caractere).
+    static func lineAt(_ text: String, _ cursor: Int) -> Int {
+        text.prefix(max(0, min(cursor, text.count))).filter { $0 == "\n" }.count
+    }
+
+    static func offsetOf(_ text: String, _ line: Int) -> Int {
+        var off = 0
+        let l = text.lines
+        for j in 0..<max(0, min(line, l.count)) { off += l[j].count + 1 }
+        return min(off, text.count)
     }
 }
 

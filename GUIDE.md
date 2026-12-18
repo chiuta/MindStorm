@@ -58,6 +58,24 @@ Speech models to download, keeping or deleting audio, the maximum-quality second
 
 <img src="docs/shots/android/en-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-settings2.webp" width="240" alt="iPhone">
 
+## 10. Vault
+
+The vault: plain Markdown notes. Search with operators (tag:#x, path:, "phrase", -word, OR), open today's note, or send any meeting here.
+
+<img src="docs/shots/android/en-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-vault.webp" width="240" alt="iPhone">
+
+## 11. Preview
+
+Preview with [[links]], embedded sections, tasks and callouts. The Links tab shows backlinks, mentions without a link and missing notes.
+
+<img src="docs/shots/android/en-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Graph
+
+The graph of your notes: tap a node to open it. Every note also has its own local graph.
+
+<img src="docs/shots/android/en-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Voice commands
 
 Begin with the command word and a label, e.g. «%1$s …». Said on its own, it marks the previous note.

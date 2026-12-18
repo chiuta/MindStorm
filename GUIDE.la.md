@@ -58,6 +58,24 @@ Exempla vocis deferenda, sonum servare aut delere, secundus transitus summae qua
 
 <img src="docs/shots/android/la-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-settings2.webp" width="240" alt="iPhone">
 
+## 10. Thesaurus
+
+Thesaurus: simplices notae Markdown. Quaere per operatores (tag:#x, path:, "phrase", -word, OR), aperi notam hodiernam vel mitte huc quemvis conventum.
+
+<img src="docs/shots/android/la-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-vault.webp" width="240" alt="iPhone">
+
+## 11. Praevisio
+
+Praevisio cum [[links]], sectionibus insertis, muneribus et areis insignitis. Tabella Nexus nexus reversos, mentiones sine nexu et notas absentes ostendit.
+
+<img src="docs/shots/android/la-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Graphus
+
+Graphus notarum tuarum: nodum tange, ut aperiatur. Omnis nota etiam suum graphum localem habet.
+
+<img src="docs/shots/android/la-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Mandata vocalia
 
 Incipe verbo mandati et tessera, v. g. «%1$s …». Seorsum dictum notam priorem signat.

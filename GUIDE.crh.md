@@ -58,6 +58,24 @@ Yüklenir lafız modelleri, sesni saqlamaq yaki silmek, eñ yüksek keyfiyetli e
 
 <img src="docs/shots/android/crh-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-settings2.webp" width="240" alt="iPhone">
 
+## 10. Kasa
+
+Kasa: sade Markdown notları. Operatorlar ile qıdırıñız (tag:#x, path:, "phrase", -word, OR), bugünki notnı açıñız yaki bu yerge istegen toplaşuvnı yiberiñiz.
+
+<img src="docs/shots/android/crh-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-vault.webp" width="240" alt="iPhone">
+
+## 11. Ön baqış
+
+[[links]], ornatılğan bölümler, vazifeler ve belgilengen qutular ile ön baqış. Bağlantılar sekmesi keri bağlantılarnı, bağlanmağan añmalarnı ve eksik notlarnı köstere.
+
+<img src="docs/shots/android/crh-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Graf
+
+Notlarıñıznıñ grafi: açmaq içün düğümge tiyiñiz. Er notnıñ öz mahalliy grafi de bar.
+
+<img src="docs/shots/android/crh-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Ses komandaları
 
 Emir sözü ve bir etiket ile başlañız, meselâ «%1$s …». Yalıñız aytılsa, evelki notnı işaretley.

@@ -58,6 +58,24 @@ Modelet e të folurit për shkarkim, mbajtja ose fshirja e audios, kalimi i dyt�
 
 <img src="docs/shots/android/sq-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/sq-settings2.webp" width="240" alt="iPhone">
 
+## 10. Kasafortë
+
+Kasaforta: shënime të thjeshta Markdown. Kërko me operatorë (tag:#x, path:, "phrase", -word, OR), hap shënimin e sotëm ose dërgo këtu çdo mbledhje.
+
+<img src="docs/shots/android/sq-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/sq-vault.webp" width="240" alt="iPhone">
+
+## 11. Parapamje
+
+Parapamje me [[links]], seksione të ngjitura, detyra dhe kuti të theksuara. Skeda Lidhje shfaq lidhjet hyrëse, përmendjet pa lidhje dhe shënimet që mungojnë.
+
+<img src="docs/shots/android/sq-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/sq-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Grafik
+
+Grafiku i shënimeve të tua: prek një nyje për ta hapur. Çdo shënim ka edhe grafikun e vet lokal.
+
+<img src="docs/shots/android/sq-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/sq-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Komanda zanore
 
 Filloni me fjalën-komandë dhe një etiketë, p.sh. «%1$s …». Kur thuhet vetëm, shënon shënimin e mëparshëm.

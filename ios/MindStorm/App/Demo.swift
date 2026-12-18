@@ -10,7 +10,8 @@ enum Demo {
     #endif
     static var sessionId: String?
 
-    static var opensSession: Bool { guard let s = shot else { return false }; return !["home", "new", "settings", "settings2"].contains(s) }
+    static var opensSession: Bool { guard let s = shot else { return false }; return !["home", "new", "settings", "settings2", "vault", "vaultnote", "vaultgraph"].contains(s) }
+    static var opensVault: Bool { ["vault", "vaultnote", "vaultgraph"].contains(shot ?? "") }
     static var opensSettings: Bool { shot == "settings" || shot == "settings2" }
 
     static func start() {
@@ -48,9 +49,31 @@ enum Demo {
         repo.update(older.id) { $0.notes = Array(notes.prefix(2)); $0.recordedMs = 40_000 }
         sessionId = s.id
         repo.speaker = ps[0].id
+        seedVault(repo.sessions.first { $0.id == s.id } ?? s)
         if shot == "live" {
             let r = Recorder.shared
             r.running = true; r.sessionId = s.id; r.elapsedMs = 90_000; r.partial = String(t.t("s_d4").prefix(28))
         }
+    }
+
+    /// Un vault mic, cu legături între note, ca să arate bine lista, previzualizarea și graful.
+    private static func seedVault(_ meeting: Session) {
+        let v = VaultRepo.shared
+        v.clear()
+        let day = v.today()
+        let pages: [(String, String)] = [
+            ("Welcome.md", "# Welcome\nA local notebook next to your meetings. Start with [[Projects]] and [[Ideas]].\n\n#start\n"),
+            ("Projects.md", "---\ntags: [project]\nstatus: active\n---\n# Projects\n- [[Launch]]\n- [[Guide]]\n"),
+            ("Launch.md", "---\ntags: [project]\nstatus: active\ndue: 2026-12-24\n---\n# Launch\n## Goals\nShip the guide and the video. See [[Guide]] and [[Welcome]].\n\n- [ ] Write the guide 📅 2026-12-24\n- [x] Record the tutorial\n\n![[Guide#Steps]]\n"),
+            ("Guide.md", "---\ntags: [project]\nstatus: draft\n---\n# Guide\n## Steps\n1. Record with [[Videos]]\n2. Check the notes\n3. Publish\n"),
+            ("Videos.md", "# Videos\nTutorial for [[Guide]]. Screenshots come from the real app.\n"),
+            ("Ideas.md", "# Ideas\nBack to [[Welcome]].\nCapital of Romania::Bucharest\nThe {{c1::vault}} is plain Markdown #idea\n"),
+            ("Daily/\(day).md", "# \(day)\n\n## Tasks\n\n- [ ] Review [[Launch]]\n\n## Notes\nThought for [[Ideas]].\n"),
+            ("Ana.md", "# Ana\nDesign lead. Joins the [[Launch]] meetings.\n"),
+            ("Mihai.md", "# Mihai\nEngineering. Owns [[Guide]].\n"),
+            ("Elena.md", "# Elena\nProduct.\n"),
+        ]
+        for (p, t) in pages { v.save(p, t) }
+        v.fromSession(meeting)
     }
 }

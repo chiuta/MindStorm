@@ -58,6 +58,24 @@
 
 <img src="docs/shots/android/bg-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-settings2.webp" width="240" alt="iPhone">
 
+## 10. Трезор
+
+Трезорът: обикновени бележки в Markdown. Търсете с оператори (tag:#x, path:, "phrase", -word, OR), отворете бележката за днес или изпратете тук всяка среща.
+
+<img src="docs/shots/android/bg-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-vault.webp" width="240" alt="iPhone">
+
+## 11. Преглед
+
+Преглед с [[links]], вградени раздели, задачи и акценти. Разделът „Връзки“ показва обратните връзки, несвързаните споменавания и липсващите бележки.
+
+<img src="docs/shots/android/bg-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Граф
+
+Графът на вашите бележки: докоснете възел, за да го отворите. Всяка бележка има и собствен локален граф.
+
+<img src="docs/shots/android/bg-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Гласови команди
 
 Започнете с командната дума и етикет, напр. «%1$s …». Казана сама, тя маркира предишната бележка.

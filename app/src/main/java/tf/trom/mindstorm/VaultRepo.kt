@@ -32,6 +32,17 @@ object VaultRepo {
         rev.update { it + 1 }
     }
 
+    /** Scrie un fișier care nu e notă Markdown (de ex. .canvas), fără să-l pună în index. */
+    @Synchronized
+    fun saveRaw(path: String, text: String) { VaultStore.save(dir, path, text) }
+
+    /** Doar pentru modul demo: golește vault-ul. */
+    @Synchronized
+    fun clear() {
+        for (p in vault.paths) { VaultStore.delete(dir, p); vault.remove(p) }
+        rev.update { it + 1 }
+    }
+
     @Synchronized
     fun delete(path: String) {
         VaultStore.delete(dir, path)

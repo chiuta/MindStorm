@@ -17,7 +17,7 @@ jobs:
   android:
     if: inputs.platform != 'ios'
     runs-on: ubuntu-26.04
-    timeout-minutes: 120
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -43,19 +43,27 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Emulator Android (API 34) și capturi
+        timeout-minutes: 45
         run: |
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          # AVD într-un loc cunoscut: fără asta, avdmanager și emulator pot căuta în dosare diferite
+          # (cauza blocajului din 29 nov: „Unknown AVD name", iar adb wait-for-device aștepta la nesfârșit)
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           ls -l /dev/kvm || true
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "emulator" "platform-tools" "system-images;android-34;google_apis;x86_64" > /dev/null
           echo no | avdmanager create avd -n shots -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force
+          emulator -list-avds
           nohup emulator -avd shots -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel on > emu.log 2>&1 &
-          adb wait-for-device
+          sleep 15
+          if ! pgrep -f "qemu-system|emulator" > /dev/null; then echo "Emulatorul s-a oprit:"; cat emu.log; exit 1; fi
+          timeout 600 adb wait-for-device || { echo "adb nu vede emulatorul"; cat emu.log; exit 1; }
           for i in $(seq 1 120); do
             [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break
             sleep 5
           done
-          adb shell getprop sys.boot_completed
+          [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { echo "Emulatorul nu a pornit"; tail -30 emu.log; exit 1; }
           adb shell settings put global window_animation_scale 0
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
@@ -113,7 +121,7 @@ jobs:
           xcrun simctl install booted "$APP"
           mkdir -p shots-raw docs/shots/ios
           for l in en ro fr it es pt de hu bg cs el hr mk pl ru sk sr uk tr sq hy eo la crh rmy rue yi; do
-            for s in home new live session importance speaker export settings settings2; do
+            for s in home new live session importance speaker export settings settings2 vault vaultnote vaultgraph; do
               xcrun simctl launch --terminate-running-process booted tf.trom.mindstorm -shot "$s" -lang "$l" > /dev/null
               sleep 5
               xcrun simctl io booted screenshot --type=png "shots-raw/$l-$s.png" > /dev/null 2>&1

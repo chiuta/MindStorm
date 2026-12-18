@@ -58,6 +58,24 @@ Govorni modeli za preuzimanje, zadržavanje ili brisanje zvuka, drugi prolaz naj
 
 <img src="docs/shots/android/hr-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-settings2.webp" width="240" alt="iPhone">
 
+## 10. Trezor
+
+Trezor: obične Markdown bilješke. Pretražujte operatorima (tag:#x, path:, "phrase", -word, OR), otvorite današnju bilješku ili ovamo pošaljite bilo koji sastanak.
+
+<img src="docs/shots/android/hr-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-vault.webp" width="240" alt="iPhone">
+
+## 11. Pregled
+
+Pregled s [[links]], ugrađenim odjeljcima, zadacima i istaknutim okvirima. Kartica Poveznice prikazuje povratne poveznice, nepovezana spominjanja i bilješke koje nedostaju.
+
+<img src="docs/shots/android/hr-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Graf
+
+Graf vaših bilješki: dodirnite čvor da ga otvorite. Svaka bilješka ima i svoj lokalni graf.
+
+<img src="docs/shots/android/hr-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Glasovne naredbe
 
 Počnite riječju-naredbom i oznakom, npr. «%1$s …». Izgovorena sama, označava prethodnu bilješku.

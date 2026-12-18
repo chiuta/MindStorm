@@ -20,6 +20,7 @@ MINDSTORM ist eine private Android/iOS-App für Besprechungen unter Gesellschaft
 - **Wer hat was gesagt** — Teilnehmer hinzufügen und antippen, wer spricht; Notizen nach Sprecher, Wichtigkeit oder Typ ansehen.
 - **Direkt in CartaColibri** — Ein Markdown-Bericht mit Schlagwörtern plus die Importdatei, die CartaColibri liest: Ihre Sitzungen werden durchsuchbare, zitierfähige Dokumente.
 - **Privat und offen** — Kein Konto, keine Cloud, keine Werbung, kein Tracking. Apache-2.0-Lizenz, von Grund auf geschrieben.
+- **Tresor: verknüpfte Notizen** — Ein lokales Markdown-Notizbuch neben Ihren Besprechungen: [[links]], Backlinks, Schlagwörter, Suche, Abfragen, Graph, Karteikarten. Senden Sie jede Besprechung dorthin.
 
 ## So funktioniert es
 

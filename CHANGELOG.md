@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-- Vault mode (clean-room): Markdown notes with wiki links, backlinks, tags, properties, search operators, queries, tasks, daily notes, graph, flashcards, publish as web pages, send a meeting to the vault. Android and iOS. See VAULT.md.
+- Vault mode (clean-room): Markdown notes with wiki links, backlinks, tags, properties, search operators, queries, tasks, daily notes, graph, flashcards, publish as web pages, send a meeting to the vault, outliner buttons (indent, outdent, move, to-do cycle), Kanban boards in plain Markdown, JSON Canvas export, note templates. Android and iOS. See VAULT.md.
 
 ## 0.2.0
 - Audio is now kept on the phone by default (Settings: 7 days / delete after transcription); playback speed 0.75× / 1× / 1.5× on the ▶ button; iOS app; direct download links; presentation page with section links.

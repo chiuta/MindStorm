@@ -58,6 +58,24 @@ Hlasové modely na stiahnutie, uchovanie alebo zmazanie zvuku, druhý prechod s 
 
 <img src="docs/shots/android/sk-settings2.webp" width="240" alt="Android"> <img src="docs/shots/ios/sk-settings2.webp" width="240" alt="iPhone">
 
+## 10. Trezor
+
+Trezor: obyčajné Markdown poznámky. Hľadajte pomocou operátorov (tag:#x, path:, "phrase", -word, OR), otvorte dnešnú poznámku alebo sem pošlite akékoľvek rokovanie.
+
+<img src="docs/shots/android/sk-vault.webp" width="240" alt="Android"> <img src="docs/shots/ios/sk-vault.webp" width="240" alt="iPhone">
+
+## 11. Náhľad
+
+Náhľad s [[links]], vloženými sekciami, úlohami a zvýraznenými blokmi. Karta Odkazy ukazuje spätné odkazy, nepropojené zmienky a chýbajúce poznámky.
+
+<img src="docs/shots/android/sk-vaultnote.webp" width="240" alt="Android"> <img src="docs/shots/ios/sk-vaultnote.webp" width="240" alt="iPhone">
+
+## 12. Graf
+
+Graf vašich poznámok: ťuknutím na uzol ho otvoríte. Každá poznámka má aj vlastný lokálny graf.
+
+<img src="docs/shots/android/sk-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/sk-vaultgraph.webp" width="240" alt="iPhone">
+
 ## Hlasové príkazy
 
 Začnite príkazovým slovom a štítkom, napr. «%1$s …». Povedané samostatne označí predchádzajúcu poznámku.

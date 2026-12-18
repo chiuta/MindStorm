@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -48,7 +50,13 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import tf.trom.mindstorm.core.vault.CanvasIo
+import tf.trom.mindstorm.core.vault.Column as KColumn
+import tf.trom.mindstorm.core.vault.Kanban
+import tf.trom.mindstorm.core.vault.LineOps
 import tf.trom.mindstorm.core.vault.Cards
 import tf.trom.mindstorm.core.vault.Graph
 import tf.trom.mindstorm.core.vault.Html
@@ -65,9 +73,10 @@ private enum class VTab { NOTES, TASKS, TAGS, GRAPH, CARDS, QUERY }
 fun VaultScreen(onBack: () -> Unit) {
     val rev by VaultRepo.rev.collectAsState()
     val ctx = LocalContext.current
-    var tab by remember { mutableStateOf(VTab.NOTES) }
-    var open by remember { mutableStateOf<String?>(null) }
+    var tab by remember { mutableStateOf(if (Demo.shot == "vaultgraph") VTab.GRAPH else VTab.NOTES) }
+    var open by remember { mutableStateOf<String?>(if (Demo.shot == "vaultnote") "Launch.md" else null) }
     var creating by remember { mutableStateOf(false) }
+    var creatingBoard by remember { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
     val v = VaultRepo.vault
     if (rev < 0) return
@@ -127,26 +136,44 @@ fun VaultScreen(onBack: () -> Unit) {
                     java.util.zip.ZipOutputStream(z).use { zo -> Html.site(v).forEach { (n, h) -> zo.putNextEntry(java.util.zip.ZipEntry(n)); zo.write(h.toByteArray()); zo.closeEntry() } }
                     Exporter.shareBytes(ctx, "vault-web.zip", z.toByteArray(), "application/zip")
                 }, Modifier.fillMaxWidth()) { Text(I18n.t("v_publish")) }
+                OutlinedButton(onClick = { menu = false; creatingBoard = true }, Modifier.fillMaxWidth()) { Text(I18n.t("v_board")) }
                 OutlinedButton(onClick = { menu = false; VaultRepo.createMissing() }, Modifier.fillMaxWidth()) { Text(I18n.t("v_create_missing")) }
                 Text(I18n.t("v_mode_clean"), style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = { TextButton(onClick = { menu = false }) { Text(I18n.t("ok")) } },
     )
-    if (creating) NewNoteDialog(onDismiss = { creating = false }, onCreate = { p -> creating = false; open = p })
+    if (creating) NewNoteDialog(false, onDismiss = { creating = false }, onCreate = { p -> creating = false; open = p })
+    if (creatingBoard) NewNoteDialog(true, onDismiss = { creatingBoard = false }, onCreate = { p -> creatingBoard = false; open = p })
 }
 
 @Composable
-private fun NewNoteDialog(onDismiss: () -> Unit, onCreate: (String) -> Unit) {
+private fun NewNoteDialog(board: Boolean, onDismiss: () -> Unit, onCreate: (String) -> Unit) {
     var title by remember { mutableStateOf("") }
+    var tpl by remember { mutableStateOf<String?>(null) }
+    val templates = if (board) emptyList() else VaultRepo.vault.paths.filter { it.startsWith("Templates/") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(I18n.t("v_new")) },
-        text = { OutlinedTextField(title, { title = it }, label = { Text(I18n.t("v_title")) }, singleLine = true, modifier = Modifier.fillMaxWidth()) },
+        title = { Text(I18n.t(if (board) "v_board" else "v_new")) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(title, { title = it }, label = { Text(I18n.t("v_title")) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                if (templates.isNotEmpty()) ScrollChips {
+                    templates.forEach { t -> FilterChip(selected = tpl == t, onClick = { tpl = if (tpl == t) null else t }, label = { Text(Md.baseName(t)) }) }
+                }
+            }
+        },
         confirmButton = {
             TextButton(enabled = title.isNotBlank(), onClick = {
                 val p = title.trim().replace(Regex("""[\\:*?"<>|#^\[\]]"""), " ").trim().let { if (it.endsWith(".md")) it else "$it.md" }
-                if (VaultRepo.vault.text(p) == null) VaultRepo.save(p, "# ${Md.baseName(p)}\n\n")
+                if (VaultRepo.vault.text(p) == null) {
+                    val body = when {
+                        board -> Kanban.TEMPLATE
+                        tpl != null -> VaultRepo.vault.applyTemplate(VaultRepo.vault.text(tpl!!) ?: "", Md.baseName(p), VaultRepo.today())
+                        else -> "# ${Md.baseName(p)}\n\n"
+                    }
+                    VaultRepo.save(p, body)
+                }
                 onCreate(p)
             }) { Text(I18n.t("start")) }
         },
@@ -259,14 +286,15 @@ private fun QueryTab(onOpen: (String) -> Unit) {
     }
 }
 
-private enum class NTab { EDIT, PREVIEW, LINKS, GRAPH }
+private enum class NTab { EDIT, PREVIEW, BOARD, LINKS, GRAPH }
 
 @Composable
 private fun NoteScreen(path: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
     val rev by VaultRepo.rev.collectAsState()
     val v = VaultRepo.vault
-    var tab by remember { mutableStateOf(NTab.EDIT) }
-    var text by remember(path) { mutableStateOf(v.text(path) ?: "") }
+    var tab by remember { mutableStateOf(if (Demo.shot == "vaultnote") NTab.PREVIEW else NTab.EDIT) }
+    var field by remember(path) { mutableStateOf(TextFieldValue(v.text(path) ?: "")) }
+    val text = field.text
     var renaming by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
     if (rev < 0) return
@@ -282,17 +310,38 @@ private fun NoteScreen(path: String, onBack: () -> Unit, onOpen: (String) -> Uni
     }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
             ScrollChips {
-                NTab.entries.forEach { t ->
+                NTab.entries.filter { it != NTab.BOARD || Kanban.isBoard(text) }.forEach { t ->
                     FilterChip(selected = tab == t, onClick = { if (tab == NTab.EDIT) VaultRepo.save(path, text); tab = t }, label = { Text(I18n.t(when (t) {
-                        NTab.EDIT -> "v_edit"; NTab.PREVIEW -> "v_preview"; NTab.LINKS -> "v_links"; NTab.GRAPH -> "v_graph"
+                        NTab.EDIT -> "v_edit"; NTab.PREVIEW -> "v_preview"; NTab.BOARD -> "v_board"; NTab.LINKS -> "v_links"; NTab.GRAPH -> "v_graph"
                     })) })
                 }
             }
             when (tab) {
-                NTab.EDIT -> OutlinedTextField(text, { text = it }, modifier = Modifier.fillMaxSize().padding(8.dp))
+                NTab.EDIT -> Column(Modifier.fillMaxSize()) {
+                    ScrollChips {
+                        fun edit(op: (String, Int) -> Pair<String, Int>) {
+                            val (nt, nl) = op(field.text, LineOps.lineAt(field.text, field.selection.start))
+                            val end = LineOps.offsetOf(nt, nl) + nt.split("\n")[nl].length
+                            field = TextFieldValue(nt, TextRange(end.coerceAtMost(nt.length)))
+                        }
+                        OutlinedButton(onClick = { edit { t, l -> LineOps.indent(t, l) } }) { Text("⇥") }
+                        OutlinedButton(onClick = { edit { t, l -> LineOps.outdent(t, l) } }) { Text("⇤") }
+                        OutlinedButton(onClick = { edit { t, l -> LineOps.move(t, l, -1) } }) { Text("↑") }
+                        OutlinedButton(onClick = { edit { t, l -> LineOps.move(t, l, 1) } }) { Text("↓") }
+                        OutlinedButton(onClick = { edit { t, l -> LineOps.cycleTodo(t, l) } }) { Text("☑") }
+                    }
+                    OutlinedTextField(field, { field = it }, modifier = Modifier.fillMaxSize().padding(8.dp))
+                }
+                NTab.BOARD -> BoardView(text, onChange = { nt -> field = TextFieldValue(nt); VaultRepo.save(path, nt) })
                 NTab.PREVIEW -> Preview(path, text, onOpen)
                 NTab.LINKS -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp)) {
                     Text(I18n.t("v_words", v.words(path)), style = MaterialTheme.typography.bodySmall)
+                    val ctx = LocalContext.current
+                    OutlinedButton(onClick = {
+                        val name = Md.baseName(path) + ".canvas"
+                        VaultRepo.saveRaw(name, CanvasIo.write(CanvasIo.fromGraph(v.localGraph(path, 2), path)))
+                        Toast.makeText(ctx, I18n.t("v_saved", name), Toast.LENGTH_SHORT).show()
+                    }) { Text(I18n.t("v_canvas")) }
                     LinkList(I18n.t("v_backlinks"), v.backlinks(path).map { it.from }.distinct(), onOpen)
                     LinkList(I18n.t("v_outgoing"), v.outgoing(path).mapNotNull { v.resolve(it.target, path) }.distinct(), onOpen)
                     LinkList(I18n.t("v_unlinked"), v.unlinkedMentions(path), onOpen)
@@ -392,6 +441,40 @@ private fun GraphView(g: Graph, center: String?, onOpen: (String) -> Unit, modif
             val p = pos(i, size.width, size.height)
             drawCircle(if (g.nodes[i] == center) dot else color, if (g.nodes[i] == center) 18f else 11f, p)
             drawContext.canvas.nativeCanvas.drawText(Md.baseName(g.nodes[i]).take(18), p.x + 14f, p.y - 12f, paint)
+        }
+    }
+}
+
+/** Tablă Kanban: coloane `## Nume` cu carduri `- [ ] text`; mutarea unui card rescrie nota. */
+@Composable
+private fun BoardView(text: String, onChange: (String) -> Unit) {
+    val cols = Kanban.parse(text)
+    var adding by remember { mutableStateOf(mapOf<Int, String>()) }
+    Row(Modifier.fillMaxSize().horizontalScroll(rememberScrollState()).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        cols.forEachIndexed { ci, c ->
+            Card(Modifier.width(230.dp)) {
+                Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(c.name + " (" + c.cards.size + ")", style = MaterialTheme.typography.titleSmall)
+                    c.cards.forEachIndexed { i, card ->
+                        Card(Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(8.dp)) {
+                                Text(card)
+                                Row {
+                                    if (ci > 0) TextButton(onClick = { onChange(Kanban.rewrite(text, Kanban.move(cols, ci, i, ci - 1))) }) { Text("←") }
+                                    if (ci < cols.size - 1) TextButton(onClick = { onChange(Kanban.rewrite(text, Kanban.move(cols, ci, i, ci + 1))) }) { Text("→") }
+                                    TextButton(onClick = { onChange(Kanban.rewrite(text, cols.mapIndexed { k, x -> if (k == ci) KColumn(x.name, x.cards.filterIndexed { j, _ -> j != i }) else x })) }) { Text("✕") }
+                                }
+                            }
+                        }
+                    }
+                    OutlinedTextField(adding[ci] ?: "", { adding = adding + (ci to it) }, singleLine = true, label = { Text("+") }, modifier = Modifier.fillMaxWidth())
+                    TextButton(enabled = (adding[ci] ?: "").isNotBlank(), onClick = {
+                        val add = (adding[ci] ?: "").trim()
+                        adding = adding - ci
+                        onChange(Kanban.rewrite(text, cols.mapIndexed { k, x -> if (k == ci) KColumn(x.name, x.cards + add) else x }))
+                    }) { Text(I18n.t("add")) }
+                }
+            }
         }
     }
 }
