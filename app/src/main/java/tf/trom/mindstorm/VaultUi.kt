@@ -57,7 +57,10 @@ import tf.trom.mindstorm.core.vault.CanvasIo
 import tf.trom.mindstorm.core.vault.Column as KColumn
 import tf.trom.mindstorm.core.vault.Kanban
 import tf.trom.mindstorm.core.vault.LineOps
+import tf.trom.mindstorm.core.vault.Act
 import tf.trom.mindstorm.core.vault.Cards
+import tf.trom.mindstorm.core.vault.Commands
+import tf.trom.mindstorm.core.vault.Out
 import tf.trom.mindstorm.core.vault.Graph
 import tf.trom.mindstorm.core.vault.Html
 import tf.trom.mindstorm.core.vault.Md
@@ -78,6 +81,9 @@ fun VaultScreen(onBack: () -> Unit) {
     var creating by remember { mutableStateOf(false) }
     var creatingBoard by remember { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
+    var palette by remember { mutableStateOf(false) }
+    var optionsOpen by remember { mutableStateOf(false) }
+    var report by remember { mutableStateOf<tf.trom.mindstorm.core.vault.Report?>(null) }
     val v = VaultRepo.vault
     if (rev < 0) return
 
@@ -88,15 +94,22 @@ fun VaultScreen(onBack: () -> Unit) {
         }
     }
 
-    BackHandler { if (open != null) open = null else onBack() }
+    BackHandler { if (report != null) report = null else if (optionsOpen) optionsOpen = false else if (open != null) open = null else onBack() }
     val path = open
+    if (optionsOpen) { OptionsScreen(onBack = { optionsOpen = false }); return }
     if (path != null) { NoteScreen(path, onBack = { open = null }, onOpen = { open = it }); return }
+    val rp = report
+    if (rp != null) {
+        ReportScreen(rp, onOpen = { report = null; open = it }, onAct = { a -> runAct(ctx, a, onOpen = { report = null; open = it }, onReport = { report = it }) }, onClose = { report = null })
+        return
+    }
 
     Scaffold(topBar = {
         TopAppBar(
             title = { Text(I18n.t("v_vault")) },
             navigationIcon = { TextButton(onClick = onBack) { Text("←") } },
             actions = {
+                TextButton(onClick = { palette = true }) { Text("⌘") }
                 TextButton(onClick = { open = VaultRepo.daily() }) { Text(I18n.t("v_daily")) }
                 TextButton(onClick = { creating = true }) { Text("+") }
                 TextButton(onClick = { menu = true }) { Text("⋮") }
@@ -138,13 +151,24 @@ fun VaultScreen(onBack: () -> Unit) {
                 }, Modifier.fillMaxWidth()) { Text(I18n.t("v_publish")) }
                 OutlinedButton(onClick = { menu = false; creatingBoard = true }, Modifier.fillMaxWidth()) { Text(I18n.t("v_board")) }
                 OutlinedButton(onClick = { menu = false; VaultRepo.createMissing() }, Modifier.fillMaxWidth()) { Text(I18n.t("v_create_missing")) }
+                OutlinedButton(onClick = { menu = false; optionsOpen = true }, Modifier.fillMaxWidth()) { Text(I18n.t("v_options")) }
                 Text(I18n.t("v_mode_clean"), style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = { TextButton(onClick = { menu = false }) { Text(I18n.t("ok")) } },
     )
+    if (palette) CommandPalette(
+        ctx = { VaultRepo.ctx(null, "", 0, 0, VaultCmds.clip(ctx)) }, hasNote = false, onDismiss = { palette = false },
+        onOut = { out -> VaultCmds.apply(ctx, out, onEdit = {}, onOpen = { open = it }, onReport = { report = it }) },
+    )
     if (creating) NewNoteDialog(false, onDismiss = { creating = false }, onCreate = { p -> creating = false; open = p })
     if (creatingBoard) NewNoteDialog(true, onDismiss = { creatingBoard = false }, onCreate = { p -> creatingBoard = false; open = p })
+}
+
+/** O atingere într-un raport: rulează comanda fără notă deschisă. */
+private fun runAct(c: android.content.Context, a: Act, onOpen: (String) -> Unit, onReport: (tf.trom.mindstorm.core.vault.Report) -> Unit) {
+    val out = Commands.run(a.cmd, VaultRepo.ctx(null, "", 0, 0, VaultCmds.clip(c)), a.args)
+    VaultCmds.apply(c, out, onEdit = {}, onOpen = onOpen, onReport = onReport)
 }
 
 @Composable
@@ -297,12 +321,33 @@ private fun NoteScreen(path: String, onBack: () -> Unit, onOpen: (String) -> Uni
     val text = field.text
     var renaming by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
+    var palette by remember { mutableStateOf(false) }
+    var report by remember { mutableStateOf<tf.trom.mindstorm.core.vault.Report?>(null) }
+    val lc = LocalContext.current
     if (rev < 0) return
+    BackHandler { if (report != null) report = null else { VaultRepo.save(path, field.text); onBack() } }
+    fun applyOut(out: Out) = VaultCmds.apply(lc, out,
+        onEdit = { e -> field = TextFieldValue(e.text, TextRange(e.s.coerceIn(0, e.text.length), e.e.coerceIn(0, e.text.length))) },
+        onOpen = { VaultRepo.save(path, field.text); onOpen(it) },
+        onReport = { report = it },
+        onPut = { p ->
+            // dacă o comandă a rescris nota deschisă, editorul preia textul nou
+            if (p.write.any { it.first == path }) VaultRepo.vault.text(path)?.let { t -> field = TextFieldValue(t, TextRange(field.selection.start.coerceIn(0, t.length))) }
+        })
+    fun runCmd(id: String) = applyOut(Commands.run(id, VaultRepo.ctx(path, field.text, field.selection.start, field.selection.end, VaultCmds.clip(lc)), emptyMap()))
+    val rp = report
+    if (rp != null) {
+        ReportScreen(rp, onOpen = { report = null; VaultRepo.save(path, field.text); onOpen(it) },
+            onAct = { a -> VaultRepo.save(path, field.text); applyOut(Commands.run(a.cmd, VaultRepo.ctx(path, field.text, field.selection.start, field.selection.end, VaultCmds.clip(lc)), a.args)) },
+            onClose = { report = null })
+        return
+    }
     Scaffold(topBar = {
         TopAppBar(
             title = { Text(Md.baseName(path), maxLines = 1) },
             navigationIcon = { TextButton(onClick = { VaultRepo.save(path, text); onBack() }) { Text("←") } },
             actions = {
+                TextButton(onClick = { VaultRepo.save(path, field.text); palette = true }) { Text("⌘") }
                 TextButton(onClick = { renaming = true }) { Text("✎") }
                 TextButton(onClick = { deleting = true }) { Text("✕") }
             },
@@ -319,6 +364,13 @@ private fun NoteScreen(path: String, onBack: () -> Unit, onOpen: (String) -> Uni
             when (tab) {
                 NTab.EDIT -> Column(Modifier.fillMaxSize()) {
                     ScrollChips {
+                        OutlinedButton(onClick = { VaultRepo.save(path, field.text); palette = true }) { Text("⌘") }
+                        if (VaultRepo.options.on("format")) {
+                            OutlinedButton(onClick = { runCmd("bold") }) { Text("B") }
+                            OutlinedButton(onClick = { runCmd("italic") }) { Text("I") }
+                            OutlinedButton(onClick = { runCmd("wikilink") }) { Text("[[ ]]") }
+                            OutlinedButton(onClick = { runCmd("code") }) { Text("<>") }
+                        }
                         fun edit(op: (String, Int) -> Pair<String, Int>) {
                             val (nt, nl) = op(field.text, LineOps.lineAt(field.text, field.selection.start))
                             val end = LineOps.offsetOf(nt, nl) + nt.split("\n")[nl].length
@@ -370,6 +422,10 @@ private fun NoteScreen(path: String, onBack: () -> Unit, onOpen: (String) -> Uni
         )
     }
     if (deleting) ConfirmDialog(I18n.t("confirm_delete") + "\n" + Md.baseName(path), onYes = { deleting = false; VaultRepo.delete(path); onBack() }, onNo = { deleting = false })
+    if (palette) CommandPalette(
+        ctx = { VaultRepo.ctx(path, field.text, field.selection.start, field.selection.end, VaultCmds.clip(lc)) }, hasNote = true,
+        onDismiss = { palette = false }, onOut = { applyOut(it) },
+    )
 }
 
 @Composable

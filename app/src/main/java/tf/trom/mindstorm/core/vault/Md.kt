@@ -62,6 +62,15 @@ object Md {
         return v
     }
 
+    private val wikiTok = Regex("""\[\[[^\[\]\n]+]]""")
+
+    /** Valoare formată doar din `[[legături]]` (scrise fără ghilimele, cu sau fără virgule): lista lor; altfel null. */
+    private fun wikiOnly(rest: String): List<String>? {
+        val toks = wikiTok.findAll(rest).map { it.value }.toList()
+        if (toks.isEmpty()) return null
+        return if (wikiTok.replace(rest, "").replace(",", "").isBlank()) toks else null
+    }
+
     fun parseProps(lines: List<String>): Map<String, Any> {
         val out = LinkedHashMap<String, Any>()
         var key: String? = null
@@ -80,6 +89,7 @@ object Md {
             val rest = raw.substring(i + 1).trim()
             when {
                 rest.isEmpty() -> out[key] = mutableListOf<Any>()
+                wikiOnly(rest) != null -> wikiOnly(rest)!!.let { t -> out[key] = if (t.size == 1) t[0] else t.toMutableList<Any>() }
                 rest.startsWith("[") && rest.endsWith("]") ->
                     out[key] = rest.substring(1, rest.length - 1).split(",").map { it.trim() }.filter { it.isNotEmpty() }.map { scalar(it) }.toMutableList()
                 else -> out[key] = scalar(rest)

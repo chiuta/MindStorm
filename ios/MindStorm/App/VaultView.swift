@@ -14,6 +14,9 @@ struct VaultView: View {
     @State private var pendingTemplate: String? = nil
     @State private var newTitle = ""
     @State private var shareItem: ShareFile? = nil
+    @State private var palette = false
+    @State private var optionsOpen = false
+    @StateObject private var pres = OutPresenter()
 
     private var v: Vault { repo.vault }
 
@@ -32,8 +35,21 @@ struct VaultView: View {
         }
         .navigationTitle(t.t("v_vault"))
         .navigationDestination(item: $open) { NoteView(path: $0) }
+        .navigationDestination(isPresented: $optionsOpen) { OptionsView() }
+        .navigationDestination(item: $pres.report) { _ in
+            ReportView(pres: pres, onOpen: { p in pres.report = nil; pres.later { open = p } }, onAct: { a in runAct(a) })
+        }
         .sheet(item: $shareItem) { ShareSheet(url: $0.url) }
+        .sheet(item: $pres.shareItem) { ShareSheet(url: $0.url) }
+        .sheet(isPresented: $palette) {
+            PaletteView(hasNote: false, ctx: { repo.ctx(path: nil, text: "", s: 0, e: 0, clip: VaultCmds.clip()) }, close: { palette = false }, onOut: { out in applyOut(out) })
+                .environmentObject(t)
+        }
+        .toast($pres.toast)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { palette = true } label: { Image(systemName: "command") }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button(t.t("v_daily")) { open = repo.daily() }
@@ -46,6 +62,7 @@ struct VaultView: View {
                     }
                     Button(t.t("v_board")) { creatingBoard = true }
                     Button(t.t("v_create_missing")) { repo.createMissing() }
+                    Button(t.t("v_options")) { optionsOpen = true }
                     Button(t.t("v_export")) { shareItem = repo.vaultZip() }
                     Button(t.t("v_publish")) { shareItem = repo.siteZip() }
                 } label: { Image(systemName: "ellipsis.circle") }
@@ -61,6 +78,14 @@ struct VaultView: View {
             Button(t.t("cancel"), role: .cancel) { newTitle = "" }
             Button(t.t("start")) { create(board: true) }
         }
+    }
+
+    private func applyOut(_ out: Out) {
+        pres.apply(out, onEdit: { _, _, _ in }, onOpen: { p in pres.later { open = p } })
+    }
+
+    private func runAct(_ a: Act) {
+        applyOut(Commands.run(a.cmd, repo.ctx(path: nil, text: "", s: 0, e: 0, clip: VaultCmds.clip()), a.args))
     }
 
     private func create(board: Bool) {
@@ -231,12 +256,14 @@ struct NoteView: View {
     @EnvironmentObject var t: I18n
     @ObservedObject private var repo = VaultRepo.shared
     @State private var text = ""
-    @State private var cursor = 0
+    @State private var sel = TextSel()
     @State private var mode = Demo.shot == "vaultnote" ? 1 : 0
     @State private var open: String? = nil
     @State private var renaming = false
     @State private var newName = ""
     @State private var deleting = false
+    @State private var palette = false
+    @StateObject private var pres = OutPresenter()
     @Environment(\.dismiss) private var dismiss
 
     private var v: Vault { repo.vault }
@@ -251,15 +278,23 @@ struct NoteView: View {
             switch mode {
             case 0:
                 VStack(spacing: 0) {
-                    HStack {
-                        Button("⇥") { edit { LineOps.indent($0, $1) } }
-                        Button("⇤") { edit { LineOps.outdent($0, $1) } }
-                        Button("↑") { edit { LineOps.move($0, $1, -1) } }
-                        Button("↓") { edit { LineOps.move($0, $1, 1) } }
-                        Button("☑") { edit { LineOps.cycleTodo($0, $1) } }
-                        Spacer()
-                    }.buttonStyle(.bordered).padding(.horizontal, 8)
-                    CodeEditor(text: $text, cursor: $cursor).padding(.horizontal, 6)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack {
+                            Button("⌘") { repo.save(path, text); palette = true }
+                            if repo.options.on("format") {
+                                Button("B") { runCmd("bold") }
+                                Button("I") { runCmd("italic") }
+                                Button("[[ ]]") { runCmd("wikilink") }
+                                Button("<>") { runCmd("code") }
+                            }
+                            Button("⇥") { edit { LineOps.indent($0, $1) } }
+                            Button("⇤") { edit { LineOps.outdent($0, $1) } }
+                            Button("↑") { edit { LineOps.move($0, $1, -1) } }
+                            Button("↓") { edit { LineOps.move($0, $1, 1) } }
+                            Button("☑") { edit { LineOps.cycleTodo($0, $1) } }
+                        }.buttonStyle(.bordered).padding(.horizontal, 8)
+                    }
+                    CodeEditor(text: $text, sel: $sel).padding(.horizontal, 6)
                 }
             case 4: BoardView(text: text) { nt in text = nt; repo.save(path, nt) }
             case 1: preview
@@ -269,10 +304,22 @@ struct NoteView: View {
         }
         .navigationTitle(Md.baseName(path)).navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $open) { NoteView(path: $0) }
+        .navigationDestination(item: $pres.report) { _ in
+            ReportView(pres: pres, onOpen: { p in pres.report = nil; pres.later { open = p } }, onAct: { a in runAct(a) })
+        }
+        .sheet(item: $pres.shareItem) { ShareSheet(url: $0.url) }
+        .sheet(isPresented: $palette) {
+            PaletteView(hasNote: true, ctx: { noteCtx() }, close: { palette = false }, onOut: { out in applyOut(out) })
+                .environmentObject(t)
+        }
+        .toast($pres.toast)
         .onAppear { text = v.text(path) ?? "" }
         .onChange(of: mode) { _ in repo.save(path, text) }
         .onDisappear { if repo.vault.text(path) != nil { repo.save(path, text) } }
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { repo.save(path, text); palette = true } label: { Image(systemName: "command") }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button(t.t("v_rename")) { newName = path.removingSuffix(".md"); renaming = true }
@@ -298,10 +345,35 @@ struct NoteView: View {
     }
 
     private func edit(_ op: (String, Int) -> (String, Int)) {
-        let (nt, nl) = op(text, LineOps.lineAt(text, cursor))
+        let (nt, nl) = op(text, LineOps.lineAt(text, sel.s))
         text = nt
         let ls = nt.lines
-        cursor = LineOps.offsetOf(nt, nl) + (nl < ls.count ? ls[nl].count : 0)
+        let c = LineOps.offsetOf(nt, nl) + (nl < ls.count ? ls[nl].count : 0)
+        sel = TextSel(s: c, e: c)
+    }
+
+    private func noteCtx() -> Ctx { repo.ctx(path: path, text: text, s: sel.s, e: sel.e, clip: VaultCmds.clip()) }
+
+    private func applyOut(_ out: Out) {
+        pres.apply(out, onEdit: { nt, s, e in
+            text = nt
+            let n = nt.count
+            sel = TextSel(s: max(0, min(s, n)), e: max(0, min(e, n)))
+        }, onOpen: { p in repo.save(path, text); pres.later { open = p } }, onPut: { writes in
+            // dacă o comandă a rescris nota deschisă, editorul preia textul nou
+            if writes.contains(where: { $0.0 == path }), let nt = repo.vault.text(path) {
+                text = nt
+                let n = nt.count
+                sel = TextSel(s: min(sel.s, n), e: min(sel.e, n))
+            }
+        })
+    }
+
+    private func runCmd(_ id: String) { applyOut(Commands.run(id, noteCtx(), [:])) }
+
+    private func runAct(_ a: Act) {
+        repo.save(path, text)
+        applyOut(Commands.run(a.cmd, noteCtx(), a.args))
     }
 
     private var preview: some View {
@@ -343,11 +415,16 @@ struct NoteView: View {
     }
 }
 
-/// Editor de text cu acces la poziția cursorului (TextEditor din iOS 17 nu o expune).
+/// Selecția din editor, în caractere (nu în unități UTF-16); `s == e` înseamnă doar cursor.
+struct TextSel: Equatable {
+    var s = 0
+    var e = 0
+}
+
+/// Editor de text cu acces la selecție (TextEditor din iOS 17 nu o expune).
 struct CodeEditor: UIViewRepresentable {
     @Binding var text: String
-    /// Poziția cursorului în caractere (nu în unități UTF-16).
-    @Binding var cursor: Int
+    @Binding var sel: TextSel
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -356,15 +433,25 @@ struct CodeEditor: UIViewRepresentable {
         v.delegate = context.coordinator
         v.font = UIFont.monospacedSystemFont(ofSize: 15, weight: .regular)
         v.backgroundColor = .clear
+        v.autocapitalizationType = .none
         v.text = text
         return v
     }
 
     func updateUIView(_ v: UITextView, context: Context) {
-        context.coordinator.parent = self
-        if v.text != text { v.text = text }
-        let want = CodeEditor.utf16(text, cursor)
-        if v.selectedRange.location != want || v.selectedRange.length != 0 { v.selectedRange = NSRange(location: want, length: 0) }
+        let c = context.coordinator
+        c.parent = self
+        var apply = false
+        if v.text != text { v.text = text; apply = true }
+        // selecția se impune doar când a schimbat-o aplicația (nu când vine din editor, ca să nu sară cursorul)
+        if sel != c.lastSeen { apply = true }
+        c.lastSeen = sel
+        if apply {
+            let a = CodeEditor.utf16(text, sel.s)
+            let b = CodeEditor.utf16(text, sel.e)
+            let want = NSRange(location: min(a, b), length: abs(b - a))
+            if v.selectedRange != want { v.selectedRange = want }
+        }
     }
 
     /// Poziție UTF-16 (UITextView) -> număr de caractere (Swift).
@@ -380,11 +467,13 @@ struct CodeEditor: UIViewRepresentable {
 
     final class Coordinator: NSObject, UITextViewDelegate {
         var parent: CodeEditor
+        var lastSeen = TextSel()
         init(_ p: CodeEditor) { parent = p }
         func textViewDidChange(_ tv: UITextView) { parent.text = tv.text }
         func textViewDidChangeSelection(_ tv: UITextView) {
-            let n = CodeEditor.chars(tv.text, tv.selectedRange.location)
-            if parent.cursor != n { DispatchQueue.main.async { self.parent.cursor = n } }
+            let r = tv.selectedRange
+            let n = TextSel(s: CodeEditor.chars(tv.text, r.location), e: CodeEditor.chars(tv.text, r.location + r.length))
+            if parent.sel != n { DispatchQueue.main.async { self.parent.sel = n } }
         }
     }
 }

@@ -80,7 +80,10 @@ final class I18n: ObservableObject {
 
     func name(of c: String) -> String { I18n.langs.first { $0.0 == c }?.1 ?? c }
 
-    func t(_ key: String, _ args: Any...) -> String {
+    func t(_ key: String, _ args: Any...) -> String { t(key, list: args) }
+
+    /// Ca `t(_:_:)`, cu argumentele deja într-o listă (pentru texte de forma `@cheie|arg1|arg2`).
+    func t(_ key: String, list args: [Any]) -> String {
         var s = cur[key] ?? en[key] ?? key
         for (i, a) in args.enumerated() {
             s = s.replacingOccurrences(of: "%\(i + 1)$d", with: "\(a)").replacingOccurrences(of: "%\(i + 1)$s", with: "\(a)")

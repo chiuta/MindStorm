@@ -7,17 +7,48 @@ final class VaultRepo: ObservableObject {
     @Published private(set) var rev = 0
     private(set) var vault = Vault()
     private let dir: URL
+    /// Opțiunile Vault (ce funcții sunt pornite); se rețin în preferințe.
+    private(set) var options = Options()
 
     private init() {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         dir = docs.appendingPathComponent("vault", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        options = Options.load(UserDefaults.standard.string(forKey: "vault_opts") ?? "")
         reload()
     }
 
     func reload() { vault = VaultStore.load(dir); rev += 1 }
 
-    func save(_ path: String, _ text: String) { VaultStore.save(dir, path, text); vault.put(path, text); rev += 1 }
+    func setOption(_ id: String, _ on: Bool) {
+        options.set(id, on)
+        UserDefaults.standard.set(options.dump(), forKey: "vault_opts")
+        rev += 1
+    }
+
+    func save(_ path: String, _ text: String) {
+        let t = Hooks.beforeSave(path, text, vault.text(path), options, today())
+        VaultStore.save(dir, path, t)
+        vault.put(path, t)
+        rev += 1
+    }
+
+    /// Aplică rezultatul unei comenzi care schimbă vault-ul: redenumiri, apoi scrieri, apoi ștergeri.
+    func applyPut(renames: [(String, String)], writes: [(String, String)], deletes: [String]) {
+        for (a, b) in renames { self.rename(a, b) }
+        for (p, t) in writes { save(p, t) }
+        for p in deletes { self.delete(p) }
+    }
+
+    func time() -> String { String(Util.isoDateTime(Util.nowMs()).dropFirst(11).prefix(5)) }
+
+    /// Contextul pentru o comandă: nota deschisă (sau nil), textul și selecția (în caractere) din editor.
+    func ctx(path: String?, text: String, s: Int, e: Int, clip: String = "") -> Ctx {
+        let n = text.count
+        let a = max(0, min(min(s, e), n))
+        let b = max(0, min(max(s, e), n))
+        return Ctx(vault: vault, path: path, text: text, s: a, e: b, today: today(), time: time(), lang: I18n.shared.code, opts: options, clip: clip)
+    }
 
     /// Scrie un fișier care nu e notă Markdown (de ex. .canvas), fără să-l pună în index.
     func saveRaw(_ path: String, _ text: String) { VaultStore.save(dir, path, text) }

@@ -1,0 +1,119 @@
+import Foundation
+
+// Portul Swift al Options.kt și Commands.kt: opțiunile modului Vault, contextul și rezultatul comenzilor.
+
+/// O funcție a modului Vault care se poate porni sau opri. `id` e și sufixul cheii de traducere `o_<id>`.
+struct Opt { let id: String; let group: String; var on: Bool = true }
+
+enum Opts {
+    static let groups: [String] = ["edit", "tasks", "periodic", "vault", "analysis", "views", "io", "safety", "learn", "cite"]
+
+    private static func mk(_ group: String, _ ids: [String], off: Set<String> = []) -> [Opt] {
+        ids.map { Opt(id: $0, group: group, on: !off.contains($0)) }
+    }
+
+    // Aceeași listă și aceeași ordine ca în Options.kt (starea de la 19.12.2026, 01:23).
+    static let all: [Opt] =
+        mk("edit", ["tables", "toc", "numhead", "footnotes", "callouts", "format", "lists", "linter", "lint_save", "smart_typo", "lines",
+                    "convert_links", "snippets", "dates", "modified", "created"], off: ["lint_save", "modified", "created"])
+        + mk("tasks", ["task_toggle", "task_dates", "task_priority", "task_recur", "task_done_date", "task_states", "task_logseq", "task_query",
+                       "agenda", "day_planner", "task_archive", "task_sort"])
+        + mk("periodic", ["periodic", "calendar", "on_this_day", "heatmap", "journal_feed", "date_links"])
+        + mk("vault", ["tag_ops", "tag_pane", "note_split", "note_extract", "note_merge", "note_ops", "zettel", "folder_notes", "bulk_props",
+                       "props_view", "bulk_rename", "headings_sync", "auto_link"])
+        + mk("analysis", ["health", "graph_stats", "similar", "stats", "goals"])
+
+    static let byId: [String: Opt] = {
+        var d: [String: Opt] = [:]
+        for o in all { d[o.id] = o }
+        return d
+    }()
+}
+
+/// Alegerile utilizatorului; ce nu a fost atins are valoarea implicită din `Opts`.
+final class Options {
+    private var m: [String: Bool]
+
+    init(_ initial: [String: Bool] = [:]) { m = initial }
+
+    func on(_ id: String) -> Bool { m[id] ?? (Opts.byId[id]?.on ?? true) }
+    func set(_ id: String, _ v: Bool) { m[id] = v }
+
+    func dump() -> String {
+        let keys: [String] = m.keys.sorted { $0.utf16.lexicographicallyPrecedes($1.utf16) }
+        return keys.map { k in k + ":" + ((m[k] ?? false) ? "1" : "0") }.joined(separator: ",")
+    }
+
+    static func load(_ s: String) -> Options {
+        let o = Options()
+        for p in s.components(separatedBy: ",") {
+            let kv: [String] = p.components(separatedBy: ":")
+            if kv.count == 2 && !kv[0].trimmed.isEmpty { o.set(kv[0], kv[1] == "1") }
+        }
+        return o
+    }
+}
+
+/// Un parametru cerut înainte de rularea unei comenzi; `choices` nevid = alegere dintr-o listă.
+struct Param { var key: String; var def: String = ""; var choices: [String] = [] }
+
+/// Contextul unei comenzi: vault-ul, nota deschisă (dacă e cazul), selecția (indici în text, în caractere), data și ora curente.
+struct Ctx {
+    var vault: Vault
+    var path: String?
+    var text: String
+    var s: Int
+    var e: Int
+    var today: String
+    var time: String = "00:00"
+    var lang: String = "en"
+    var opts: Options
+    var clip: String = ""
+}
+
+/// Rezultatul unei comenzi; aplicarea lui (în editor, pe disc, în ecran) o face stratul de platformă.
+enum Out {
+    case edit(String, Int, Int)
+    /// `then`: comanda de rulat după aplicare (de ex. refacerea raportului din care s-a făcut atingerea).
+    case put(write: [(String, String)] = [], delete: [String] = [], rename: [(String, String)] = [], open: String? = nil, msg: String? = nil, then: Act? = nil)
+    case show(VReport)
+    case msg(String)
+    case share(name: String, bytes: Data, mime: String)
+    case clip(String, String?)
+    case fail(String)
+}
+
+/// `needsNote`: comanda lucrează pe nota deschisă; celelalte merg pe tot vault-ul. `opt`: opțiunea care o activează.
+struct Cmd {
+    let id: String
+    let opt: String
+    let needsNote: Bool
+    let params: (Ctx) -> [Param]
+    let run: (Ctx, [String: String]) -> Out
+}
+
+enum Commands {
+    // În Kotlin, după CmdEdit.add urmează CmdTasks, CmdPeriodic, CmdOps, CmdAnalysis; aici se adaugă pe măsură ce sunt portate.
+    private static let list: [Cmd] = {
+        var l: [Cmd] = []
+        CmdEdit.add(&l)
+        return l
+    }()
+
+    static var all: [Cmd] { list }
+
+    static func find(_ id: String) -> Cmd? { list.first { $0.id == id } }
+
+    /// Comenzile disponibile: opțiunea pornită și nota deschisă dacă e nevoie; id-urile „act_…” sunt acțiuni interne (din rapoarte), nu apar în paletă.
+    static func available(_ opts: Options, hasNote: Bool) -> [Cmd] {
+        list.filter { opts.on($0.opt) && (hasNote || !$0.needsNote) && !$0.id.hasPrefix("act_") }
+    }
+
+    /// Kotlin prinde excepțiile (selecție în afara textului) și întoarce Fail; în Swift o selecție invalidă se refuză dinainte.
+    static func run(_ id: String, _ ctx: Ctx, _ args: [String: String]) -> Out {
+        guard let c = find(id) else { return .fail("?") }
+        if c.needsNote && ctx.path == nil { return .fail("?") }
+        if c.needsNote && (ctx.s < 0 || ctx.e < ctx.s || ctx.e > ctx.text.count) { return .fail("?") }
+        return c.run(ctx, args)
+    }
+}

@@ -174,17 +174,48 @@ class Vault {
         return changed
     }
 
-    private fun rewriteLinks(text: String, from: String, oldName: String, oldFull: String, newName: String, newFull: String, unique: Boolean): String {
+    private fun rewriteLinks(text: String, from: String, oldName: String, oldFull: String, newName: String, newFull: String, unique: Boolean, label: String? = null, newUnique: Boolean = true): String {
         val re = Regex("""(!?\[\[)([^\[\]|#^\n]*)([^\[\]\n]*]])""")
         return re.replace(text) { m ->
             val tgt = m.groupValues[2].trim().removeSuffix(".md")
             val hit = tgt.equals(oldFull, true) || (unique && tgt.equals(oldName, true) && !tgt.contains('/'))
             if (!hit) m.value
             else {
-                val repl = if (tgt.contains('/') || !unique) newFull else newName
-                m.groupValues[1] + repl + m.groupValues[3]
+                val repl = if (tgt.contains('/') || !unique || !newUnique) newFull else newName
+                var tail = m.groupValues[3]
+                if (label != null && !m.groupValues[1].startsWith("!") && !tail.contains('|')) tail = tail.removeSuffix("]]") + "|" + label + "]]"
+                m.groupValues[1] + repl + tail
             }
         }
+    }
+
+    /**
+     * Textele celorlalte note așa cum ar arăta dacă legăturile spre [old] ar duce la [new]; vault-ul rămâne neschimbat.
+     * Cu [keepLabel], `[[Vechi]]` devine `[[Nou|Vechi]]`, ca textul să se citească la fel.
+     */
+    fun retarget(old: String, new: String, keepLabel: Boolean = true): Map<String, String> {
+        val oldName = Md.baseName(old); val newName = Md.baseName(new)
+        val oldFull = old.removeSuffix(".md")
+        val unique = src.keys.count { Md.baseName(it) == oldName } == 1
+        val newUnique = src.keys.count { Md.baseName(it) == newName && it != old } <= 1
+        val out = LinkedHashMap<String, String>()
+        for (p in paths) {
+            if (p == old) continue
+            val before = src[p]!!
+            val after = rewriteLinks(before, p, oldName, oldFull, newName, new.removeSuffix(".md"), unique, if (keepLabel && oldName != newName) oldName else null, newUnique)
+            if (after != before) out[p] = after
+        }
+        return out
+    }
+
+    /** Numele sub care legăturile duc la notă: calea fără .md, numele scurt dacă e unic și aliasurile. */
+    fun linkNames(path: String): Set<String> {
+        val n = Md.baseName(path)
+        val out = LinkedHashSet<String>()
+        out.add(path.removeSuffix(".md"))
+        if (src.keys.count { Md.baseName(it) == n } == 1) out.add(n)
+        out.addAll(aliases(path))
+        return out
     }
 
     // ---- note zilnice, șabloane, ID-uri ----

@@ -59,6 +59,19 @@ object Query {
         return QueryResult("table", use, paths.map { p -> use.map { fieldStr(vault, p, it) } }, paths)
     }
 
+    /**
+     * Notele alese de o expresie: gol = toate; `#etichetă`, `dosar` sau `"dosar"`, `[[Notă]]`;
+     * urmată, dacă vrei, de `where <condiție>` (aceleași condiții ca în interogări).
+     */
+    fun scope(v: Vault, expr: String): List<String> {
+        val m = Regex("""^(.*?)(?:\s+where\s+(.+))?$""", RegexOption.IGNORE_CASE).matchEntire(" " + expr.trim()) ?: return v.paths
+        val from = m.groupValues[1].trim()
+        val where = m.groupValues[2].trim()
+        var paths = if (from.isEmpty()) v.paths else fromFilter(v, if (from.startsWith("#") || from.startsWith("[[") || from.startsWith("\"")) from else "\"" + from.trim('/') + "\"")
+        if (where.isNotEmpty()) paths = paths.filter { evalWhere(v, it, where) }
+        return paths
+    }
+
     private fun fromFilter(v: Vault, from: String): List<String> {
         val f = from.trim()
         return when {
@@ -104,7 +117,7 @@ object Query {
         "file.links" -> v.outgoing(p).map { it.target }
         "file.words" -> v.words(p).toDouble()
         "done" -> null
-        else -> v.info(p)?.props?.get(f)
+        else -> Fields.get(v, p, f)
     }
 
     private fun fieldStr(v: Vault, p: String, f: String): String = when (val x = field(v, p, f)) {

@@ -20,8 +20,14 @@ enum Zip {
     static func build(_ files: [(String, Data)], now: Date = Date()) -> Data {
         let cal = Calendar(identifier: .gregorian)
         let c = cal.dateComponents([.year, .month, .day, .hour, .minute, .second], from: now)
-        let time = UInt16(((c.hour ?? 0) << 11) | ((c.minute ?? 0) << 5) | ((c.second ?? 0) / 2))
-        let date = UInt16((max((c.year ?? 1980) - 1980, 0) << 9) | ((c.month ?? 1) << 5) | (c.day ?? 1))
+        let hr: Int = c.hour ?? 0
+        let mi: Int = c.minute ?? 0
+        let se: Int = c.second ?? 0
+        let yr: Int = max((c.year ?? 1980) - 1980, 0)
+        let mo: Int = c.month ?? 1
+        let dy: Int = c.day ?? 1
+        let time = UInt16((hr << 11) | (mi << 5) | (se / 2))
+        let date = UInt16((yr << 9) | (mo << 5) | dy)
         var out = Data()
         var central = Data()
         for (name, data) in files {
