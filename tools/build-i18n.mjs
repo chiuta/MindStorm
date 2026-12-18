@@ -62,6 +62,7 @@ const readme = (c) => {
     `## ${t.s_h_privacy}`, '', t.s_privacy, '',
     `## ${t.s_h_clean}`, '', t.s_clean, '', `*${t.s_mt}*`, '', `---`, t.s_foot, '', `</div>`, '',
   ];
+  if (c === 'en') body.push('## Quality and security', '', 'Vulnerability reporting: [SECURITY.md](SECURITY.md) (alexio@trom.tf). Dependency updates: Dependabot (Gradle, GitHub Actions). Builds run in `.github/workflows/`; they were not run locally in this pass.', '');
   return body.join('\n');
 };
 for (const [c] of LANGS) writeFileSync(join(root, c === 'en' ? 'README.md' : `README.${c}.md`), readme(c));
