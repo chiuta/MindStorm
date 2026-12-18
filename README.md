@@ -45,3 +45,7 @@ MINDSTORM was written from scratch from public descriptions of formats and APIs.
 Apache-2.0 licence · Alexio · trom.tf
 
 </div>
+
+## Quality and security
+
+Vulnerability reporting: [SECURITY.md](SECURITY.md) (alexio@trom.tf). Dependency updates: Dependabot (Gradle, GitHub Actions). Builds run in `.github/workflows/`; they were not run locally in this pass.
