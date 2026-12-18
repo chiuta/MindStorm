@@ -29,6 +29,13 @@ object Exporter {
         ctx.startActivity(Intent.createChooser(i, file.name))
     }
 
+    /** Partajează octeți arbitrari ca fișier (arhiva vault-ului, pagini web). */
+    fun shareBytes(ctx: Context, name: String, bytes: ByteArray, mime: String) {
+        val f = File(cacheDir(ctx), name)
+        f.writeBytes(bytes)
+        send(ctx, f, mime)
+    }
+
     /** [format]: "md", "html" sau "txt". */
     fun shareReport(ctx: Context, s: Session, format: String) {
         val l = I18n.reportLabels()

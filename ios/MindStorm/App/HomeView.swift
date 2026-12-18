@@ -5,6 +5,7 @@ struct HomeView: View {
     @EnvironmentObject var repo: Repo
     @State private var creating = Demo.shot == "new"
     @State private var showSettings = Demo.opensSettings
+    @State private var showVault = false
     @State private var title = ""
     @State private var place = ""
     @State private var names = ""
@@ -28,6 +29,7 @@ struct HomeView: View {
         .navigationDestination(for: String.self) { SessionView(id: $0) }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { Button { showSettings = true } label: { Image(systemName: "gearshape") }.accessibilityLabel(t.t("settings")) }
+            ToolbarItem(placement: .topBarLeading) { Button { showVault = true } label: { Image(systemName: "books.vertical") }.accessibilityLabel(t.t("v_vault")) }
             ToolbarItem(placement: .topBarTrailing) { Button { creating = true } label: { Image(systemName: "plus") }.accessibilityLabel(t.t("new_session")) }
         }
         .sheet(isPresented: $creating) {
@@ -54,5 +56,6 @@ struct HomeView: View {
         }
         .navigationDestination(item: $open) { SessionView(id: $0) }
         .navigationDestination(isPresented: $showSettings) { SettingsView() }
+        .navigationDestination(isPresented: $showVault) { VaultView() }
     }
 }

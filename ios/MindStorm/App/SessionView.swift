@@ -68,6 +68,7 @@ struct SessionView: View {
                 }
             }
             .confirmationDialog(t.t("export"), isPresented: $showExport, titleVisibility: .visible) {
+                Button(t.t("v_from_session")) { VaultRepo.shared.fromSession(s) }
                 Button(t.t("exp_md")) { export(s, "md") }
                 Button(t.t("exp_txt")) { export(s, "txt") }
                 Button(t.t("exp_html")) { export(s, "html") }

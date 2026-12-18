@@ -1,0 +1,84 @@
+package tf.trom.mindstorm
+
+import android.content.Context
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import tf.trom.mindstorm.core.Session
+import tf.trom.mindstorm.core.Util
+import tf.trom.mindstorm.core.vault.MeetingNote
+import tf.trom.mindstorm.core.vault.Vault
+import tf.trom.mindstorm.core.vault.VaultStore
+import java.io.File
+
+/** Vault-ul de note Markdown, în `files/vault/`. Citit de interfață prin [rev] (se schimbă la fiecare modificare). */
+object VaultRepo {
+    private lateinit var dir: File
+    var vault = Vault()
+        private set
+    val rev = MutableStateFlow(0)
+
+    @Synchronized
+    fun init(ctx: Context) {
+        if (::dir.isInitialized) return
+        dir = File(ctx.applicationContext.filesDir, "vault").apply { mkdirs() }
+        vault = VaultStore.load(dir)
+        rev.update { it + 1 }
+    }
+
+    @Synchronized
+    fun save(path: String, text: String) {
+        VaultStore.save(dir, path, text)
+        vault.put(path, text)
+        rev.update { it + 1 }
+    }
+
+    @Synchronized
+    fun delete(path: String) {
+        VaultStore.delete(dir, path)
+        vault.remove(path)
+        rev.update { it + 1 }
+    }
+
+    /** Redenumește și rescrie pe disc toate notele ale căror legături s-au schimbat. */
+    @Synchronized
+    fun rename(old: String, new: String): Int {
+        val before = vault.paths.associateWith { vault.text(it) }
+        val n = vault.rename(old, new)
+        VaultStore.delete(dir, old)
+        for (p in vault.paths) if (p == new || before[p] != vault.text(p)) VaultStore.save(dir, p, vault.text(p) ?: "")
+        rev.update { it + 1 }
+        return n
+    }
+
+    fun today(): String = Util.isoDate(System.currentTimeMillis())
+
+    @Synchronized
+    fun daily(): String {
+        val p = vault.dailyPath(today())
+        if (vault.text(p) == null) save(vault.ensureDaily(today()), vault.text(vault.dailyPath(today())) ?: "")
+        return p
+    }
+
+    @Synchronized
+    fun fromSession(s: Session): String {
+        val p = MeetingNote.path(s)
+        save(p, MeetingNote.render(s))
+        return p
+    }
+
+    @Synchronized
+    fun createMissing(): Int {
+        val made = vault.createMissing()
+        for (p in made) VaultStore.save(dir, p, vault.text(p) ?: "")
+        rev.update { it + 1 }
+        return made.size
+    }
+
+    @Synchronized
+    fun importZip(data: ByteArray): Int {
+        val v = VaultStore.unzip(data)
+        for (p in v.paths) { VaultStore.save(dir, p, v.text(p) ?: ""); vault.put(p, v.text(p) ?: "") }
+        rev.update { it + 1 }
+        return v.size
+    }
+}

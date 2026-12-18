@@ -12,3 +12,8 @@ MINDSTORM was written from scratch for this repository.
   author; translations are machine-assisted and marked as such.
 - Contributors must not paste code from other applications. Describe behaviour,
   then implement it independently.
+
+## Vault mode
+
+`app/.../core/vault/` and `ios/MindStorm/Core/Vault*.swift` were written from public descriptions of Markdown, wiki-link
+conventions and the open JSON Canvas 1.0 format. The search and query languages are our own. See `VAULT.md`.

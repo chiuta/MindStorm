@@ -39,6 +39,8 @@ targets:
         NSMicrophoneUsageDescription: Microphone
         NSSpeechRecognitionUsageDescription: Speech recognition
         ITSAppUsesNonExemptEncryption: false
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: tf.trom.mindstorm

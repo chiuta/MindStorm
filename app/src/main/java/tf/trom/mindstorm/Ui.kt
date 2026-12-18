@@ -52,7 +52,7 @@ import androidx.compose.ui.unit.dp
 import tf.trom.mindstorm.core.Session
 import tf.trom.mindstorm.core.Util
 
-internal enum class Screen { HOME, SESSION, SETTINGS }
+internal enum class Screen { HOME, SESSION, SETTINGS, VAULT }
 
 @Composable
 fun MindTheme(content: @Composable () -> Unit) {
@@ -75,11 +75,13 @@ fun MindApp() {
                     Screen.HOME -> HomeScreen(
                         onOpen = { id -> Repo.open(id); screen = Screen.SESSION },
                         onSettings = { screen = Screen.SETTINGS },
+                        onVault = { screen = Screen.VAULT },
                     )
                     Screen.SESSION -> {
                         BackHandler { Repo.close(); screen = Screen.HOME }
                         SessionScreen(onBack = { Repo.close(); screen = Screen.HOME })
                     }
+                    Screen.VAULT -> VaultScreen(onBack = { screen = Screen.HOME })
                     Screen.SETTINGS -> {
                         BackHandler { screen = Screen.HOME }
                         SettingsScreen(onBack = { screen = Screen.HOME })
@@ -91,7 +93,7 @@ fun MindApp() {
 }
 
 @Composable
-private fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
+private fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit, onVault: () -> Unit) {
     val sessions by Repo.sessions.collectAsState()
     var creating by remember { mutableStateOf(Demo.shot == "new") }
     var deleting by remember { mutableStateOf<Session?>(null) }
@@ -100,7 +102,10 @@ private fun HomeScreen(onOpen: (String) -> Unit, onSettings: () -> Unit) {
         topBar = {
             TopAppBar(
                 title = { Text("MINDSTORM") },
-                actions = { TextButton(onClick = onSettings) { Text(I18n.t("settings")) } },
+                actions = {
+                    TextButton(onClick = onVault) { Text(I18n.t("v_vault")) }
+                    TextButton(onClick = onSettings) { Text(I18n.t("settings")) }
+                },
             )
         },
         floatingActionButton = {

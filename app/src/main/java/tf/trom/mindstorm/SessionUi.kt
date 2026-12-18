@@ -54,6 +54,7 @@ import tf.trom.mindstorm.core.Importance
 import tf.trom.mindstorm.core.Kind
 import tf.trom.mindstorm.core.Note
 import tf.trom.mindstorm.core.Session
+import tf.trom.mindstorm.core.vault.Md
 import tf.trom.mindstorm.core.Util
 
 private enum class ViewMode { TIME, IMPORTANCE, KIND, SPEAKER, STARRED }
@@ -376,6 +377,7 @@ private fun ExportDialog(session: Session, onClose: () -> Unit) {
                     }, modifier = Modifier.fillMaxWidth()) { Text(I18n.t("exp_folder_save")) }
                 }
                 OutlinedButton(onClick = { pick.launch(null) }, modifier = Modifier.fillMaxWidth()) { Text(I18n.t("exp_folder_pick")) }
+                OutlinedButton(onClick = { toast(I18n.t("v_saved", Md.baseName(VaultRepo.fromSession(session)))) }, modifier = Modifier.fillMaxWidth()) { Text(I18n.t("v_from_session")) }
                 OutlinedButton(onClick = { Exporter.shareReport(ctx, session, "md") }, modifier = Modifier.fillMaxWidth()) { Text(I18n.t("exp_md")) }
                 OutlinedButton(onClick = { Exporter.shareReport(ctx, session, "html") }, modifier = Modifier.fillMaxWidth()) { Text(I18n.t("exp_html")) }
                 OutlinedButton(onClick = { Exporter.shareReport(ctx, session, "txt") }, modifier = Modifier.fillMaxWidth()) { Text(I18n.t("exp_txt")) }
