@@ -82,5 +82,5 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     // org.json real pentru testele pe JVM (android.jar conține doar stub-uri).
-    testImplementation("org.json:json:20240303")
+    testImplementation("org.json:json:20261213")
 }
