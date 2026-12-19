@@ -65,7 +65,7 @@ for (const c of want) {
     last = out;
   }
   mkdirSync(join(root, 'docs/video'), { recursive: true });
-  args.push('-filter_complex', filt.slice(0, -1), '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(root, 'docs/video', c + '.mp4'));
+  args.push('-filter_complex', filt.slice(0, -1), '-map', '[v]', '-c:v', 'libx264', '-preset', process.env.PRESET || 'veryfast', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(root, 'docs/video', c + '.mp4'));
   execFileSync('ffmpeg', args, { stdio: 'inherit' });
   rmSync(tmp, { recursive: true, force: true });
   console.log(c, 'ok');

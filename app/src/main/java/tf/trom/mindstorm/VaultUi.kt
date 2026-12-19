@@ -168,7 +168,7 @@ fun VaultScreen(onBack: () -> Unit) {
 /** Doar în modul demonstrativ (capturi): raportul unei vederi de tabel, deschis direct. */
 private fun demoReport(): tf.trom.mindstorm.core.vault.Report? {
     if (Demo.shot != "vaultview") return null
-    val o = Commands.run("view_table", VaultRepo.ctx(null, "", 0, 0, ""), mapOf("cols" to "file.name, status, due, file.tags", "sort" to "file.name"))
+    val o = Commands.run("view_table", VaultRepo.ctx(null, "", 0, 0, ""), mapOf("cols" to "file.name, status, due", "sort" to "file.name", "group" to "status"))
     return (o as? Out.Show)?.report
 }
 

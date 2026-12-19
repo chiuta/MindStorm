@@ -50,7 +50,7 @@ struct VaultView: View {
             // doar în modul demonstrativ (capturi): ecranul de opțiuni sau raportul unei vederi de tabel, deschise direct
             if Demo.shot == "vaultopts" { optionsOpen = true }
             if Demo.shot == "vaultview" {
-                applyOut(Commands.run("view_table", repo.ctx(path: nil, text: "", s: 0, e: 0, clip: ""), ["cols": "file.name, status, due, file.tags", "sort": "file.name"]))
+                applyOut(Commands.run("view_table", repo.ctx(path: nil, text: "", s: 0, e: 0, clip: ""), ["cols": "file.name, status, due", "sort": "file.name", "group": "status"]))
             }
         }
         .toolbar {

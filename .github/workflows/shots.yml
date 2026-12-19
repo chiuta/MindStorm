@@ -6,6 +6,9 @@ on:
       platform:
         description: android, ios sau both
         default: both
+      langs:
+        description: limbile iOS (ex. „en ro”); gol = toate cele 27
+        default: ''
 
 permissions: {}
 
@@ -113,6 +116,8 @@ jobs:
             -destination "platform=iOS Simulator,name=$DEST" -derivedDataPath build \
             -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO | tail -5
       - name: Capturi (27 de limbi)
+        env:
+          IOS_LANGS: ${{ inputs.langs }}
         run: |
           xcrun simctl boot "$DEST" || true
           xcrun simctl bootstatus "$DEST" -b
@@ -120,7 +125,7 @@ jobs:
           APP=$(ls -d ios/build/Build/Products/Debug-iphonesimulator/*.app | head -1)
           xcrun simctl install booted "$APP"
           mkdir -p shots-raw docs/shots/ios
-          for l in en ro fr it es pt de hu bg cs el hr mk pl ru sk sr uk tr sq hy eo la crh rmy rue yi; do
+          for l in ${IOS_LANGS:-en ro fr it es pt de hu bg cs el hr mk pl ru sk sr uk tr sq hy eo la crh rmy rue yi}; do
             for s in home new live session importance speaker export settings settings2 vault vaultnote vaultgraph vaultopts vaultcmd vaultview; do
               xcrun simctl launch --terminate-running-process booted tf.trom.mindstorm -shot "$s" -lang "$l" > /dev/null
               sleep 5
