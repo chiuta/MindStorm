@@ -134,7 +134,7 @@
   "set_refine": "Cilësia maksimale pas regjistrimit",
   "set_refine_hint": "Kur ndalon, i gjithë regjistrimi transkriptohet sërish me modelin më të mirë Whisper të instaluar (më ngadalë, më saktë) dhe teksti drejtpërdrejt korrigjohet. Audioja ruhet deri në fund.",
   "s_f7t": "Kasafortë: shënime të lidhura",
-  "s_f7d": "Një fletore lokale Markdown pranë mbledhjeve të tua: [[links]], lidhje hyrëse, etiketa, kërkim, kërkesa, grafik, karta. Dërgo në të çdo mbledhje.",
+  "s_f7d": "Një fletore lokale Markdown pranë mbledhjeve të tua: [[links]], lidhje hyrëse, etiketa, kërkim, kërkesa, grafik, karta — plus 128 opsione që ndizen e fiken: tabela, detyra, pamje baze të dhënash, import dhe eksport, historik, citime. Dërgo në të çdo mbledhje.",
   "s_f8t": "Kalim i dytë me cilësi maksimale",
   "s_f8d": "Pas mbledhjes, modeli më i mirë Whisper e transkripton sërish dhe e korrigjon tekstin drejtpërdrejt; shenjat dhe redaktimet e tua mbeten.",
   "s_h_plat": "Android dhe iPhone",

@@ -134,7 +134,7 @@
   "set_refine": "Maximum quality after recording",
   "set_refine_hint": "When you stop, the whole recording is transcribed again with the best installed Whisper model (slower, more accurate) and the live text is corrected. The audio is kept until it finishes.",
   "s_f7t": "Vault: linked notes",
-  "s_f7d": "A local Markdown notebook beside your meetings: [[links]], backlinks, tags, search, queries, graph, flashcards. Send any meeting to it.",
+  "s_f7d": "A local Markdown notebook beside your meetings: [[links]], backlinks, tags, search, queries, graph, flashcards — plus 128 switchable options: tables, tasks, database views, import and export, history, citations. Send any meeting to it.",
   "s_f8t": "Maximum-quality second pass",
   "s_f8d": "After the meeting, the best Whisper model transcribes it again and corrects the live text; your marks and edits are kept.",
   "s_h_plat": "Android and iPhone",

@@ -20,7 +20,7 @@ MINDSTORM to prywatna aplikacja na Android/iOS/iOS do spotkań wspólników: nag
 - **Kto co powiedział** — Dodaj uczestników i dotknij tego, kto mówi; przeglądaj notatki według mówcy, ważności lub rodzaju.
 - **Prosto do CartaColibri** — Raport w Markdownie z etykietami oraz plik importu, który czyta CartaColibri: spotkania stają się dokumentami do przeszukiwania i cytowania.
 - **Prywatna i otwarta** — Bez konta, bez chmury, bez reklam, bez śledzenia. Licencja Apache-2.0, napisana od zera.
-- **Skarbiec: powiązane notatki** — Lokalny notatnik Markdown obok Twoich spotkań: [[links]], linki zwrotne, etykiety, wyszukiwanie, zapytania, graf, fiszki. Wyślij do niego dowolne spotkanie.
+- **Skarbiec: powiązane notatki** — Lokalny notatnik Markdown obok Twoich spotkań: [[links]], linki zwrotne, etykiety, wyszukiwanie, zapytania, graf, fiszki — plus 128 opcji do włączania i wyłączania: tabele, zadania, widoki bazy danych, import i eksport, historia, cytowania. Wyślij do niego dowolne spotkanie.
 
 ## Jak to działa
 

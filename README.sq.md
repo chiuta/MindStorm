@@ -20,7 +20,7 @@ MINDSTORM është një aplikacion privat Android/iOS për mbledhjet mes ortakëv
 - **Kush çfarë tha** — Shtoni pjesëmarrësit dhe prekni kush flet; shikoni shënimet sipas folësit, rëndësisë ose llojit.
 - **Drejt e në CartaColibri** — Një raport Markdown me etiketa dhe skedari i importit që lexon CartaColibri: mbledhjet tuaja bëhen dokumente të kërkueshme dhe të citueshme.
 - **Private dhe e hapur** — Pa llogari, pa re, pa reklama, pa gjurmim. Licencë Apache-2.0, shkruar nga e para.
-- **Kasafortë: shënime të lidhura** — Një fletore lokale Markdown pranë mbledhjeve të tua: [[links]], lidhje hyrëse, etiketa, kërkim, kërkesa, grafik, karta. Dërgo në të çdo mbledhje.
+- **Kasafortë: shënime të lidhura** — Një fletore lokale Markdown pranë mbledhjeve të tua: [[links]], lidhje hyrëse, etiketa, kërkim, kërkesa, grafik, karta — plus 128 opsione që ndizen e fiken: tabela, detyra, pamje baze të dhënash, import dhe eksport, historik, citime. Dërgo në të çdo mbledhje.
 
 ## Si funksionon
 

@@ -134,7 +134,7 @@
   "set_refine": "Maximális minőség a felvétel után",
   "set_refine_hint": "Leállításkor a teljes felvétel újra átírásra kerül a legjobb telepített Whisper-modellel (lassabb, pontosabb), és az élő szöveg javul. A hang a befejezésig megmarad.",
   "s_f7t": "Széf: összekapcsolt jegyzetek",
-  "s_f7d": "Helyi Markdown-jegyzetfüzet az értekezletei mellett: [[links]], visszahivatkozások, címkék, keresés, lekérdezések, gráf, tanulókártyák. Küldjön bele bármilyen értekezletet.",
+  "s_f7d": "Helyi Markdown-jegyzetfüzet az értekezletei mellett: [[links]], visszahivatkozások, címkék, keresés, lekérdezések, gráf, tanulókártyák — plusz 128 be- és kikapcsolható beállítás: táblázatok, feladatok, adatbázis-nézetek, importálás és exportálás, előzmények, hivatkozások. Küldjön bele bármilyen értekezletet.",
   "s_f8t": "Második menet maximális minőségben",
   "s_f8d": "A megbeszélés után a legjobb Whisper-modell újra átírja és javítja az élő szöveget; a jelöléseid és szerkesztéseid megmaradnak.",
   "s_h_plat": "Android és iPhone",

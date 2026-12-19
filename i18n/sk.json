@@ -134,7 +134,7 @@
   "set_refine": "Maximálna kvalita po nahrávaní",
   "set_refine_hint": "Po zastavení sa celá nahrávka prepíše znova najlepším nainštalovaným modelom Whisper (pomalšie, presnejšie) a text naživo sa opraví. Zvuk sa uchováva do dokončenia.",
   "s_f7t": "Trezor: prepojené poznámky",
-  "s_f7d": "Lokálny Markdown zápisník popri vašich rokovaniach: [[links]], spätné odkazy, štítky, hľadanie, dopyty, graf, kartičky. Pošlite do neho akékoľvek rokovanie.",
+  "s_f7d": "Lokálny Markdown zápisník popri vašich rokovaniach: [[links]], spätné odkazy, štítky, hľadanie, dopyty, graf, kartičky — plus 128 voliteľných možností: tabuľky, úlohy, zobrazenia databázy, import a export, história, citácie. Pošlite do neho akékoľvek rokovanie.",
   "s_f8t": "Druhý prechod v najvyššej kvalite",
   "s_f8d": "Po stretnutí najlepší model Whisper prepíše všetko znova a opraví text naživo; vaše značky a úpravy zostanú.",
   "s_h_plat": "Android a iPhone",

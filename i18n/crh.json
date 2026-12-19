@@ -134,7 +134,7 @@
   "set_refine": "Yazuvdan soñ añ yuqarı keyfiyet",
   "set_refine_hint": "Toqtatqanda, bütün yazuv eñ yahşı kurulğan Whisper modeli ile yañıdan metinge çevrile (yavaş, ama añ doğru) ve kanlı metin tüzetile. Ses bitkenge qadar saqlana.",
   "s_f7t": "Kasa: bağlı notlar",
-  "s_f7d": "Toplaşuvlarıñız yanında mahalliy Markdown defteri: [[links]], keri bağlantılar, etiketler, qıdıruv, soravlar, graf, kartlar. İstegen toplaşuvnı oña yiberiñiz.",
+  "s_f7d": "Toplaşuvlarıñız yanında mahalliy Markdown defteri: [[links]], keri bağlantılar, etiketler, qıdıruv, soravlar, graf, kartlar — hem de qoşıla ve ayırıla bilgen 128 sazlama: tablolar, vazifeler, malümat bazası körünişleri, import ve eksport, keçmiş, sitatalar. İstegen toplaşuvnı oña yiberiñiz.",
   "s_f8t": "Añ yuqarı keyfiyetnen ekinci keçiş",
   "s_f8d": "Toplaşuvdan soñ eñ yahşı Whisper modeli yañıdan metinge çevire ve kanlı metinni tüzete; işaretleriñiz ve tüzetüvleriñiz qala.",
   "s_h_plat": "Android ve iPhone",

@@ -20,7 +20,7 @@ MINDSTORM est applicatio Android/iOS privata pro conventibus sociorum: in teleph
 - **Quis quid dixerit** — Participes adde et tange quis loquatur; notas secundum loquentem, momentum vel genus vide.
 - **Directe in CartaColibri** — Relatio Markdown cum tesseris et tabula importationis quam CartaColibri legit: conventus tui documenta fiunt quae quaeri et citari possunt.
 - **Privata et aperta** — Sine ratione, sine nube, sine publicitate, sine vestigatione. Licentia Apache-2.0, ab initio scripta.
-- **Thesaurus: notae conexae** — Commentarius localis Markdown iuxta conventus tuos: [[links]], nexus reversi, tesserae, inquisitio, interrogationes, graphus, chartulae. Mitte in eum quemvis conventum.
+- **Thesaurus: notae conexae** — Commentarius localis Markdown iuxta conventus tuos: [[links]], nexus reversi, tesserae, inquisitio, interrogationes, graphus, chartulae — insuper 128 optiones, quae accendi et exstingui possunt: tabulae, munera, conspectus basis datorum, importatio et exportatio, historia, citationes. Mitte in eum quemvis conventum.
 
 ## Quomodo operatur
 

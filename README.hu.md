@@ -20,7 +20,7 @@ A MINDSTORM privát Android/iOS-alkalmazás társak közötti megbeszélésekhez
 - **Ki mit mondott** — Adja hozzá a résztvevőket, és érintse meg, ki beszél; nézze a jegyzeteket beszélő, fontosság vagy típus szerint.
 - **Közvetlenül a CartaColibribe** — Markdown-jelentés címkékkel, plusz a CartaColibri által olvasott importfájl: az ülései kereshető, idézhető dokumentumok lesznek.
 - **Privát és nyílt** — Nincs fiók, nincs felhő, nincs reklám, nincs követés. Apache-2.0-licenc, teljesen önállóan írva.
-- **Széf: összekapcsolt jegyzetek** — Helyi Markdown-jegyzetfüzet az értekezletei mellett: [[links]], visszahivatkozások, címkék, keresés, lekérdezések, gráf, tanulókártyák. Küldjön bele bármilyen értekezletet.
+- **Széf: összekapcsolt jegyzetek** — Helyi Markdown-jegyzetfüzet az értekezletei mellett: [[links]], visszahivatkozások, címkék, keresés, lekérdezések, gráf, tanulókártyák — plusz 128 be- és kikapcsolható beállítás: táblázatok, feladatok, adatbázis-nézetek, importálás és exportálás, előzmények, hivatkozások. Küldjön bele bármilyen értekezletet.
 
 ## Hogyan működik
 

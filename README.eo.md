@@ -20,7 +20,7 @@ MINDSTORM estas privata Android/iOS-aplikaĵo por kunsidoj inter partneroj: ĝi 
 - **Kiu kion diris** — Aldonu partoprenantojn kaj tuŝu kiu parolas; rigardu la notojn laŭ parolanto, graveco aŭ speco.
 - **Rekte en CartaColibri** — Markdown-raporto kun etikedoj kaj importa dosiero, kiun CartaColibri legas: viaj kunsidoj fariĝas serĉeblaj, citeblaj dokumentoj.
 - **Privata kaj malferma** — Sen konto, sen nubo, sen reklamoj, sen spurado. Apache-2.0-licenco, verkita de nulo.
-- **Trezorejo: ligitaj notoj** — Loka Markdown-kajero apud viaj kunsidoj: [[links]], retroligiloj, etikedoj, serĉo, informpetoj, grafeo, memorkartoj. Sendu al ĝi ajnan kunsidon.
+- **Trezorejo: ligitaj notoj** — Loka Markdown-kajero apud viaj kunsidoj: [[links]], retroligiloj, etikedoj, serĉo, informpetoj, grafeo, memorkartoj — krome 128 ŝalteblaj opcioj: tabeloj, taskoj, datumbazaj vidoj, importo kaj eksporto, historio, citaĵoj. Sendu al ĝi ajnan kunsidon.
 
 ## Kiel ĝi funkcias
 

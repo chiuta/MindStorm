@@ -20,7 +20,7 @@ MINDSTORM, ortaklar arasındaki toplantılar için özel bir Android/iOS uygulam
 - **Kim ne dedi** — Katılımcıları ekleyin ve konuşana dokunun; notları konuşmacıya, öneme veya türe göre görün.
 - **Doğrudan CartaColibri'ye** — Etiketli bir Markdown raporu ve CartaColibri'nin okuduğu içe aktarma dosyası: toplantılarınız aranabilir, alıntılanabilir belgelere dönüşür.
 - **Özel ve açık** — Hesap yok, bulut yok, reklam yok, izleme yok. Apache-2.0 lisansı, sıfırdan yazıldı.
-- **Kasa: bağlantılı notlar** — Toplantılarınızın yanında yerel bir Markdown defteri: [[links]], geri bağlantılar, etiketler, arama, sorgular, grafik, kartlar. İstediğiniz toplantıyı ona gönderin.
+- **Kasa: bağlantılı notlar** — Toplantılarınızın yanında yerel bir Markdown defteri: [[links]], geri bağlantılar, etiketler, arama, sorgular, grafik, kartlar — açılıp kapatılabilen 128 seçenek: tablolar, görevler, veritabanı görünümleri, içe ve dışa aktarma, geçmiş, atıflar. İstediğiniz toplantıyı ona gönderin.
 
 ## Nasıl çalışır
 

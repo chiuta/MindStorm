@@ -134,7 +134,7 @@
   "set_refine": "Maj mištö kvaliteto palal o regiscripe",
   "set_refine_hint": "Kana ačhes, sa o regiscripe transkribilpe nevones le maj mištone instalime Whisper modelosa (maj goni, maj sigure) the o texto andro sigo korigil pe. O avaz ačhol dži kaj te mekhel.",
   "s_f7t": "Seifo: phandle notici",
-  "s_f7d": "Lokalno Markdown notesi paše tire sesiji: [[links]], palutne linkija, etiketi, rodipe, pučipe, graf, kartiči. Bičhal ande jekh sesija so kames.",
+  "s_f7d": "Lokalno Markdown notesi paše tire sesiji: [[links]], palutne linkija, etiketi, rodipe, pučipe, graf, kartiči — thaj vi 128 alosaripena so šaj te uključines thaj te isključines: tabeli, butja, dikhimata andar e datengi baza, import thaj export, puranipen, citaciye. Bičhal ande jekh sesija so kames.",
   "s_f8t": "Dujto trashipe, maj mišto kvalitetosa",
   "s_f8d": "Palal o ginipe, o maj mištö Whisper transkribil nevones the korigil o sigo texto; ti markiribe the korekturi ačhen.",
   "s_h_plat": "Android the iPhone",

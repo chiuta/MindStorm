@@ -134,7 +134,7 @@
   "set_refine": "Qualidade máxima após a gravação",
   "set_refine_hint": "Ao parar, toda a gravação é transcrita de novo com o melhor modelo Whisper instalado (mais lento, mais preciso) e o texto em direto é corrigido. O áudio é mantido até terminar.",
   "s_f7t": "Cofre: notas ligadas",
-  "s_f7d": "Um caderno Markdown local ao lado das suas reuniões: [[links]], ligações de retorno, etiquetas, pesquisa, consultas, grafo, cartões. Envie para lá qualquer reunião.",
+  "s_f7d": "Um caderno Markdown local ao lado das suas reuniões: [[links]], ligações de retorno, etiquetas, pesquisa, consultas, grafo, cartões — mais 128 opções ativáveis: tabelas, tarefas, vistas de base de dados, importação e exportação, histórico, citações. Envie para lá qualquer reunião.",
   "s_f8t": "Segunda passagem em qualidade máxima",
   "s_f8d": "Depois da reunião, o melhor modelo Whisper transcreve de novo e corrige o texto em direto; as suas marcas e edições ficam.",
   "s_h_plat": "Android e iPhone",

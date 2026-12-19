@@ -20,7 +20,7 @@ MINDSTORM est une application Android/iOS privée pour les réunions entre assoc
 - **Qui a dit quoi** — Ajoutez les participants et touchez celui qui parle ; affichez les notes par intervenant, par importance ou par type.
 - **Directement dans CartaColibri** — Un rapport Markdown avec étiquettes, plus le fichier d'import lu par CartaColibri : vos réunions deviennent des documents recherchables et citables.
 - **Privée et ouverte** — Pas de compte, pas de cloud, pas de publicité, pas de pistage. Licence Apache-2.0, écrite de zéro.
-- **Coffre : notes reliées** — Un carnet Markdown local à côté de vos réunions : [[links]], rétroliens, étiquettes, recherche, requêtes, graphe, cartes mémoire. Envoyez-y n'importe quelle réunion.
+- **Coffre : notes reliées** — Un carnet Markdown local à côté de vos réunions : [[links]], rétroliens, étiquettes, recherche, requêtes, graphe, cartes mémoire — plus 128 options activables : tableaux, tâches, vues de base de données, import et export, historique, citations. Envoyez-y n'importe quelle réunion.
 
 ## Comment ça marche
 

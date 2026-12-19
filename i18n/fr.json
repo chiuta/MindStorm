@@ -134,7 +134,7 @@
   "set_refine": "Qualité maximale après l'enregistrement",
   "set_refine_hint": "À l'arrêt, tout l'enregistrement est retranscrit avec le meilleur modèle Whisper installé (plus lent, plus précis) et le texte en direct est corrigé. L'audio est conservé jusqu'à la fin.",
   "s_f7t": "Coffre : notes reliées",
-  "s_f7d": "Un carnet Markdown local à côté de vos réunions : [[links]], rétroliens, étiquettes, recherche, requêtes, graphe, cartes mémoire. Envoyez-y n'importe quelle réunion.",
+  "s_f7d": "Un carnet Markdown local à côté de vos réunions : [[links]], rétroliens, étiquettes, recherche, requêtes, graphe, cartes mémoire — plus 128 options activables : tableaux, tâches, vues de base de données, import et export, historique, citations. Envoyez-y n'importe quelle réunion.",
   "s_f8t": "Seconde passe en qualité maximale",
   "s_f8d": "Après la réunion, le meilleur modèle Whisper retranscrit tout et corrige le texte en direct ; vos marques et corrections sont conservées.",
   "s_h_plat": "Android et iPhone",

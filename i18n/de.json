@@ -134,7 +134,7 @@
   "set_refine": "Höchste Qualität nach der Aufnahme",
   "set_refine_hint": "Beim Stoppen wird die ganze Aufnahme mit dem besten installierten Whisper-Modell erneut transkribiert (langsamer, genauer) und der Live-Text korrigiert. Das Audio bleibt bis zum Abschluss erhalten.",
   "s_f7t": "Tresor: verknüpfte Notizen",
-  "s_f7d": "Ein lokales Markdown-Notizbuch neben Ihren Besprechungen: [[links]], Backlinks, Schlagwörter, Suche, Abfragen, Graph, Karteikarten. Senden Sie jede Besprechung dorthin.",
+  "s_f7d": "Ein lokales Markdown-Notizbuch neben Ihren Besprechungen: [[links]], Backlinks, Schlagwörter, Suche, Abfragen, Graph, Karteikarten — plus 128 umschaltbare Optionen: Tabellen, Aufgaben, Datenbankansichten, Import und Export, Verlauf, Zitate. Senden Sie jede Besprechung dorthin.",
   "s_f8t": "Zweiter Durchgang in höchster Qualität",
   "s_f8d": "Nach dem Treffen transkribiert das beste Whisper-Modell alles neu und korrigiert den Live-Text; Ihre Markierungen und Änderungen bleiben.",
   "s_h_plat": "Android und iPhone",

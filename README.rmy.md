@@ -20,7 +20,7 @@ MINDSTORM si privatno Android/iOS aplikacija vaš o sastipe maškar ortaci: regi
 - **Kon so phendja** — Thov participantija the čhiv e anglen kon vakerel; dikh e notice pale vakerdo, zuralipe vaj felo.
 - **Direktno ande CartaColibri** — Markdown izvešćajo le etiketenca the fajli vaš import so ladžarel CartaColibri: ti sastipe ovena dokumentija so šaj te rodes the te citirines.
 - **Privatno the putardo** — Bi akaunto, bi oblako, bi reklame, bi dikhipe. Apache-2.0 licenca, ghelo ramome katar o jekh.
-- **Seifo: phandle notici** — Lokalno Markdown notesi paše tire sesiji: [[links]], palutne linkija, etiketi, rodipe, pučipe, graf, kartiči. Bičhal ande jekh sesija so kames.
+- **Seifo: phandle notici** — Lokalno Markdown notesi paše tire sesiji: [[links]], palutne linkija, etiketi, rodipe, pučipe, graf, kartiči — thaj vi 128 alosaripena so šaj te uključines thaj te isključines: tabeli, butja, dikhimata andar e datengi baza, import thaj export, puranipen, citaciye. Bičhal ande jekh sesija so kames.
 
 ## Sar kerel buti
 

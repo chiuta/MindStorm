@@ -20,7 +20,7 @@ MINDSTORM je soukromá aplikace pro Android/iOS pro jednání mezi společníky:
 - **Kdo co řekl** — Přidejte účastníky a klepněte na toho, kdo mluví; poznámky zobrazte podle řečníka, důležitosti nebo druhu.
 - **Rovnou do CartaColibri** — Zpráva v Markdownu se štítky a importní soubor, který čte CartaColibri: z jednání se stanou prohledávatelné a citovatelné dokumenty.
 - **Soukromá a otevřená** — Žádný účet, žádný cloud, žádné reklamy, žádné sledování. Licence Apache-2.0, napsáno od nuly.
-- **Trezor: propojené poznámky** — Místní Markdown zápisník vedle vašich jednání: [[links]], zpětné odkazy, štítky, hledání, dotazy, graf, kartičky. Pošlete do něj kterékoli jednání.
+- **Trezor: propojené poznámky** — Místní Markdown zápisník vedle vašich jednání: [[links]], zpětné odkazy, štítky, hledání, dotazy, graf, kartičky — plus 128 volitelných možností: tabulky, úkoly, databázové pohledy, import a export, historie, citace. Pošlete do něj kterékoli jednání.
 
 ## Jak to funguje
 

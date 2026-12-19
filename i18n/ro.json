@@ -134,7 +134,7 @@
   "set_refine": "Calitate maximă după înregistrare",
   "set_refine_hint": "La oprire, întreaga înregistrare se transcrie din nou cu cel mai bun model Whisper instalat (mai lent, mai exact), iar textul din direct se corectează. Audio se păstrează până se termină.",
   "s_f7t": "Seif: note legate",
-  "s_f7d": "Un caiet Markdown local, lângă ședințele tale: [[links]], legături inverse, etichete, căutare, interogări, graf, cartonașe. Trimite-i orice ședință.",
+  "s_f7d": "Un caiet Markdown local, lângă ședințele tale: [[links]], legături inverse, etichete, căutare, interogări, graf, cartonașe — plus 128 de opțiuni care se pornesc și se opresc: tabele, sarcini, vederi de bază de date, import și export, istoric, citări. Trimite-i orice ședință.",
   "s_f8t": "Trecere a doua, la calitate maximă",
   "s_f8d": "După ședință, cel mai bun model Whisper transcrie din nou și corectează textul din direct; marcajele și corecturile tale rămân.",
   "s_h_plat": "Android și iPhone",

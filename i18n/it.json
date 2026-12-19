@@ -134,7 +134,7 @@
   "set_refine": "Qualità massima dopo la registrazione",
   "set_refine_hint": "Allo stop, l'intera registrazione viene trascritta di nuovo con il miglior modello Whisper installato (più lento, più preciso) e il testo in diretta viene corretto. L'audio resta fino al termine.",
   "s_f7t": "Archivio: note collegate",
-  "s_f7d": "Un taccuino Markdown locale accanto alle tue riunioni: [[links]], collegamenti in entrata, etichette, ricerca, query, grafo, flashcard. Inviaci qualsiasi riunione.",
+  "s_f7d": "Un taccuino Markdown locale accanto alle tue riunioni: [[links]], collegamenti in entrata, etichette, ricerca, query, grafo, flashcard — più 128 opzioni attivabili: tabelle, attività, viste database, importazione ed esportazione, cronologia, citazioni. Inviaci qualsiasi riunione.",
   "s_f8t": "Seconda passata a qualità massima",
   "s_f8d": "Dopo la riunione, il miglior modello Whisper trascrive di nuovo e corregge il testo in diretta; i tuoi segni e le modifiche restano.",
   "s_h_plat": "Android e iPhone",

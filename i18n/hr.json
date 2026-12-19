@@ -134,7 +134,7 @@
   "set_refine": "Maksimalna kvaliteta nakon snimanja",
   "set_refine_hint": "Pri zaustavljanju cijela se snimka ponovno prepisuje najboljim instaliranim modelom Whisper (sporije, točnije), a tekst uživo se ispravlja. Zvuk se čuva do završetka.",
   "s_f7t": "Trezor: povezane bilješke",
-  "s_f7d": "Lokalna Markdown bilježnica uz vaše sastanke: [[links]], povratne poveznice, oznake, pretraživanje, upiti, graf, kartice. Pošaljite u nju bilo koji sastanak.",
+  "s_f7d": "Lokalna Markdown bilježnica uz vaše sastanke: [[links]], povratne poveznice, oznake, pretraživanje, upiti, graf, kartice — plus 128 opcija koje se mogu uključiti i isključiti: tablice, zadaci, prikazi baze podataka, uvoz i izvoz, povijest, citati. Pošaljite u nju bilo koji sastanak.",
   "s_f8t": "Drugi prolaz u najvišoj kvaliteti",
   "s_f8d": "Nakon sastanka najbolji Whisper model ponovno prepisuje i ispravlja tekst uživo; vaše oznake i izmjene ostaju.",
   "s_h_plat": "Android i iPhone",

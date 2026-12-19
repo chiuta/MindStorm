@@ -20,7 +20,7 @@ MINDSTORM je privatna Android/iOS aplikacija za sastanke među suradnicima: snim
 - **Tko je što rekao** — Dodajte sudionike i dodirnite tko govori; pregledajte bilješke po govorniku, važnosti ili vrsti.
 - **Izravno u CartaColibri** — Izvješće u Markdownu s oznakama i datoteka za uvoz koju CartaColibri čita: vaši sastanci postaju dokumenti koji se mogu pretraživati i citirati.
 - **Privatna i otvorena** — Bez računa, bez oblaka, bez oglasa, bez praćenja. Apache-2.0 licencija, napisana od nule.
-- **Trezor: povezane bilješke** — Lokalna Markdown bilježnica uz vaše sastanke: [[links]], povratne poveznice, oznake, pretraživanje, upiti, graf, kartice. Pošaljite u nju bilo koji sastanak.
+- **Trezor: povezane bilješke** — Lokalna Markdown bilježnica uz vaše sastanke: [[links]], povratne poveznice, oznake, pretraživanje, upiti, graf, kartice — plus 128 opcija koje se mogu uključiti i isključiti: tablice, zadaci, prikazi baze podataka, uvoz i izvoz, povijest, citati. Pošaljite u nju bilo koji sastanak.
 
 ## Kako radi
 
