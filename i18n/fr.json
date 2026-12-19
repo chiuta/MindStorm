@@ -1090,5 +1090,8 @@
   "t_col_url": "Lien",
   "t_col_uses": "Utilisations",
   "t_col_domain": "Site",
-  "t_col_done": "Faites"
+  "t_col_done": "Faites",
+  "g_c_vaultopts": "Options : chaque fonction du coffre a son propre interrupteur : édition, tâches, calendrier, vues, import et export, historique, fiches, citations. N'activez que ce que vous utilisez.",
+  "g_c_vaultcmd": "La palette de commandes : des centaines de commandes pour les tableaux, tâches, étiquettes, liens, vues, import et export. Tapez pour rechercher ; celles qui demandent un fichier ouvrent un sélecteur de fichiers.",
+  "g_c_vaultview": "Vues de base de données : tout ensemble de notes sous forme de tableau, liste, tableau de bord, calendrier, galerie, chronologie, graphique ou tableau croisé dynamique, avec filtres, tri, regroupement et formules."
 }

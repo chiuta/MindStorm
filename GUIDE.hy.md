@@ -76,6 +76,24 @@
 
 <img src="docs/shots/android/hy-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/hy-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Ընտրանքներ
+
+Ընտրանքներ՝ պահոցի յուրաքանչյուր գործառույթ ունի իր սեփական անջատիչը — խմբագրում, առաջադրանքներ, օրացույց, տեսքեր, ներմուծում և արտահանում, պատմություն, քարտեր, մեջբերումներ։ Միացրեք միայն այն, ինչ օգտագործում եք։
+
+<img src="docs/shots/android/hy-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/hy-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Հրամաններ
+
+Հրամանների պալիտրան՝ հարյուրավոր հրամաններ աղյուսակների, առաջադրանքների, պիտակների, հղումների, տեսքերի, ներմուծման և արտահանման համար։ Որոնելու համար մուտքագրեք։ Ֆայլ պահանջող հրամանները բացում են ֆայլի ընտրության պատուհան։
+
+<img src="docs/shots/android/hy-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/hy-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Տեսք: աղյուսակ
+
+Տվյալների բազայի տեսքեր՝ նոթերի ցանկացած հավաքածու որպես աղյուսակ, ցանկ, տախտակ, օրացույց, պատկերասրահ, ժամանակագրություն, գծապատկեր կամ առանցքային աղյուսակ, ֆիլտրերով, տեսակավորմամբ, խմբավորմամբ և բանաձևերով։
+
+<img src="docs/shots/android/hy-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/hy-vaultview.webp" width="240" alt="iPhone">
+
 ## Ձայնային հրամաններ
 
 Սկսեք հրամանի բառով և պիտակով, օրինակ՝ «%1$s …»։ Առանձին ասվելիս նշում է նախորդ նոթը։

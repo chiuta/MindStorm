@@ -76,6 +76,24 @@
 
 <img src="docs/shots/android/yi-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. אָפּציעס
+
+אָפּציעס: יעדע פֿונקציע פֿונעם טרעזאָר האָט איר אייגענעם שאַלטער — רעדאַקטירן, אויפֿגאַבעס, קאַלענדאַר, אַנזיכטן, אימפּאָרט און עקספּאָרט, היסטאָריע, קאַרטלעך, ציטאַטן. שאַלט אײַן נאָר דאָס וואָס איר באַנוצט.
+
+<img src="docs/shots/android/yi-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. באַפֿעלן
+
+די באַפֿעל־פּאַלעטע: הונדערטער באַפֿעלן פֿאַר טאַבעלעס, אויפֿגאַבעס, עטיקעטן, לינקס, אַנזיכטן, אימפּאָרט און עקספּאָרט. שרײַבט כּדי צו זוכן; די באַפֿעלן, וואָס דאַרפֿן אַ טעקע, עפֿענען אַ פֿענצטער צום אויסקלײַבן אַ טעקע.
+
+<img src="docs/shots/android/yi-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. אַנזיכט: טאַבעלע
+
+אַנזיכטן פֿון דאַטנבאַזע: יעדע גרופּע נאָטיצן ווי אַ טאַבעלע, ליסטע, ברעט, קאַלענדאַר, גאַלעריע, צײַט־ליניע, דיאַגראַם אָדער פּיוואָט־טאַבעלע, מיט פֿילטערס, סאָרטירונג, גרופּירונג און פֿאָרמלען.
+
+<img src="docs/shots/android/yi-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/yi-vaultview.webp" width="240" alt="iPhone">
+
 ## שטים־באַפֿעלן
 
 הײבט אָן מיטן באַפֿעל־וואָרט און אַ טאַג, למשל „%1$s …“. אַליין געזאָגט, צייכנט עס אָפּ די פֿריִערדיקע נאָטיץ.

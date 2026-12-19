@@ -1090,5 +1090,8 @@
   "t_col_url": "Link",
   "t_col_uses": "Usi",
   "t_col_domain": "Sito",
-  "t_col_done": "Fatte"
+  "t_col_done": "Fatte",
+  "g_c_vaultopts": "Opzioni: ogni funzione dell'archivio ha il proprio interruttore — modifica, attività, calendario, viste, importazione ed esportazione, cronologia, schede di studio, citazioni. Attiva solo ciò che usi.",
+  "g_c_vaultcmd": "La palette dei comandi: centinaia di comandi per tabelle, attività, tag, collegamenti, viste, importazione ed esportazione. Digita per cercare; quelli che richiedono un file aprono un selettore di file.",
+  "g_c_vaultview": "Viste del database: qualsiasi insieme di note come tabella, elenco, bacheca, calendario, galleria, cronologia, grafico o tabella pivot, con filtri, ordinamento, raggruppamento e formule."
 }

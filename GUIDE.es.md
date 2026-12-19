@@ -76,6 +76,24 @@ El grafo de tus notas: toca un nodo para abrirlo. Cada nota tiene además su pro
 
 <img src="docs/shots/android/es-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/es-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Opciones
+
+Opciones: cada función de la bóveda tiene su propio interruptor: edición, tareas, calendario, vistas, importación y exportación, historial, tarjetas de estudio, citas. Activa solo lo que uses.
+
+<img src="docs/shots/android/es-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/es-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Comandos
+
+La paleta de comandos: cientos de comandos para tablas, tareas, etiquetas, enlaces, vistas, importación y exportación. Escribe para buscar; los que necesitan un archivo abren un selector de archivos.
+
+<img src="docs/shots/android/es-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/es-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Vista: tabla
+
+Vistas de base de datos: cualquier conjunto de notas como tabla, lista, tablero, calendario, galería, cronología, gráfico o tabla dinámica, con filtros, ordenación, agrupación y fórmulas.
+
+<img src="docs/shots/android/es-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/es-vaultview.webp" width="240" alt="iPhone">
+
 ## Comandos de voz
 
 Empieza con la palabra de comando y una etiqueta, p. ej. «%1$s …». Dicha sola, marca la nota anterior.

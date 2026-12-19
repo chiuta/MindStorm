@@ -76,6 +76,24 @@
 
 <img src="docs/shots/android/el-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/el-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Επιλογές
+
+Επιλογές: κάθε λειτουργία του θησαυροφυλακίου έχει τον δικό της διακόπτη — επεξεργασία, εργασίες, ημερολόγιο, προβολές, εισαγωγή και εξαγωγή, ιστορικό, κάρτες μελέτης, παραπομπές. Ενεργοποιήστε μόνο όσα χρησιμοποιείτε.
+
+<img src="docs/shots/android/el-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/el-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Εντολές
+
+Η παλέτα εντολών: εκατοντάδες εντολές για πίνακες, εργασίες, ετικέτες, συνδέσμους, προβολές, εισαγωγή και εξαγωγή. Πληκτρολογήστε για αναζήτηση· όσες χρειάζονται αρχείο ανοίγουν επιλογέα αρχείου.
+
+<img src="docs/shots/android/el-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/el-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Προβολή: πίνακας
+
+Προβολές βάσης δεδομένων: οποιοδήποτε σύνολο σημειώσεων ως πίνακας, λίστα, πίνακας καρτών, ημερολόγιο, γκαλερί, χρονολόγιο, γράφημα ή συγκεντρωτικός πίνακας, με φίλτρα, ταξινόμηση, ομαδοποίηση και τύπους.
+
+<img src="docs/shots/android/el-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/el-vaultview.webp" width="240" alt="iPhone">
+
 ## Φωνητικές εντολές
 
 Ξεκινήστε με τη λέξη-εντολή και μια ετικέτα, π.χ. «%1$s …». Όταν λέγεται μόνη της, σημαδεύει την προηγούμενη σημείωση.

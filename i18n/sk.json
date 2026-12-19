@@ -1090,5 +1090,8 @@
   "t_col_url": "Odkaz",
   "t_col_uses": "Použitia",
   "t_col_domain": "Web",
-  "t_col_done": "Hotové"
+  "t_col_done": "Hotové",
+  "g_c_vaultopts": "Možnosti: každá funkcia trezora má vlastný prepínač — úpravy, úlohy, kalendár, zobrazenia, import a export, história, kartičky, citácie. Zapnite len to, čo používate.",
+  "g_c_vaultcmd": "Paleta príkazov: stovky príkazov pre tabuľky, úlohy, značky, odkazy, zobrazenia, import a export. Píšte na vyhľadávanie; príkazy, ktoré potrebujú súbor, otvoria výber súboru.",
+  "g_c_vaultview": "Zobrazenia databázy: ľubovoľný súbor poznámok ako tabuľka, zoznam, tabuľa, kalendár, galéria, časová os, graf alebo kontingenčná tabuľka, s filtrami, radením, zoskupovaním a vzorcami."
 }

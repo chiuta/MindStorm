@@ -8,7 +8,7 @@ struct VaultView: View {
     @ObservedObject private var repo = VaultRepo.shared
     @State private var tab: VTab = Demo.shot == "vaultgraph" ? .graph : .notes
     @State private var query = ""
-    @State private var open: String? = Demo.shot == "vaultnote" ? "Launch.md" : nil
+    @State private var open: String? = Demo.shot == "vaultnote" || Demo.shot == "vaultcmd" ? "Launch.md" : nil
     @State private var creating = false
     @State private var creatingBoard = false
     @State private var pendingTemplate: String? = nil
@@ -46,6 +46,13 @@ struct VaultView: View {
                 .environmentObject(t)
         }
         .toast($pres.toast)
+        .onAppear {
+            // doar în modul demonstrativ (capturi): ecranul de opțiuni sau raportul unei vederi de tabel, deschise direct
+            if Demo.shot == "vaultopts" { optionsOpen = true }
+            if Demo.shot == "vaultview" {
+                applyOut(Commands.run("view_table", repo.ctx(path: nil, text: "", s: 0, e: 0, clip: ""), ["cols": "file.name, status, due, file.tags", "sort": "file.name"]))
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { palette = true } label: { Image(systemName: "command") }
@@ -262,7 +269,7 @@ struct NoteView: View {
     @State private var renaming = false
     @State private var newName = ""
     @State private var deleting = false
-    @State private var palette = false
+    @State private var palette = Demo.shot == "vaultcmd"
     @StateObject private var pres = OutPresenter()
     @Environment(\.dismiss) private var dismiss
 

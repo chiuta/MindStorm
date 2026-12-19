@@ -76,6 +76,24 @@
 
 <img src="docs/shots/android/ru-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/ru-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Параметры
+
+Параметры: каждая функция хранилища имеет свой переключатель — редактирование, задачи, календарь, представления, импорт и экспорт, история, карточки, цитирование. Включайте только то, чем пользуетесь.
+
+<img src="docs/shots/android/ru-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/ru-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Команды
+
+Палитра команд: сотни команд для таблиц, задач, тегов, ссылок, представлений, импорта и экспорта. Вводите текст для поиска; команды, которым нужен файл, открывают выбор файла.
+
+<img src="docs/shots/android/ru-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/ru-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Представление: таблица
+
+Представления базы данных: любой набор заметок в виде таблицы, списка, доски, календаря, галереи, временной шкалы, диаграммы или сводной таблицы, с фильтрами, сортировкой, группировкой и формулами.
+
+<img src="docs/shots/android/ru-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/ru-vaultview.webp" width="240" alt="iPhone">
+
 ## Голосовые команды
 
 Начните с командного слова и метки, например «%1$s …». Сказанная отдельно, команда помечает предыдущую заметку.

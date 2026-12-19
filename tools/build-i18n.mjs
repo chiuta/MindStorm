@@ -89,8 +89,8 @@ writeFileSync(join(root, 'index.html'), htmlRoot);
 console.log(`ok: ${LANGS.length} languages, ${keys.length} keys each`);
 
 // 4. User guide in 27 languages: GUIDE.<code>.md (repo root) + docs/guide/<code>.html (with real screenshots and the video)
-const SHOTS = ['home', 'new', 'live', 'session', 'importance', 'speaker', 'export', 'settings', 'settings2', 'vault', 'vaultnote', 'vaultgraph'];
-const HEAD = { home: null, new: 'new_session', live: 'rec_start', session: 'view_time', importance: 'view_importance', speaker: 'view_speaker', export: 'export', settings: 'settings', settings2: 'set_model', vault: 'v_vault', vaultnote: 'v_preview', vaultgraph: 'v_graph' };
+const SHOTS = ['home', 'new', 'live', 'session', 'importance', 'speaker', 'export', 'settings', 'settings2', 'vault', 'vaultnote', 'vaultgraph', 'vaultopts', 'vaultcmd', 'vaultview'];
+const HEAD = { home: null, new: 'new_session', live: 'rec_start', session: 'view_time', importance: 'view_importance', speaker: 'view_speaker', export: 'export', settings: 'settings', settings2: 'set_model', vault: 'v_vault', vaultnote: 'v_preview', vaultgraph: 'v_graph', vaultopts: 'v_options', vaultcmd: 'v_commands', vaultview: 'c_view_table' };
 const lex = JSON.parse(readFileSync(join(root, 'shared/lexicon.json'), 'utf8'));
 const lexOf = (c) => lex.voice[c] || lex.voice[c.slice(0, 2)] || lex.voice.en;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

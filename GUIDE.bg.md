@@ -76,6 +76,24 @@
 
 <img src="docs/shots/android/bg-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Опции
+
+Опции: всяка функция на трезора има собствен превключвател — редакция, задачи, календар, изгледи, импорт и експорт, история, карти за учене, цитати. Включвате само това, което използвате.
+
+<img src="docs/shots/android/bg-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Команди
+
+Палитрата с команди: стотици команди за таблици, задачи, етикети, връзки, изгледи, импорт и експорт. Пишете, за да търсите; командите, които искат файл, отварят избор на файл.
+
+<img src="docs/shots/android/bg-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Изглед: таблица
+
+Изгледи на база данни: всеки набор от бележки като таблица, списък, табло, календар, галерия, хронология, диаграма или обобщителна таблица, с филтри, сортиране, групиране и формули.
+
+<img src="docs/shots/android/bg-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/bg-vaultview.webp" width="240" alt="iPhone">
+
 ## Гласови команди
 
 Започнете с командната дума и етикет, напр. «%1$s …». Казана сама, тя маркира предишната бележка.

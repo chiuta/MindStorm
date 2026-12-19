@@ -76,6 +76,24 @@ Notlarınızın grafiği: açmak için bir düğüme dokunun. Her notun ayrıca 
 
 <img src="docs/shots/android/tr-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/tr-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Seçenekler
+
+Seçenekler: kasanın her işlevinin kendi anahtarı var — düzenleme, görevler, takvim, görünümler, içe ve dışa aktarma, geçmiş, kartlar, alıntılar. Yalnızca kullandıklarınızı açın.
+
+<img src="docs/shots/android/tr-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/tr-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Komutlar
+
+Komut paleti: tablolar, görevler, etiketler, bağlantılar, görünümler, içe ve dışa aktarma için yüzlerce komut. Aramak için yazın; dosya gerektiren komutlar bir dosya seçici açar.
+
+<img src="docs/shots/android/tr-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/tr-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Görünüm: tablo
+
+Veritabanı görünümleri: herhangi bir not kümesini tablo, liste, pano, takvim, galeri, zaman çizelgesi, grafik veya pivot tablo olarak; filtreler, sıralama, gruplama ve formüllerle görüntüleyin.
+
+<img src="docs/shots/android/tr-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/tr-vaultview.webp" width="240" alt="iPhone">
+
 ## Sesli komutlar
 
 Komut sözcüğüyle ve bir etiketle başlayın, örn. «%1$s …». Tek başına söylenirse önceki notu işaretler.

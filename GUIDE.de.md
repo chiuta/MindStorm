@@ -76,6 +76,24 @@ Der Graph Ihrer Notizen: Tippen Sie auf einen Knoten, um ihn zu öffnen. Jede No
 
 <img src="docs/shots/android/de-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Optionen
+
+Optionen: Jede Funktion des Tresors hat ihren eigenen Schalter – Bearbeiten, Aufgaben, Kalender, Ansichten, Import und Export, Verlauf, Karteikarten, Zitate. Aktivieren Sie nur, was Sie nutzen.
+
+<img src="docs/shots/android/de-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Befehle
+
+Die Befehlspalette: Hunderte Befehle für Tabellen, Aufgaben, Tags, Links, Ansichten, Import und Export. Geben Sie etwas ein, um zu suchen; Befehle, die eine Datei brauchen, öffnen eine Dateiauswahl.
+
+<img src="docs/shots/android/de-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Ansicht: Tabelle
+
+Datenbankansichten: jede Auswahl von Notizen als Tabelle, Liste, Board, Kalender, Galerie, Zeitleiste, Diagramm oder Pivot-Tabelle, mit Filtern, Sortierung, Gruppierung und Formeln.
+
+<img src="docs/shots/android/de-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/de-vaultview.webp" width="240" alt="iPhone">
+
 ## Sprachbefehle
 
 Beginne mit dem Befehlswort und einem Etikett, z. B. «%1$s …». Allein gesprochen, markiert es die vorherige Notiz.

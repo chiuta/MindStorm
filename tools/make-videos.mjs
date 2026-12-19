@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['en', 'ro', 'fr', 'it', 'es', 'pt', 'de', 'hu', 'bg', 'cs', 'el', 'hr', 'mk', 'pl', 'ru', 'sk', 'sr', 'uk', 'tr', 'sq', 'hy', 'eo', 'la', 'crh', 'rmy', 'rue', 'yi'];
-const SHOTS = ['home', 'new', 'live', 'session', 'importance', 'speaker', 'export', 'settings', 'settings2', 'vault', 'vaultnote', 'vaultgraph'];
-const HEAD = { home: null, new: 'new_session', live: 'rec_start', session: 'view_time', importance: 'view_importance', speaker: 'view_speaker', export: 'export', settings: 'settings', settings2: 'set_model', vault: 'v_vault', vaultnote: 'v_preview', vaultgraph: 'v_graph' };
+const SHOTS = ['home', 'new', 'live', 'session', 'importance', 'speaker', 'export', 'settings', 'settings2', 'vault', 'vaultnote', 'vaultgraph', 'vaultopts', 'vaultcmd', 'vaultview'];
+const HEAD = { home: null, new: 'new_session', live: 'rec_start', session: 'view_time', importance: 'view_importance', speaker: 'view_speaker', export: 'export', settings: 'settings', settings2: 'set_model', vault: 'v_vault', vaultnote: 'v_preview', vaultgraph: 'v_graph', vaultopts: 'v_options', vaultcmd: 'v_commands', vaultview: 'c_view_table' };
 const args = process.argv.slice(2);
 const want = args.length ? args : LANGS;
 // Fără argumente: împarte limbile în procese paralele (JOBS, implicit 9), fiecare cu propriul director temporar.

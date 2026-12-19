@@ -76,6 +76,24 @@
 
 <img src="docs/shots/android/sr-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/sr-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Опције
+
+Опције: свака функција сефа има свој прекидач — уређивање, задаци, календар, прикази, увоз и извоз, историја, картице за учење, цитати. Укључите само оно што користите.
+
+<img src="docs/shots/android/sr-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/sr-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Команде
+
+Палета команди: стотине команди за табеле, задатке, ознаке, везе, прикази, увоз и извоз. Куцајте да бисте претраживали; команде којима треба фајл отварају бирач фајлова.
+
+<img src="docs/shots/android/sr-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/sr-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Приказ: табела
+
+Прикази базе података: било који скуп белешки као табела, листа, табла, календар, галерија, временска линија, графикон или заокретна табела, са филтерима, сортирањем, груписањем и формулама.
+
+<img src="docs/shots/android/sr-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/sr-vaultview.webp" width="240" alt="iPhone">
+
 ## Гласовне команде
 
 Почните речју-командом и ознаком, нпр. «%1$s …». Изговорена сама, означава претходну белешку.

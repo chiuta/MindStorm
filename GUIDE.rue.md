@@ -76,6 +76,24 @@
 
 <img src="docs/shots/android/rue-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Можности
+
+Можности: кажда функція сховища має свій перемикач — едітованя, задачі, календар, погляды, імпорт і експорт, історія, карточкы, цітації. Включіть лем тото, што хоснуєте.
+
+<img src="docs/shots/android/rue-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Команды
+
+Палітра команд: сотні команд про таблиці, задачі, теґы, одказы, погляды, імпорт і експорт. Пишіть, жебы глядати; тоты, котры потребують файл, одкрывають окно выбору файла.
+
+<img src="docs/shots/android/rue-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Погляд: таблиця
+
+Погляды бази даных: любый набор нотаток як таблиця, список, дошка, календар, ґалерія, часова лінія, діаґрама або зведена таблиця, з фільтрами, сортованём, ґрупованём і формулами.
+
+<img src="docs/shots/android/rue-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/rue-vaultview.webp" width="240" alt="iPhone">
+
 ## Голосовы команды
 
 Почніть зо слова-команды і мітки, напр. «%1$s …». Повідане окремо, означує попередню нотатку.

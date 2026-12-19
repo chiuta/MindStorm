@@ -76,6 +76,24 @@ Graphus notarum tuarum: nodum tange, ut aperiatur. Omnis nota etiam suum graphum
 
 <img src="docs/shots/android/la-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Optiones
+
+Optiones: omnis functio thesauri suum habet commutatorem — emendatio, munera, calendarium, conspectus, importatio et exportatio, historia, schedulae, citationes. Id tantum accende, quo uteris.
+
+<img src="docs/shots/android/la-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Mandata
+
+Elenchus mandatorum: multa centena mandatorum pro tabulis, muneribus, pittaciis, nexibus, conspectibus, importatione et exportatione. Scribe ut quaeras; quae fasciculum postulant, fenestram ad fasciculum eligendum aperiunt.
+
+<img src="docs/shots/android/la-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Conspectus: tabula
+
+Conspectus basis datorum: quaelibet notarum collectio ut tabula, elenchus, tabula columnarum, calendarium, pinacotheca, linea temporis, diagramma vel tabula pivot, cum filtris, ordinatione, congregatione et formulis.
+
+<img src="docs/shots/android/la-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/la-vaultview.webp" width="240" alt="iPhone">
+
 ## Mandata vocalia
 
 Incipe verbo mandati et tessera, v. g. «%1$s …». Seorsum dictum notam priorem signat.

@@ -76,6 +76,24 @@
 
 <img src="docs/shots/android/mk-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/mk-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Опции
+
+Опции: секоја функција на сефот има свој прекинувач — уредување, задачи, календар, прикази, увоз и извоз, историја, картички за учење, цитати. Вклучете само што го користите.
+
+<img src="docs/shots/android/mk-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/mk-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Команди
+
+Палетата со команди: стотини команди за табели, задачи, ознаки, врски, прикази, увоз и извоз. Пишете за да пребарувате; оние што бараат датотека отвораат избирач на датотека.
+
+<img src="docs/shots/android/mk-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/mk-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Приказ: табела
+
+Прикази на база на податоци: секое множество белешки како табела, список, табла, календар, галерија, хронологија, график или пивот табела, со филтри, сортирање, групирање и формули.
+
+<img src="docs/shots/android/mk-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/mk-vaultview.webp" width="240" alt="iPhone">
+
 ## Гласовни команди
 
 Започнете со командниот збор и ознака, на пр. «%1$s …». Изговорена сама, ја означува претходната белешка.

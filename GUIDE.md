@@ -76,6 +76,24 @@ The graph of your notes: tap a node to open it. Every note also has its own loca
 
 <img src="docs/shots/android/en-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Options
+
+Options: every function of the vault has its own switch — editing, tasks, calendar, views, import and export, history, flashcards, citations. Turn on only what you use.
+
+<img src="docs/shots/android/en-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Commands
+
+The command palette: hundreds of commands for tables, tasks, tags, links, views, import and export. Type to search; the ones that need a file open a file chooser.
+
+<img src="docs/shots/android/en-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. View: table
+
+Database views: any set of notes as a table, list, board, calendar, gallery, timeline, chart or pivot table, with filters, sorting, grouping and formulas.
+
+<img src="docs/shots/android/en-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/en-vaultview.webp" width="240" alt="iPhone">
+
 ## Voice commands
 
 Begin with the command word and a label, e.g. «%1$s …». Said on its own, it marks the previous note.

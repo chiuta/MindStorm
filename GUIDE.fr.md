@@ -76,6 +76,24 @@ Le graphe de vos notes : touchez un nœud pour l'ouvrir. Chaque note a aussi son
 
 <img src="docs/shots/android/fr-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/fr-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Options
+
+Options : chaque fonction du coffre a son propre interrupteur : édition, tâches, calendrier, vues, import et export, historique, fiches, citations. N'activez que ce que vous utilisez.
+
+<img src="docs/shots/android/fr-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/fr-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Commandes
+
+La palette de commandes : des centaines de commandes pour les tableaux, tâches, étiquettes, liens, vues, import et export. Tapez pour rechercher ; celles qui demandent un fichier ouvrent un sélecteur de fichiers.
+
+<img src="docs/shots/android/fr-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/fr-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Vue : tableau
+
+Vues de base de données : tout ensemble de notes sous forme de tableau, liste, tableau de bord, calendrier, galerie, chronologie, graphique ou tableau croisé dynamique, avec filtres, tri, regroupement et formules.
+
+<img src="docs/shots/android/fr-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/fr-vaultview.webp" width="240" alt="iPhone">
+
 ## Commandes vocales
 
 Commencez par le mot-commande et une étiquette, p. ex. «%1$s …». Dite seule, elle marque la note précédente.

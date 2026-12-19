@@ -76,6 +76,24 @@ O grafo das suas notas: toque num nó para o abrir. Cada nota tem também o seu 
 
 <img src="docs/shots/android/pt-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/pt-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Opções
+
+Opções: cada função do cofre tem o seu próprio interruptor — edição, tarefas, calendário, visualizações, importação e exportação, histórico, cartões de estudo, citações. Ative apenas o que usa.
+
+<img src="docs/shots/android/pt-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/pt-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Comandos
+
+A paleta de comandos: centenas de comandos para tabelas, tarefas, etiquetas, ligações, visualizações, importação e exportação. Escreva para pesquisar; os que precisam de um ficheiro abrem um seletor de ficheiros.
+
+<img src="docs/shots/android/pt-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/pt-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Visualização: tabela
+
+Visualizações de banco de dados: qualquer conjunto de notas como tabela, lista, quadro, calendário, galeria, cronologia, gráfico ou tabela dinâmica, com filtros, ordenação, agrupamento e fórmulas.
+
+<img src="docs/shots/android/pt-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/pt-vaultview.webp" width="240" alt="iPhone">
+
 ## Comandos de voz
 
 Comece com a palavra de comando e uma etiqueta, p. ex. «%1$s …». Dita sozinha, marca a nota anterior.

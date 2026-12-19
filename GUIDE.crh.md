@@ -76,6 +76,24 @@ Notlarıñıznıñ grafi: açmaq içün düğümge tiyiñiz. Er notnıñ öz mah
 
 <img src="docs/shots/android/crh-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Sazlamalar
+
+Sazlamalar: kasanıñ er bir funktsiyasınıñ öz qoşuv-ayıruv tüğmesi bar — deñiştirüv, vazifeler, taqvim, körünişler, import ve eksport, keçmiş, kartlar, sitatalar. Yalıñız qullanğanıñıznı qoşıñız.
+
+<img src="docs/shots/android/crh-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Komandalar
+
+Komanda palitrası: tablolar, vazifeler, etiketler, bağlantılar, körünişler, import ve eksport içün yüzlerce komanda. Qıdırmaq içün yazıñız; dosya kerek olğan komandalar dosya saylamaq penceresini aça.
+
+<img src="docs/shots/android/crh-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Körüniş: tablo
+
+Malümat bazası körünişleri: istegen not gruppası tablo, cedvel, tahta, taqvim, galereya, vaqıt çizgisi, diagramma yaki pivot tablo olaraq, filtrler, sıralav, gruplav ve formulalar ile.
+
+<img src="docs/shots/android/crh-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/crh-vaultview.webp" width="240" alt="iPhone">
+
 ## Ses komandaları
 
 Emir sözü ve bir etiket ile başlañız, meselâ «%1$s …». Yalıñız aytılsa, evelki notnı işaretley.

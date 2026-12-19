@@ -1090,5 +1090,8 @@
   "t_col_url": "Link",
   "t_col_uses": "Usos",
   "t_col_domain": "Site",
-  "t_col_done": "Concluídas"
+  "t_col_done": "Concluídas",
+  "g_c_vaultopts": "Opções: cada função do cofre tem o seu próprio interruptor — edição, tarefas, calendário, visualizações, importação e exportação, histórico, cartões de estudo, citações. Ative apenas o que usa.",
+  "g_c_vaultcmd": "A paleta de comandos: centenas de comandos para tabelas, tarefas, etiquetas, ligações, visualizações, importação e exportação. Escreva para pesquisar; os que precisam de um ficheiro abrem um seletor de ficheiros.",
+  "g_c_vaultview": "Visualizações de banco de dados: qualquer conjunto de notas como tabela, lista, quadro, calendário, galeria, cronologia, gráfico ou tabela dinâmica, com filtros, ordenação, agrupamento e fórmulas."
 }

@@ -77,13 +77,13 @@ fun VaultScreen(onBack: () -> Unit) {
     val rev by VaultRepo.rev.collectAsState()
     val ctx = LocalContext.current
     var tab by remember { mutableStateOf(if (Demo.shot == "vaultgraph") VTab.GRAPH else VTab.NOTES) }
-    var open by remember { mutableStateOf<String?>(if (Demo.shot == "vaultnote") "Launch.md" else null) }
+    var open by remember { mutableStateOf<String?>(if (Demo.shot == "vaultnote" || Demo.shot == "vaultcmd") "Launch.md" else null) }
     var creating by remember { mutableStateOf(false) }
     var creatingBoard by remember { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
     var palette by remember { mutableStateOf(false) }
-    var optionsOpen by remember { mutableStateOf(false) }
-    var report by remember { mutableStateOf<tf.trom.mindstorm.core.vault.Report?>(null) }
+    var optionsOpen by remember { mutableStateOf(Demo.shot == "vaultopts") }
+    var report by remember { mutableStateOf(demoReport()) }
     val v = VaultRepo.vault
     if (rev < 0) return
 
@@ -163,6 +163,13 @@ fun VaultScreen(onBack: () -> Unit) {
     )
     if (creating) NewNoteDialog(false, onDismiss = { creating = false }, onCreate = { p -> creating = false; open = p })
     if (creatingBoard) NewNoteDialog(true, onDismiss = { creatingBoard = false }, onCreate = { p -> creatingBoard = false; open = p })
+}
+
+/** Doar în modul demonstrativ (capturi): raportul unei vederi de tabel, deschis direct. */
+private fun demoReport(): tf.trom.mindstorm.core.vault.Report? {
+    if (Demo.shot != "vaultview") return null
+    val o = Commands.run("view_table", VaultRepo.ctx(null, "", 0, 0, ""), mapOf("cols" to "file.name, status, due, file.tags", "sort" to "file.name"))
+    return (o as? Out.Show)?.report
 }
 
 /** O atingere într-un raport: rulează comanda fără notă deschisă. */
@@ -321,7 +328,7 @@ private fun NoteScreen(path: String, onBack: () -> Unit, onOpen: (String) -> Uni
     val text = field.text
     var renaming by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
-    var palette by remember { mutableStateOf(false) }
+    var palette by remember { mutableStateOf(Demo.shot == "vaultcmd") }
     var report by remember { mutableStateOf<tf.trom.mindstorm.core.vault.Report?>(null) }
     val lc = LocalContext.current
     if (rev < 0) return

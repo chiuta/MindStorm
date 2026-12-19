@@ -76,6 +76,24 @@ O graf tire noticengo: pritisnin pe čvor te putres les. Sako notica si-la vi pe
 
 <img src="docs/shots/android/rmy-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/rmy-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Alosaripena
+
+Alosaripena: sako funkciya andar o seifo si-la pesko prekidač — editisaripen, butja, kalendaro, dikhimata, import thaj export, puranipen, kartonase, citaciye. Uključin samo so hasnines.
+
+<img src="docs/shots/android/rmy-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/rmy-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Komande
+
+E paleta vaš komande: šela komande vaš tabele, butja, etiketi, linkija, dikhimata, import thaj export. Ramosar te rodes; e komande kaj trubul len jekh fajlo putren jekh prozor vaš te alosares fajlo.
+
+<img src="docs/shots/android/rmy-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/rmy-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Dikhipen: tabela
+
+Dikhimata andar e datengi baza: jekh grupa note so kames sar tabela, lista, tabla, kalendaro, galeria, kronologiya, grafiko vaj pivot tabela, le filtrenca, le sortisaripnasa, le grupisaripnasa thaj le formulenca.
+
+<img src="docs/shots/android/rmy-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/rmy-vaultview.webp" width="240" alt="iPhone">
+
 ## Glasosqe komande
 
 Počin le vakeripnaskoro lava the jekh etiketa, sar «%1$s …». Te phenes korkoro, markil i anglutni notica.

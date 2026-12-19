@@ -1090,5 +1090,8 @@
   "t_col_url": "Phandipen",
   "t_col_uses": "Xasnisaripen",
   "t_col_domain": "Web-site",
-  "t_col_done": "Kerde"
+  "t_col_done": "Kerde",
+  "g_c_vaultopts": "Alosaripena: sako funkciya andar o seifo si-la pesko prekidač — editisaripen, butja, kalendaro, dikhimata, import thaj export, puranipen, kartonase, citaciye. Uključin samo so hasnines.",
+  "g_c_vaultcmd": "E paleta vaš komande: šela komande vaš tabele, butja, etiketi, linkija, dikhimata, import thaj export. Ramosar te rodes; e komande kaj trubul len jekh fajlo putren jekh prozor vaš te alosares fajlo.",
+  "g_c_vaultview": "Dikhimata andar e datengi baza: jekh grupa note so kames sar tabela, lista, tabla, kalendaro, galeria, kronologiya, grafiko vaj pivot tabela, le filtrenca, le sortisaripnasa, le grupisaripnasa thaj le formulenca."
 }

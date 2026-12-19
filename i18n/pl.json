@@ -1090,5 +1090,8 @@
   "t_col_url": "Link",
   "t_col_uses": "Użycia",
   "t_col_domain": "Strona",
-  "t_col_done": "Wykonane"
+  "t_col_done": "Wykonane",
+  "g_c_vaultopts": "Opcje: każda funkcja skarbca ma własny przełącznik — edycja, zadania, kalendarz, widoki, import i eksport, historia, fiszki, cytowania. Włącz tylko to, czego używasz.",
+  "g_c_vaultcmd": "Paleta poleceń: setki poleceń do tabel, zadań, tagów, linków, widoków, importu i eksportu. Wpisz, aby szukać; polecenia wymagające pliku otwierają okno wyboru pliku.",
+  "g_c_vaultview": "Widoki bazy danych: dowolny zbiór notatek jako tabela, lista, tablica, kalendarz, galeria, oś czasu, wykres lub tabela przestawna, z filtrami, sortowaniem, grupowaniem i formułami."
 }

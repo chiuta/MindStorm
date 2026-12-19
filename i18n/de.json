@@ -1090,5 +1090,8 @@
   "t_col_url": "Link",
   "t_col_uses": "Verwendungen",
   "t_col_domain": "Website",
-  "t_col_done": "Erledigt"
+  "t_col_done": "Erledigt",
+  "g_c_vaultopts": "Optionen: Jede Funktion des Tresors hat ihren eigenen Schalter – Bearbeiten, Aufgaben, Kalender, Ansichten, Import und Export, Verlauf, Karteikarten, Zitate. Aktivieren Sie nur, was Sie nutzen.",
+  "g_c_vaultcmd": "Die Befehlspalette: Hunderte Befehle für Tabellen, Aufgaben, Tags, Links, Ansichten, Import und Export. Geben Sie etwas ein, um zu suchen; Befehle, die eine Datei brauchen, öffnen eine Dateiauswahl.",
+  "g_c_vaultview": "Datenbankansichten: jede Auswahl von Notizen als Tabelle, Liste, Board, Kalender, Galerie, Zeitleiste, Diagramm oder Pivot-Tabelle, mit Filtern, Sortierung, Gruppierung und Formeln."
 }

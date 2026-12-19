@@ -1090,5 +1090,8 @@
   "t_col_url": "Link",
   "t_col_uses": "Uses",
   "t_col_domain": "Site",
-  "t_col_done": "Done"
+  "t_col_done": "Done",
+  "g_c_vaultopts": "Options: every function of the vault has its own switch — editing, tasks, calendar, views, import and export, history, flashcards, citations. Turn on only what you use.",
+  "g_c_vaultcmd": "The command palette: hundreds of commands for tables, tasks, tags, links, views, import and export. Type to search; the ones that need a file open a file chooser.",
+  "g_c_vaultview": "Database views: any set of notes as a table, list, board, calendar, gallery, timeline, chart or pivot table, with filters, sorting, grouping and formulas."
 }

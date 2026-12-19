@@ -76,6 +76,24 @@ A jegyzetei gráfja: koppintson egy csomópontra a megnyitásához. Minden jegyz
 
 <img src="docs/shots/android/hu-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/hu-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Beállítások
+
+Beállítások: a széf minden funkciójának saját kapcsolója van: szerkesztés, feladatok, naptár, nézetek, importálás és exportálás, előzmények, kártyák, hivatkozások. Csak azt kapcsolja be, amit használ.
+
+<img src="docs/shots/android/hu-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/hu-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Parancsok
+
+A parancspaletta: több száz parancs táblázatokhoz, feladatokhoz, címkékhez, linkekhez, nézetekhez, importáláshoz és exportáláshoz. Gépeljen a kereséshez; a fájlt igénylő parancsok fájlválasztót nyitnak.
+
+<img src="docs/shots/android/hu-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/hu-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Nézet: táblázat
+
+Adatbázisnézetek: bármely jegyzethalmaz táblázatként, listaként, táblaként, naptárként, galériaként, idővonalként, diagramként vagy kimutatásként, szűrőkkel, rendezéssel, csoportosítással és képletekkel.
+
+<img src="docs/shots/android/hu-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/hu-vaultview.webp" width="240" alt="iPhone">
+
 ## Hangparancsok
 
 Kezdd a parancsszóval és egy címkével, pl. «%1$s …». Önmagában kimondva az előző jegyzetet jelöli meg.

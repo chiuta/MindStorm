@@ -76,6 +76,24 @@ Grafiku i shënimeve të tua: prek një nyje për ta hapur. Çdo shënim ka edhe
 
 <img src="docs/shots/android/sq-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/sq-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Opsionet
+
+Opsionet: çdo funksion i kasafortës ka çelësin e vet — redaktimi, detyrat, kalendari, pamjet, importi dhe eksportimi, historiku, kartelat e studimit, citimet. Aktivizo vetëm atë që përdor.
+
+<img src="docs/shots/android/sq-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/sq-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Komandat
+
+Paleta e komandave: qindra komanda për tabela, detyra, etiketa, lidhje, pamje, import dhe eksport. Shkruaj për të kërkuar; ato që kanë nevojë për skedar hapin një zgjedhës skedarësh.
+
+<img src="docs/shots/android/sq-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/sq-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Pamja: tabelë
+
+Pamjet e bazës së të dhënave: çdo grup shënimesh si tabelë, listë, tabelë me kartela, kalendar, galeri, afat kohor, grafik ose tabelë pivot, me filtra, renditje, grupim dhe formula.
+
+<img src="docs/shots/android/sq-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/sq-vaultview.webp" width="240" alt="iPhone">
+
 ## Komanda zanore
 
 Filloni me fjalën-komandë dhe një etiketë, p.sh. «%1$s …». Kur thuhet vetëm, shënon shënimin e mëparshëm.

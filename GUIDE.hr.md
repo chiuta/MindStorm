@@ -76,6 +76,24 @@ Graf vaših bilješki: dodirnite čvor da ga otvorite. Svaka bilješka ima i svo
 
 <img src="docs/shots/android/hr-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Opcije
+
+Opcije: svaka funkcija trezora ima vlastiti prekidač: uređivanje, zadaci, kalendar, prikazi, uvoz i izvoz, povijest, kartice za učenje, citati. Uključite samo ono što koristite.
+
+<img src="docs/shots/android/hr-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Naredbe
+
+Paleta naredbi: stotine naredbi za tablice, zadatke, oznake, poveznice, prikaze, uvoz i izvoz. Upišite za pretraživanje; naredbe koje traže datoteku otvaraju birač datoteka.
+
+<img src="docs/shots/android/hr-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Prikaz: tablica
+
+Prikazi baze podataka: bilo koji skup bilješki kao tablica, popis, ploča, kalendar, galerija, vremenska crta, grafikon ili zaokretna tablica, s filtrima, sortiranjem, grupiranjem i formulama.
+
+<img src="docs/shots/android/hr-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/hr-vaultview.webp" width="240" alt="iPhone">
+
 ## Glasovne naredbe
 
 Počnite riječju-naredbom i oznakom, npr. «%1$s …». Izgovorena sama, označava prethodnu bilješku.

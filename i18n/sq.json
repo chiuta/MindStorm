@@ -1090,5 +1090,8 @@
   "t_col_url": "Lidhja",
   "t_col_uses": "Përdorime",
   "t_col_domain": "Faqja",
-  "t_col_done": "Të kryera"
+  "t_col_done": "Të kryera",
+  "g_c_vaultopts": "Opsionet: çdo funksion i kasafortës ka çelësin e vet — redaktimi, detyrat, kalendari, pamjet, importi dhe eksportimi, historiku, kartelat e studimit, citimet. Aktivizo vetëm atë që përdor.",
+  "g_c_vaultcmd": "Paleta e komandave: qindra komanda për tabela, detyra, etiketa, lidhje, pamje, import dhe eksport. Shkruaj për të kërkuar; ato që kanë nevojë për skedar hapin një zgjedhës skedarësh.",
+  "g_c_vaultview": "Pamjet e bazës së të dhënave: çdo grup shënimesh si tabelë, listë, tabelë me kartela, kalendar, galeri, afat kohor, grafik ose tabelë pivot, me filtra, renditje, grupim dhe formula."
 }

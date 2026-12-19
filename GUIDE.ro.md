@@ -76,6 +76,24 @@ Graful notelor tale: atinge un nod ca să-l deschizi. Fiecare notă are și prop
 
 <img src="docs/shots/android/ro-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/ro-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Opțiuni
+
+Opțiuni: fiecare funcție a seifului are propriul comutator — editare, sarcini, calendar, vederi, import și export, istoric, cartonașe, citări. Pornești doar ce folosești.
+
+<img src="docs/shots/android/ro-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/ro-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Comenzi
+
+Paleta de comenzi: sute de comenzi pentru tabele, sarcini, etichete, legături, vederi, import și export. Scrii ca să cauți; cele care au nevoie de un fișier deschid un selector de fișiere.
+
+<img src="docs/shots/android/ro-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/ro-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Vedere: tabel
+
+Vederi de bază de date: orice set de note ca tabel, listă, tablă, calendar, galerie, cronologie, grafic sau tabel pivot, cu filtre, sortare, grupare și formule.
+
+<img src="docs/shots/android/ro-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/ro-vaultview.webp" width="240" alt="iPhone">
+
 ## Comenzi vocale
 
 Începe cu cuvântul-comandă și o etichetă, de ex. «%1$s …». Spusă singură, marchează nota anterioară.

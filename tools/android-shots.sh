@@ -5,7 +5,7 @@ PKG=tf.trom.mindstorm
 OUT=${1:-shots-raw}
 mkdir -p "$OUT"
 LANGS="${LANGS:-en ro fr it es pt de hu bg cs el hr mk pl ru sk sr uk tr sq hy eo la crh rmy rue yi}"
-SHOTS="home new live session importance speaker export settings settings2 vault vaultnote vaultgraph"
+SHOTS="home new live session importance speaker export settings settings2 vault vaultnote vaultgraph vaultopts vaultcmd vaultview"
 adb install -r -t app/build/outputs/apk/debug/app-debug.apk
 # bară de stare curată
 adb shell settings put global sysui_demo_allowed 1 || true

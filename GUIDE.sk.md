@@ -76,6 +76,24 @@ Graf vašich poznámok: ťuknutím na uzol ho otvoríte. Každá poznámka má a
 
 <img src="docs/shots/android/sk-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/sk-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Možnosti
+
+Možnosti: každá funkcia trezora má vlastný prepínač — úpravy, úlohy, kalendár, zobrazenia, import a export, história, kartičky, citácie. Zapnite len to, čo používate.
+
+<img src="docs/shots/android/sk-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/sk-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Príkazy
+
+Paleta príkazov: stovky príkazov pre tabuľky, úlohy, značky, odkazy, zobrazenia, import a export. Píšte na vyhľadávanie; príkazy, ktoré potrebujú súbor, otvoria výber súboru.
+
+<img src="docs/shots/android/sk-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/sk-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Zobrazenie: tabuľka
+
+Zobrazenia databázy: ľubovoľný súbor poznámok ako tabuľka, zoznam, tabuľa, kalendár, galéria, časová os, graf alebo kontingenčná tabuľka, s filtrami, radením, zoskupovaním a vzorcami.
+
+<img src="docs/shots/android/sk-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/sk-vaultview.webp" width="240" alt="iPhone">
+
 ## Hlasové príkazy
 
 Začnite príkazovým slovom a štítkom, napr. «%1$s …». Povedané samostatne označí predchádzajúcu poznámku.

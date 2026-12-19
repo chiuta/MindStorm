@@ -1090,5 +1090,8 @@
   "t_col_url": "Bağlantı",
   "t_col_uses": "Qullanuv",
   "t_col_domain": "Sayt",
-  "t_col_done": "Tamamlanğan"
+  "t_col_done": "Tamamlanğan",
+  "g_c_vaultopts": "Sazlamalar: kasanıñ er bir funktsiyasınıñ öz qoşuv-ayıruv tüğmesi bar — deñiştirüv, vazifeler, taqvim, körünişler, import ve eksport, keçmiş, kartlar, sitatalar. Yalıñız qullanğanıñıznı qoşıñız.",
+  "g_c_vaultcmd": "Komanda palitrası: tablolar, vazifeler, etiketler, bağlantılar, körünişler, import ve eksport içün yüzlerce komanda. Qıdırmaq içün yazıñız; dosya kerek olğan komandalar dosya saylamaq penceresini aça.",
+  "g_c_vaultview": "Malümat bazası körünişleri: istegen not gruppası tablo, cedvel, tahta, taqvim, galereya, vaqıt çizgisi, diagramma yaki pivot tablo olaraq, filtrler, sıralav, gruplav ve formulalar ile."
 }

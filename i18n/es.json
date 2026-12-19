@@ -1090,5 +1090,8 @@
   "t_col_url": "Enlace",
   "t_col_uses": "Usos",
   "t_col_domain": "Sitio",
-  "t_col_done": "Hechas"
+  "t_col_done": "Hechas",
+  "g_c_vaultopts": "Opciones: cada función de la bóveda tiene su propio interruptor: edición, tareas, calendario, vistas, importación y exportación, historial, tarjetas de estudio, citas. Activa solo lo que uses.",
+  "g_c_vaultcmd": "La paleta de comandos: cientos de comandos para tablas, tareas, etiquetas, enlaces, vistas, importación y exportación. Escribe para buscar; los que necesitan un archivo abren un selector de archivos.",
+  "g_c_vaultview": "Vistas de base de datos: cualquier conjunto de notas como tabla, lista, tablero, calendario, galería, cronología, gráfico o tabla dinámica, con filtros, ordenación, agrupación y fórmulas."
 }

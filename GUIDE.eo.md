@@ -76,6 +76,24 @@ La grafeo de viaj notoj: tuŝu nodon por malfermi ĝin. Ĉiu noto havas ankaŭ s
 
 <img src="docs/shots/android/eo-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/eo-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Opcioj
+
+Opcioj: ĉiu funkcio de la trezorejo havas sian propran ŝaltilon — redaktado, taskoj, kalendaro, vidoj, importo kaj eksporto, historio, lernkartoj, citaĵoj. Ŝaltu nur tion, kion vi uzas.
+
+<img src="docs/shots/android/eo-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/eo-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Komandoj
+
+La komanda paleto: centoj da komandoj por tabeloj, taskoj, etikedoj, ligiloj, vidoj, importo kaj eksporto. Tajpu por serĉi; tiuj, kiuj bezonas dosieron, malfermas dosierelektilon.
+
+<img src="docs/shots/android/eo-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/eo-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Vido: tabelo
+
+Datumbazaj vidoj: ajna aro da notoj kiel tabelo, listo, tabulo, kalendaro, galerio, templinio, diagramo aŭ pivota tabelo, kun filtriloj, ordigo, grupigo kaj formuloj.
+
+<img src="docs/shots/android/eo-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/eo-vaultview.webp" width="240" alt="iPhone">
+
 ## Voĉaj komandoj
 
 Komencu per la komanda vorto kaj etikedo, ekz. «%1$s …». Dirita sole, ĝi markas la antaŭan noton.

@@ -96,7 +96,7 @@ object Demo {
         null -> null
         "settings", "settings2" -> Screen.SETTINGS
         "home", "new" -> Screen.HOME
-        "vault", "vaultnote", "vaultgraph" -> Screen.VAULT
+        "vault", "vaultnote", "vaultgraph", "vaultopts", "vaultcmd", "vaultview" -> Screen.VAULT
         else -> Screen.SESSION
     }
 }

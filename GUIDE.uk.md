@@ -76,6 +76,24 @@
 
 <img src="docs/shots/android/uk-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/uk-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Параметри
+
+Параметри: кожна функція сховища має власний перемикач — редагування, завдання, календар, подання, імпорт і експорт, історія, картки для навчання, цитування. Вмикайте лише те, чим користуєтеся.
+
+<img src="docs/shots/android/uk-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/uk-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Команди
+
+Палітра команд: сотні команд для таблиць, завдань, тегів, посилань, подань, імпорту й експорту. Вводьте текст для пошуку; команди, яким потрібен файл, відкривають вибір файлу.
+
+<img src="docs/shots/android/uk-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/uk-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Подання: таблиця
+
+Подання бази даних: будь-який набір нотаток як таблиця, список, дошка, календар, галерея, часова шкала, діаграма чи зведена таблиця, з фільтрами, сортуванням, групуванням і формулами.
+
+<img src="docs/shots/android/uk-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/uk-vaultview.webp" width="240" alt="iPhone">
+
 ## Голосові команди
 
 Почніть із слова-команди та мітки, наприклад «%1$s …». Сказана окремо, команда позначає попередню нотатку.

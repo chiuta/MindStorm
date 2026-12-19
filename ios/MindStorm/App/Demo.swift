@@ -10,8 +10,8 @@ enum Demo {
     #endif
     static var sessionId: String?
 
-    static var opensSession: Bool { guard let s = shot else { return false }; return !["home", "new", "settings", "settings2", "vault", "vaultnote", "vaultgraph"].contains(s) }
-    static var opensVault: Bool { ["vault", "vaultnote", "vaultgraph"].contains(shot ?? "") }
+    static var opensSession: Bool { guard let s = shot else { return false }; return !["home", "new", "settings", "settings2", "vault", "vaultnote", "vaultgraph", "vaultopts", "vaultcmd", "vaultview"].contains(s) }
+    static var opensVault: Bool { ["vault", "vaultnote", "vaultgraph", "vaultopts", "vaultcmd", "vaultview"].contains(shot ?? "") }
     static var opensSettings: Bool { shot == "settings" || shot == "settings2" }
 
     static func start() {

@@ -1090,5 +1090,8 @@
   "t_col_url": "Ligilo",
   "t_col_uses": "Uzoj",
   "t_col_domain": "TTT-ejo",
-  "t_col_done": "Faritaj"
+  "t_col_done": "Faritaj",
+  "g_c_vaultopts": "Opcioj: ĉiu funkcio de la trezorejo havas sian propran ŝaltilon — redaktado, taskoj, kalendaro, vidoj, importo kaj eksporto, historio, lernkartoj, citaĵoj. Ŝaltu nur tion, kion vi uzas.",
+  "g_c_vaultcmd": "La komanda paleto: centoj da komandoj por tabeloj, taskoj, etikedoj, ligiloj, vidoj, importo kaj eksporto. Tajpu por serĉi; tiuj, kiuj bezonas dosieron, malfermas dosierelektilon.",
+  "g_c_vaultview": "Datumbazaj vidoj: ajna aro da notoj kiel tabelo, listo, tabulo, kalendaro, galerio, templinio, diagramo aŭ pivota tabelo, kun filtriloj, ordigo, grupigo kaj formuloj."
 }

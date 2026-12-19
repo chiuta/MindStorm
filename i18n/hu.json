@@ -1090,5 +1090,8 @@
   "t_col_url": "Hivatkozás",
   "t_col_uses": "Használat",
   "t_col_domain": "Webhely",
-  "t_col_done": "Kész"
+  "t_col_done": "Kész",
+  "g_c_vaultopts": "Beállítások: a széf minden funkciójának saját kapcsolója van: szerkesztés, feladatok, naptár, nézetek, importálás és exportálás, előzmények, kártyák, hivatkozások. Csak azt kapcsolja be, amit használ.",
+  "g_c_vaultcmd": "A parancspaletta: több száz parancs táblázatokhoz, feladatokhoz, címkékhez, linkekhez, nézetekhez, importáláshoz és exportáláshoz. Gépeljen a kereséshez; a fájlt igénylő parancsok fájlválasztót nyitnak.",
+  "g_c_vaultview": "Adatbázisnézetek: bármely jegyzethalmaz táblázatként, listaként, táblaként, naptárként, galériaként, idővonalként, diagramként vagy kimutatásként, szűrőkkel, rendezéssel, csoportosítással és képletekkel."
 }

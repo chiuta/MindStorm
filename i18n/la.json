@@ -1090,5 +1090,8 @@
   "t_col_url": "Nexus",
   "t_col_uses": "Usus",
   "t_col_domain": "Situs",
-  "t_col_done": "Confecta"
+  "t_col_done": "Confecta",
+  "g_c_vaultopts": "Optiones: omnis functio thesauri suum habet commutatorem — emendatio, munera, calendarium, conspectus, importatio et exportatio, historia, schedulae, citationes. Id tantum accende, quo uteris.",
+  "g_c_vaultcmd": "Elenchus mandatorum: multa centena mandatorum pro tabulis, muneribus, pittaciis, nexibus, conspectibus, importatione et exportatione. Scribe ut quaeras; quae fasciculum postulant, fenestram ad fasciculum eligendum aperiunt.",
+  "g_c_vaultview": "Conspectus basis datorum: quaelibet notarum collectio ut tabula, elenchus, tabula columnarum, calendarium, pinacotheca, linea temporis, diagramma vel tabula pivot, cum filtris, ordinatione, congregatione et formulis."
 }

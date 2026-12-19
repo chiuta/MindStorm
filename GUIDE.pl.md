@@ -76,6 +76,24 @@ Graf Twoich notatek: dotknij węzła, aby go otworzyć. Każda notatka ma też w
 
 <img src="docs/shots/android/pl-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/pl-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Opcje
+
+Opcje: każda funkcja skarbca ma własny przełącznik — edycja, zadania, kalendarz, widoki, import i eksport, historia, fiszki, cytowania. Włącz tylko to, czego używasz.
+
+<img src="docs/shots/android/pl-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/pl-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Polecenia
+
+Paleta poleceń: setki poleceń do tabel, zadań, tagów, linków, widoków, importu i eksportu. Wpisz, aby szukać; polecenia wymagające pliku otwierają okno wyboru pliku.
+
+<img src="docs/shots/android/pl-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/pl-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Widok: tabela
+
+Widoki bazy danych: dowolny zbiór notatek jako tabela, lista, tablica, kalendarz, galeria, oś czasu, wykres lub tabela przestawna, z filtrami, sortowaniem, grupowaniem i formułami.
+
+<img src="docs/shots/android/pl-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/pl-vaultview.webp" width="240" alt="iPhone">
+
 ## Polecenia głosowe
 
 Zacznij od słowa-polecenia i etykiety, np. «%1$s …». Wypowiedziane samo, oznacza poprzednią notatkę.

@@ -1090,5 +1090,8 @@
   "t_col_url": "Adresă",
   "t_col_uses": "Folosiri",
   "t_col_domain": "Site",
-  "t_col_done": "Făcute"
+  "t_col_done": "Făcute",
+  "g_c_vaultopts": "Opțiuni: fiecare funcție a seifului are propriul comutator — editare, sarcini, calendar, vederi, import și export, istoric, cartonașe, citări. Pornești doar ce folosești.",
+  "g_c_vaultcmd": "Paleta de comenzi: sute de comenzi pentru tabele, sarcini, etichete, legături, vederi, import și export. Scrii ca să cauți; cele care au nevoie de un fișier deschid un selector de fișiere.",
+  "g_c_vaultview": "Vederi de bază de date: orice set de note ca tabel, listă, tablă, calendar, galerie, cronologie, grafic sau tabel pivot, cu filtre, sortare, grupare și formule."
 }

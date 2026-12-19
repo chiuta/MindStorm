@@ -1090,5 +1090,8 @@
   "t_col_url": "Bağlantı",
   "t_col_uses": "Kullanım",
   "t_col_domain": "Site",
-  "t_col_done": "Tamamlanan"
+  "t_col_done": "Tamamlanan",
+  "g_c_vaultopts": "Seçenekler: kasanın her işlevinin kendi anahtarı var — düzenleme, görevler, takvim, görünümler, içe ve dışa aktarma, geçmiş, kartlar, alıntılar. Yalnızca kullandıklarınızı açın.",
+  "g_c_vaultcmd": "Komut paleti: tablolar, görevler, etiketler, bağlantılar, görünümler, içe ve dışa aktarma için yüzlerce komut. Aramak için yazın; dosya gerektiren komutlar bir dosya seçici açar.",
+  "g_c_vaultview": "Veritabanı görünümleri: herhangi bir not kümesini tablo, liste, pano, takvim, galeri, zaman çizelgesi, grafik veya pivot tablo olarak; filtreler, sıralama, gruplama ve formüllerle görüntüleyin."
 }

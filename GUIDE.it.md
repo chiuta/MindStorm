@@ -76,6 +76,24 @@ Il grafo delle tue note: tocca un nodo per aprirlo. Ogni nota ha anche il propri
 
 <img src="docs/shots/android/it-vaultgraph.webp" width="240" alt="Android"> <img src="docs/shots/ios/it-vaultgraph.webp" width="240" alt="iPhone">
 
+## 13. Opzioni
+
+Opzioni: ogni funzione dell'archivio ha il proprio interruttore — modifica, attività, calendario, viste, importazione ed esportazione, cronologia, schede di studio, citazioni. Attiva solo ciò che usi.
+
+<img src="docs/shots/android/it-vaultopts.webp" width="240" alt="Android"> <img src="docs/shots/ios/it-vaultopts.webp" width="240" alt="iPhone">
+
+## 14. Comandi
+
+La palette dei comandi: centinaia di comandi per tabelle, attività, tag, collegamenti, viste, importazione ed esportazione. Digita per cercare; quelli che richiedono un file aprono un selettore di file.
+
+<img src="docs/shots/android/it-vaultcmd.webp" width="240" alt="Android"> <img src="docs/shots/ios/it-vaultcmd.webp" width="240" alt="iPhone">
+
+## 15. Vista: tabella
+
+Viste del database: qualsiasi insieme di note come tabella, elenco, bacheca, calendario, galleria, cronologia, grafico o tabella pivot, con filtri, ordinamento, raggruppamento e formule.
+
+<img src="docs/shots/android/it-vaultview.webp" width="240" alt="Android"> <img src="docs/shots/ios/it-vaultview.webp" width="240" alt="iPhone">
+
 ## Comandi vocali
 
 Inizia con la parola di comando e un'etichetta, ad es. «%1$s …». Detta da sola, segna la nota precedente.
