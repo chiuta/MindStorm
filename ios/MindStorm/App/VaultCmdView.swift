@@ -72,7 +72,7 @@ struct PaletteView: View {
                     Button(t.t("c_" + c.id)) { choose(c) }
                 }
             }
-            .searchable(text: $q, placement: .navigationBarDrawer(displayMode: .always))
+            .searchable(text: $q, placement: .navigationBarDrawer(displayMode: .always), prompt: t.t("p_find"))
             .navigationTitle(t.t("v_commands")).navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $picked) { id in
                 if let c = Commands.find(id) { ParamsForm(cmd: c, ctx: ctx(), takesFile: VaultCmds.takesFile(c.id)) { args, file in run(c, args, file) } }
@@ -191,6 +191,11 @@ struct ReportView: View {
         .navigationTitle(VaultCmds.tr(t, report.title)).navigationBarTitleDisplayMode(.inline)
     }
 
+    /// Tabelele, tablele, diferențele și blocurile monospațiate sunt date: aceeași așezare (stânga→dreapta) și în limbile scrise de la dreapta la stânga.
+    private func hscroll<C: View>(@ViewBuilder _ content: () -> C) -> some View {
+        ScrollView(.horizontal) { content() }.environment(\.layoutDirection, .leftToRight)
+    }
+
     @ViewBuilder private func block(_ b: RB) -> some View {
         switch b {
         case .h(let s):
@@ -204,7 +209,7 @@ struct ReportView: View {
         case .grid(let head, let cells):
             gridView(head, cells)
         case .mono(let s):
-            ScrollView(.horizontal) { Text(s).font(.system(.footnote, design: .monospaced)) }
+            hscroll { Text(s).font(.system(.footnote, design: .monospaced)) }
         case .diff(let lines):
             diffView(lines)
         }
@@ -230,7 +235,7 @@ struct ReportView: View {
     }
 
     private func tableView(_ cols: [String], _ rows: [[String]], _ paths: [String?]) -> some View {
-        ScrollView(.horizontal) {
+        hscroll {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
                     ForEach(Array(cols.enumerated()), id: \.offset) { _, c in
@@ -253,7 +258,7 @@ struct ReportView: View {
     }
 
     private func boardView(_ cols: [(String, [RItem])]) -> some View {
-        ScrollView(.horizontal) {
+        hscroll {
             HStack(alignment: .top, spacing: 10) {
                 ForEach(Array(cols.enumerated()), id: \.offset) { _, col in
                     VStack(alignment: .leading, spacing: 6) {
@@ -297,7 +302,7 @@ struct ReportView: View {
     }
 
     private func diffView(_ lines: [(Character, String)]) -> some View {
-        ScrollView(.horizontal) {
+        hscroll {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(lines.enumerated()), id: \.offset) { _, l in
                     Text(String(l.0) + " " + l.1)
