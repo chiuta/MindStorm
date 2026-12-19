@@ -58,6 +58,7 @@ object Commands {
         CmdCite.add(l)
         CmdLearn.add(l)
         CmdNav.add(l)
+        CmdExtra.add(l)
         l
     }
 

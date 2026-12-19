@@ -90,7 +90,7 @@ enum VQuery {
             return seen
         }
         if s.hasPrefix("\"") {
-            let d = s.trimmingCharacters(in: CharacterSet(charactersIn: "\"/"))
+            let d = OT.trimC(OT.trimC(s, "\""), "/")
             return v.paths.filter { $0.hasPrefix(d + "/") }
         }
         return v.paths
@@ -141,11 +141,11 @@ enum VQuery {
         case "file.name": return .s(Md.baseName(p))
         case "file.path": return .s(p)
         case "file.folder": return .s(p.beforeLast("/", ""))
-        case "file.tags": return v.info(p).map { .l($0.tags.sorted().map { PV.s($0) }) }
+        case "file.tags": return v.info(p).map { .l($0.tagOrder.map { PV.s($0) }) }
         case "file.links": return .l(v.outgoing(p).map { PV.s($0.target) })
         case "file.words": return .n(Double(v.words(p)))
         case "done": return nil
-        default: return v.info(p)?.props[f]
+        default: return Fields.get(v, p, f).pv
         }
     }
 
@@ -542,11 +542,14 @@ enum VaultStore {
     static func load(_ dir: URL) -> Vault {
         let v = Vault()
         let root = dir.standardizedFileURL.resolvingSymlinksInPath()
-        guard let en = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles]) else { return v }
+        guard let en = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey], options: []) else { return v }
         for case let u as URL in en where u.pathExtension.lowercased() == "md" {
             let full = u.resolvingSymlinksInPath().path
             guard full.hasPrefix(root.path + "/"), let t = try? String(contentsOf: u, encoding: .utf8) else { continue }
-            v.put(String(full.dropFirst(root.path.count + 1)), t)
+            let rel = String(full.dropFirst(root.path.count + 1))
+            // fișierele care încep cu „.” se ignoră (`.obsidian/…`), cu excepția istoricului `.history…`
+            if rel.hasPrefix(".") && !rel.hasPrefix(".history") { continue }
+            v.put(rel, t)
         }
         return v
     }

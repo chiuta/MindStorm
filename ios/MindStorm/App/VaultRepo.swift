@@ -26,8 +26,21 @@ final class VaultRepo: ObservableObject {
         rev += 1
     }
 
+    /// Istoricul se ține doar pentru note (nu pentru fișierele ascunse) și doar cu opțiunea `hist_auto` pornită.
+    private func keepsHistory(_ path: String) -> Bool { !path.hasPrefix(".") && options.on("hist_auto") }
+
+    /// Aplică un plan al istoricului: scrie și șterge fișierele `.history/…` pe disc și în vault.
+    private func persist(_ plan: Plan) {
+        if plan.isEmpty { return }
+        for (p, t) in plan.write { VaultStore.save(dir, p, t) }
+        for p in plan.delete { VaultStore.delete(dir, p) }
+        plan.apply(vault)
+    }
+
     func save(_ path: String, _ text: String) {
-        let t = Hooks.beforeSave(path, text, vault.text(path), options, today())
+        let old = vault.text(path)
+        let t = Hooks.beforeSave(path, text, old, options, today())
+        if keepsHistory(path) { persist(History.onSave(vault, path, old, t, today(), time())) }
         VaultStore.save(dir, path, t)
         vault.put(path, t)
         rev += 1
@@ -47,21 +60,27 @@ final class VaultRepo: ObservableObject {
         let n = text.count
         let a = max(0, min(min(s, e), n))
         let b = max(0, min(max(s, e), n))
-        return Ctx(vault: vault, path: path, text: text, s: a, e: b, today: today(), time: time(), lang: I18n.shared.code, opts: options, clip: clip)
+        var c = Ctx(vault: vault, path: path, text: text, s: a, e: b, today: today(), time: time(), lang: I18n.shared.code, opts: options, clip: clip)
+        c.tr = { VaultCmds.tr(I18n.shared, $0) }
+        return c
     }
 
     /// Scrie un fișier care nu e notă Markdown (de ex. .canvas), fără să-l pună în index.
     func saveRaw(_ path: String, _ text: String) { VaultStore.save(dir, path, text) }
 
     /// Doar pentru modul demo: golește vault-ul.
-    func clear() { for p in vault.paths { VaultStore.delete(dir, p); vault.remove(p) }; rev += 1 }
+    func clear() { for p in vault.paths + vault.hidden() { VaultStore.delete(dir, p); vault.remove(p) }; rev += 1 }
 
-    func delete(_ path: String) { VaultStore.delete(dir, path); vault.remove(path); rev += 1 }
+    func delete(_ path: String) {
+        if keepsHistory(path) { persist(History.onDelete(vault, path, today(), time())) }
+        VaultStore.delete(dir, path); vault.remove(path); rev += 1
+    }
 
     @discardableResult
     func rename(_ old: String, _ new: String) -> Int {
         let before = Dictionary(uniqueKeysWithValues: vault.paths.map { ($0, vault.text($0)) })
         let n = vault.rename(old, new)
+        if keepsHistory(old) { persist(History.onRename(vault, old, new)) }
         VaultStore.delete(dir, old)
         for p in vault.paths where p == new || before[p] != vault.text(p) { VaultStore.save(dir, p, vault.text(p) ?? "") }
         rev += 1

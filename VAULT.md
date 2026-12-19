@@ -46,7 +46,7 @@ Do not paste code from other apps into this folder.
 ## Options
 
 Everything that Obsidian's core and community plug-ins and its competitors do, and that fits a local, offline,
-trade-free phone app, is built into the vault as an **option**. There are 122 options with 271 commands.
+trade-free phone app, is built into the vault as an **option**. There are 128 options with 282 commands.
 
 * **Options** (in the Vault menu) lists the options by group. Each one is a switch; the choice is remembered on the device.
   Switching an option off removes its commands from the command list and stops its automatic behaviour.
@@ -58,11 +58,11 @@ trade-free phone app, is built into the vault as an **option**. There are 122 op
 
 ### Editing
 
-16 options, 68 commands.
+17 options, 71 commands.
 
 | Option | Commands | Default |
 |---|---|---|
-| Tables: create, format, sort, rows and columns | Table: new; Table: format; Table: add row; Table: delete row; Table: move row up; Table: move row down; Table: add column; Table: delete column; Table: column alignment; Table: sort by column; Table: transpose; Table: from CSV (selection or clipboard); Table: copy as CSV | on |
+| Tables: create, format, sort, rows and columns | Table: new; Table: format; Table: add row; Table: delete row; Table: move row up; Table: move row down; Table: add column; Table: delete column; Table: column alignment; Table: sort by column; Table: transpose; Table: from CSV (selection or clipboard); Table: copy as CSV; Table: add a totals row | on |
 | Table of contents inside the note | Insert or update table of contents | on |
 | Numbered headings (1., 1.1, …) | Number the headings; Remove heading numbers | on |
 | Footnotes: add, renumber, inline | Footnote: new; Footnotes: renumber; Footnotes: convert inline ^[…] to numbered | on |
@@ -78,10 +78,11 @@ trade-free phone app, is built into the vault as an **option**. There are 122 op
 | Insert and convert dates and times | Insert date; Insert time; Convert selected date | on |
 | Add a “modified” property on every save | works by itself, no command | **off** |
 | Add a “created” property to new notes | works by itself, no command | **off** |
+| Emoji: turn :codes: into emoji and insert by name | Emoji: replace :codes:; Emoji: insert by name | on |
 
 ### Tasks
 
-12 options, 27 commands.
+13 options, 29 commands.
 
 | Option | Commands | Default |
 |---|---|---|
@@ -97,6 +98,7 @@ trade-free phone app, is built into the vault as an **option**. There are 122 op
 | Day planner: tasks with times | Day plan; Day plan: insert time block; Day plan: shift times | on |
 | Archive completed tasks | Tasks: archive completed | on |
 | Sort tasks in a list | Tasks: sort list | on |
+| Task progress: done of total, as a bar in a note or a report of all notes | Task progress: insert a bar; Task progress: all notes | on |
 
 ### Periodic notes and calendar
 
@@ -113,7 +115,7 @@ trade-free phone app, is built into the vault as an **option**. There are 122 op
 
 ### Vault management
 
-20 options, 55 commands.
+21 options, 58 commands.
 
 | Option | Commands | Default |
 |---|---|---|
@@ -137,10 +139,11 @@ trade-free phone app, is built into the vault as an **option**. There are 122 op
 | Bookmarks: a list of favourite notes | Bookmarks: add this note; Bookmarks: remove this note; Bookmarks | on |
 | Saved searches | Searches: save a search; Saved searches; Searches: run a search; Searches: delete a saved search | on |
 | Mind map: show the headings and lists of a note as a tree, or export it as a canvas | Mind map; Mind map: export as a canvas (.canvas) | on |
+| Find and replace in a note or across the vault (text or regular expression), with a preview | Replace in this note; Replace in the vault: preview; Replace in the vault | on |
 
 ### Analysis and statistics
 
-5 options, 24 commands.
+7 options, 26 commands.
 
 | Option | Commands | Default |
 |---|---|---|
@@ -149,6 +152,8 @@ trade-free phone app, is built into the vault as an **option**. There are 122 op
 | Similar notes, keywords and tag suggestions (computed on the device) | Similar notes; Similar notes not linked yet; Keywords of this note; Suggest tags from similar notes; Near-duplicate notes; Insert a list of related notes | on |
 | Statistics: words, reading time, readability, word frequency, notes per month | Vault statistics; Note statistics; Most used words; Count words in the selection; Notes per month | on |
 | Writing goals for notes and a progress report | Set a writing goal; Writing goals; Writing goal progress | on |
+| Compare two notes line by line | Compare this note with another | on |
+| Web links in the vault: every link, how often it is used, and the sites | Web links in the vault | on |
 
 ### Database views
 
@@ -225,7 +230,7 @@ trade-free phone app, is built into the vault as an **option**. There are 122 op
 
 ### Learning (flashcards)
 
-5 options, 6 commands.
+6 options, 7 commands.
 
 | Option | Commands | Default |
 |---|---|---|
@@ -234,6 +239,7 @@ trade-free phone app, is built into the vault as an **option**. There are 122 op
 | Review flashcards with spaced repetition | Flashcards: review | on |
 | Flashcard statistics and the forecast for the coming days | Flashcards: statistics | on |
 | Reset the review schedule of a note | Flashcards: reset this note's schedule | on |
+| Export flashcards for Anki (tab-separated text) | Flashcards: export for Anki | on |
 
 ### Citations and references
 
@@ -275,6 +281,7 @@ app stays marked *no*.
 | Command palette | done | Commands |
 | Daily notes | done | Periodic notes |
 | File recovery, snapshots | done | History and protection |
+| Find and replace | done | Replace in a note (text or regular expression, whole note or selection); in the whole vault with a preview first |
 | Format converter | done | Links: wiki ⇄ Markdown, plus repair of notes from other apps |
 | Graph view | done | Graph tab, graph analysis |
 | Note composer (merge, extract) | done | Vault management |
@@ -306,13 +313,18 @@ app stays marked *no*.
 | Calendar, Periodic Notes, Journals, Day Planner | done | Periodic notes and calendar, Day planner |
 | Tasks: due, scheduled, start, recurrence, priority, done date, statuses, queries | done | Tasks |
 | Kanban | done | Boards in Markdown |
-| Advanced Tables | done | Tables |
+| Advanced Tables | done | Tables, with a totals row (sum, average, minimum, maximum, count) |
 | Natural Language Dates | done | English and Romanian phrases (`tomorrow`, `mâine`, `next friday`, `+2w`) |
 | Linter | done | Note linter, optional run on save |
 | Number Headings, Table of Contents, Footnote Shortcut, Highlightr, Typing transformer | done | Editing |
 | Sort & Permute Lines, Wrap/Unwrap, Case converter | done | Line tools |
 | Admonition / callouts | done | Callouts |
 | Omnisearch | done | Search operators; no OCR, no fuzzy ranking |
+| Regex find and replace, search-and-replace across the vault | done | Replace, with a preview of every note that would change |
+| Note diff, version-history diff | done | Compare two notes line by line; History |
+| Emoji Shortcodes, emoji pickers | done | Emoji: `:tada:` → 🎉, replace all in a note, insert by name |
+| Task progress bars, task counters | done | Task progress: a bar `▰▰▰▱▱ 3/5` in a note, and a report of all notes |
+| External-link lists | done | Web links in the vault: every address, how often it is used, and the sites; no online check |
 | Folder Notes, Waypoint, maps of content | done | Folder notes and maps of content |
 | Tag Wrangler | done | Tag operations |
 | Note Refactor, Auto Link, Link Mentions | done | Vault management |
@@ -399,6 +411,7 @@ app stays marked *no*.
 |---|---|---|
 | Basic cards, both directions, cloze deletions | done | Learning |
 | Spaced repetition with four grades, statistics, forecast | done | Learning |
+| Export cards to Anki (tab-separated text, like the Obsidian-to-Anki add-on) | done | Flashcards: export for Anki; no AnkiConnect, no media |
 | Image occlusion, deck sharing, add-ons | no | |
 
 ## Notes on formats and limits
@@ -417,6 +430,10 @@ app stays marked *no*.
 * **Flashcards.** A note counts when it has the tag `flashcards` or `flashcards/Deck`. A card is one line `Question::Answer`,
   `Question:::Answer` (both ways), several lines with `?` (one way) or `??` (both ways) on its own line, `{{c1::cloze}}`
   or `{{c1::cloze::hint}}`, or `==highlight==` for a cloze. A multi-line card needs a blank line before it.
+* **Replace.** Works on the whole text of a note, front matter and code blocks included. The vault-wide command shows a preview first (how many matches in how many notes, with an excerpt of each) and only then applies; every changed note keeps its previous text in the version history. A regular expression that takes longer than two seconds is stopped and reported. In a replacement `$1` is the first group.
+* **Anki export.** One line per card: front, back, deck (as a tag); bold becomes `<b>`, line breaks `<br>`, HTML characters are escaped. Cards that work both ways give two lines; a cloze `{{c1::…}}` stays as written for the Anki cloze type. Import it in Anki with the header lines the file carries.
+* **Emoji.** About 170 common names (`:tada:`, `:warning:`, `:+1:` …). Codes inside code blocks and inline code are left alone.
+* **Table totals.** One extra row; run it again and the row is replaced, not duplicated. Numbers may use a comma (`1,5`) or a percent sign.
 * **Block ids.** An id has at least two characters: letters, digits and dashes (`^plan-1`).
 * **Import limits.** ENEX attachments are skipped and counted in the report. vCard quoted-printable text is not decoded. Embedded
   images are not carried into DOCX or EPUB (the alt text is kept), and `view` / `query` code fences are exported as code.

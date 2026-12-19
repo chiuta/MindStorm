@@ -13,9 +13,22 @@ final class Vault {
     var paths: [String] { src.keys.sorted() }
     var size: Int { src.count }
 
-    func put(_ path: String, _ text: String) { src[path] = text; parsed[path] = Md.parse(text) }
-    func remove(_ path: String) { src[path] = nil; parsed[path] = nil }
-    func text(_ path: String) -> String? { src[path] }
+    /// Fișiere ascunse (cale care începe cu „.”, de ex. `.history/…`): nu sunt note, nu intră în index, dar se păstrează și pe disc.
+    private var hid: [String: String] = [:]
+
+    private static func isHidden(_ path: String) -> Bool { path.utf8.first == 46 }
+
+    func put(_ path: String, _ text: String) {
+        if Vault.isHidden(path) { hid[path] = text; return }
+        src[path] = text; parsed[path] = Md.parse(text)
+    }
+    func remove(_ path: String) {
+        if Vault.isHidden(path) { hid[path] = nil } else { src[path] = nil; parsed[path] = nil }
+    }
+    func text(_ path: String) -> String? { Vault.isHidden(path) ? hid[path] : src[path] }
+
+    /// Căile fișierelor ascunse care încep cu `prefix`, în ordine alfabetică.
+    func hidden(_ prefix: String = ".") -> [String] { hid.keys.filter { $0.hasPrefix(prefix) }.sorted() }
     func info(_ path: String) -> Parsed? { parsed[path] }
     func title(_ path: String) -> String { Md.baseName(path) }
 
@@ -265,10 +278,19 @@ final class Vault {
     func block(_ path: String, _ id: String) -> String? {
         guard let txt = src[path], let ln = parsed[path]?.blocks[id] else { return nil }
         let lines = txt.lines
+        let idRe = TaskKit.Rx(TaskKit.icu("\\s\\^" + NSRegularExpression.escapedPattern(for: id) + "\\s*$"))
+        // element de listă: doar elementul și subelementele lui
+        if let m = TaskKit.Rx(TaskKit.icu(#"^(\s*)([-*+]|\d+[.)])\s"#)).find(lines[ln]) {
+            let ind = KU.lit(m.g[1], "\t", "    ").utf16.count
+            var e = ln
+            while e + 1 < lines.count && !TaskKit.isBlank(lines[e + 1]) && KU.lit(TaskKit.lead(lines[e + 1]), "\t", "    ").utf16.count > ind { e += 1 }
+            let first = idRe.replace(lines[ln]) { _ in "" }
+            return TaskKit.trim(([first] + Array(lines[(ln + 1)..<(e + 1)])).joined(separator: "\n"))
+        }
         var s = ln
-        while s > 0 && !lines[s - 1].trimmed.isEmpty { s -= 1 }
+        while s > 0 && !TaskKit.isBlank(lines[s - 1]) { s -= 1 }
         let joined = lines[s...ln].joined(separator: "\n")
-        return RX("\\s\\^" + NSRegularExpression.escapedPattern(for: id) + "\\s*$").replace(joined) { _ in "" }.trimmed
+        return TaskKit.trim(idRe.replace(joined) { _ in "" })
     }
 
     func embed(_ link: VLink, from: String) -> String {
@@ -278,8 +300,11 @@ final class Vault {
         return Md.body(src[p] ?? "").trimmed
     }
 
+    private static let wsRun = TaskKit.Rx(TaskKit.S + "+")
+
+    /// `split(Regex("\\s+")).count { it.isNotBlank() }` din Kotlin: separatorii sunt spațiile ASCII (Java `\s`), „gol” = doar spații Unicode.
     func words(_ path: String) -> Int {
-        Md.body(src[path] ?? "").components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }.count
+        Vault.wsRun.split(Md.body(src[path] ?? "")).filter { !TaskKit.isBlank($0) }.count
     }
 }
 

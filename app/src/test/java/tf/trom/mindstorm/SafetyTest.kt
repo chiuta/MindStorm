@@ -328,7 +328,7 @@ class SafetyTest {
     // ---------------------------------------------------------------- registru
 
     @Test fun registry() {
-        assertEquals(122, Opts.all.size)
+        assertEquals(128, Opts.all.size)
         val ids = Opts.all.map { it.id }
         assertEquals(ids.size, ids.toSet().size)
         for (g in listOf("safety", "learn", "cite")) assertTrue(Opts.all.any { it.group == g })

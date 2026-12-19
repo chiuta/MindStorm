@@ -49,6 +49,9 @@ object Opts {
         // blocuri, captură, semne de carte, căutări, harta minții
         Opt("block_id", "vault"), Opt("block_link", "vault"), Opt("block_check", "vault"), Opt("capture", "vault"),
         Opt("bookmarks", "vault"), Opt("searches", "vault"), Opt("mindmap", "vault"),
+        // înlocuire, comparare, Anki, emoji, adrese web, progres
+        Opt("replace", "vault"), Opt("note_diff", "analysis"), Opt("srs_export", "learn"), Opt("emoji", "edit"),
+        Opt("urls", "analysis"), Opt("task_progress", "tasks"),
     )
 
     val byId: Map<String, Opt> = all.associateBy { it.id }

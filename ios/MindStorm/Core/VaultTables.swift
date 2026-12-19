@@ -372,4 +372,65 @@ enum Tables {
         let nt = Tbl(first: t.first, last: t.last, rows: rows, align: [Character](repeating: "n", count: m))
         return replaceTable(text, nt, 0)
     }
+
+    // ---- rândul de totaluri (Tables.total din Kotlin) ----
+
+    private static let reNumber = TaskKit.Rx(TaskKit.icu(#"^[-+]?\d+(?:[.,]\d+)?$"#))
+
+    /// Numărul dintr-o celulă („1 250,5 lei" nu e număr; „12%" și „ 3,5 " sunt).
+    private static func num(_ cell: String) -> Double? {
+        var s = TaskKit.trim(cell)
+        if TaskKit.ends(s, "%") { s = TaskKit.sub(s, 0, TaskKit.len(s) - 1) }
+        s = KU.lit(KU.lit(TaskKit.trim(s), "\u{00A0}", " "), " ", "")
+        return reNumber.entire(s) != nil ? KU.toDouble(KU.lit(s, ",", ".")) : nil
+    }
+
+    /// `Fields.show(Math.round(x * 1e6) / 1e6)` din Kotlin: întreg fără „.0”, altfel reprezentarea scurtă a lui Double (cel mult 6 zecimale).
+    private static func fmtNum(_ x: Double) -> String {
+        let d = Double(KA.mathRound(x * 1_000_000.0)) / 1_000_000.0
+        if d == d.rounded(.down) && !d.isInfinite && abs(d) < 1e15 { return String(OT.toLong(d)) }
+        let r = Double(KA.mathRound(d * 1_000_000.0)) / 1_000_000.0
+        if r == r.rounded(.down) { return String(OT.toLong(r)) }
+        return KA.dstr(r)
+    }
+
+    /// Adaugă (sau înlocuiește) rândul de totaluri: suma, media, minimul, maximul sau numărul de celule pline din fiecare coloană.
+    static func total(_ text: String, _ pos: Int, _ op: String) -> Ed? {
+        guard var t = at(text, lineOf(text, pos)) else { return nil }
+        if t.rows.count < 2 { return nil }
+        let sym: String
+        switch op {
+        case "avg": sym = "μ"
+        case "min": sym = "min"
+        case "max": sym = "max"
+        case "count": sym = "n"
+        default: sym = "Σ"
+        }
+        if t.rows.count > 2, let f = t.rows[t.rows.count - 1].first, TaskKit.eq(TaskKit.trim(f), sym) { t.rows.removeLast() }
+        let body: [[String]] = Array(t.rows.dropFirst())
+        var row = [String](repeating: "", count: t.align.count)
+        row[0] = sym
+        var c = 1
+        while c < row.count {
+            if op == "count" {
+                row[c] = String(body.filter { (r: [String]) -> Bool in !TaskKit.isBlank(cell(r, c)) }.count)
+                c += 1
+                continue
+            }
+            let xs: [Double] = body.compactMap { (r: [String]) -> Double? in num(cell(r, c)) }
+            if !xs.isEmpty {
+                var v = xs[0]
+                switch op {
+                case "avg": v = xs.reduce(0.0, +) / Double(xs.count)
+                case "min": for x in xs where x < v { v = x }
+                case "max": for x in xs where x > v { v = x }
+                default: v = xs.reduce(0.0, +)
+                }
+                row[c] = fmtNum(v)
+            }
+            c += 1
+        }
+        t.rows.append(row)
+        return replaceTable(text, t, t.rows.count - 1)
+    }
 }

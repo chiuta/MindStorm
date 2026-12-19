@@ -237,4 +237,32 @@ object Tables {
         val nt = Tbl(t.first, t.last, rows, MutableList(m) { 'n' })
         return replaceTable(text, nt, 0)
     }
+
+    private val number = Regex("""^[-+]?\d+(?:[.,]\d+)?$""")
+
+    /** Numărul dintr-o celulă („1 250,5 lei" nu e număr; „12%" și „ 3,5 " sunt). */
+    private fun num(cell: String): Double? {
+        val s = cell.trim().removeSuffix("%").trim().replace('\u00A0', ' ').replace(" ", "")
+        return if (number.matches(s)) s.replace(',', '.').toDoubleOrNull() else null
+    }
+
+    /** Adaugă (sau înlocuiește) rândul de totaluri: suma, media, minimul, maximul sau numărul de celule pline din fiecare coloană. */
+    fun total(text: String, pos: Int, op: String): Ed? {
+        val t = at(text, lineOf(text, pos)) ?: return null
+        if (t.rows.size < 2) return null
+        val sym = when (op) { "avg" -> "μ"; "min" -> "min"; "max" -> "max"; "count" -> "n"; else -> "Σ" }
+        if (t.rows.size > 2 && t.rows.last().firstOrNull()?.trim() == sym) t.rows.removeAt(t.rows.size - 1)
+        val body = t.rows.drop(1)
+        val row = MutableList(t.align.size) { "" }
+        row[0] = sym
+        for (c in 1 until row.size) {
+            if (op == "count") { row[c] = body.count { it.getOrElse(c) { "" }.isNotBlank() }.toString(); continue }
+            val xs = body.mapNotNull { num(it.getOrElse(c) { "" }) }
+            if (xs.isEmpty()) continue
+            val v = when (op) { "avg" -> xs.average(); "min" -> xs.min(); "max" -> xs.max(); else -> xs.sum() }
+            row[c] = Fields.show(Math.round(v * 1_000_000.0) / 1_000_000.0)
+        }
+        t.rows.add(row)
+        return replaceTable(text, t, t.rows.size - 1)
+    }
 }

@@ -33,6 +33,13 @@ enum Opts {
         l += mk("learn", ["srs_new", "srs_cards", "srs_review", "srs_stats", "srs_reset"])
         l += mk("cite", ["bib_import", "bib_cite", "bib_list", "bib_bibliography", "bib_export", "bib_check"])
         l += mk("vault", ["block_id", "block_link", "block_check", "capture", "bookmarks", "searches", "mindmap"])
+        // înlocuire, comparare, Anki, emoji, adrese web, progres
+        l += mk("vault", ["replace"])
+        l += mk("analysis", ["note_diff"])
+        l += mk("learn", ["srs_export"])
+        l += mk("edit", ["emoji"])
+        l += mk("analysis", ["urls"])
+        l += mk("tasks", ["task_progress"])
         return l
     }()
 
@@ -108,7 +115,7 @@ struct Cmd {
 }
 
 enum Commands {
-    // Aceeași ordine ca în Commands.kt: CmdEdit, CmdTasks, CmdPeriodic, CmdOps, CmdAnalysis, CmdViews, CmdIo, CmdSafety, CmdCite, CmdLearn, CmdNav.
+    // Aceeași ordine ca în Commands.kt: CmdEdit, CmdTasks, CmdPeriodic, CmdOps, CmdAnalysis, CmdViews, CmdIo, CmdSafety, CmdCite, CmdLearn, CmdNav, CmdExtra.
     private static let list: [Cmd] = {
         var l: [Cmd] = []
         CmdEdit.add(&l)
@@ -116,6 +123,13 @@ enum Commands {
         CmdPeriodic.add(&l)
         CmdOps.add(&l)
         CmdAnalysis.add(&l)
+        CmdViews.add(&l)
+        CmdIo.add(&l)
+        CmdSafety.add(&l)
+        CmdCite.add(&l)
+        CmdLearn.add(&l)
+        CmdNav.add(&l)
+        CmdExtra.add(&l)
         return l
     }()
 

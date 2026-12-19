@@ -84,6 +84,8 @@ struct Parsed {
     var bodyLine: Int
     var links: [VLink]
     var tags: Set<String>
+    /// Aceleași etichete în ordinea inserării (`LinkedHashSet` din Kotlin): întâi cele din text, apoi cele din proprietăți.
+    var tagOrder: [String] = []
     var tasks: [VTask]
     var headings: [VHeading]
     var blocks: [String: Int]
@@ -118,6 +120,15 @@ enum Md {
         return .s(v)
     }
 
+    private static let wikiTok = RX(#"\[\[[^\[\]\n]+\]\]"#)
+
+    /// Valoare formată doar din `[[legături]]` (scrise fără ghilimele, cu sau fără virgule): lista lor; altfel nil.
+    private static func wikiOnly(_ rest: String) -> [String]? {
+        let toks = wikiTok.all(rest).map { $0[0] }
+        if toks.isEmpty { return nil }
+        return TaskKit.isBlank(wikiTok.replace(rest) { _ in "" }.replacingOccurrences(of: ",", with: "")) ? toks : nil
+    }
+
     static func parseProps(_ lines: [String]) -> [String: PV] {
         var out: [String: PV] = [:]
         var key: String? = nil
@@ -136,6 +147,7 @@ enum Md {
             let rest = String(raw[raw.index(after: i)...]).trimmed
             key = k
             if rest.isEmpty { out[k] = .l([]) }
+            else if let t = wikiOnly(rest) { out[k] = t.count == 1 ? .s(t[0]) : .l(t.map { PV.s($0) }) }
             else if rest.hasPrefix("[") && rest.hasSuffix("]") {
                 out[k] = .l(String(rest.dropFirst().dropLast()).components(separatedBy: ",").map { $0.trimmed }.filter { !$0.isEmpty }.map { scalar($0) })
             } else { out[k] = scalar(rest) }
@@ -178,6 +190,12 @@ enum Md {
         let raw = text.lines
         var links: [VLink] = [], tasks: [VTask] = [], heads: [VHeading] = []
         var tags = Set<String>()
+        var tagOrder: [String] = []
+        func addTag(_ t: String) {
+            var x = t
+            while x.hasSuffix("/") { x.removeLast() }
+            if tags.insert(x).inserted { tagOrder.append(x) }
+        }
         var blocks: [String: Int] = [:]
         var n = start
         while n < masked.count {
@@ -193,7 +211,7 @@ enum Md {
                 links.append(VLink(target: path, heading: h.isEmpty ? nil : h, block: nil, alias: l[2].isEmpty ? nil : l[2], embed: l[1] == "!", line: n))
             }
             let hm = head.full(m)
-            if hm == nil { for t in tag.all(m) { tags.insert(t[1].removingSuffix("/")) } }
+            if hm == nil { for t in tag.all(m) { addTag(t[1]) } }
             if let t = task.full(m) {
                 let txt = raw[n].after("]").trimmed
                 tasks.append(VTask(line: n, text: txt, status: t[1].first ?? " ", due: due.first(txt)?[1]))
@@ -205,9 +223,9 @@ enum Md {
         if let v = props["tags"] ?? props["tag"] {
             let list: [String]
             if case .l(let a) = v { list = a.map { $0.str } } else { list = v.str.components(separatedBy: CharacterSet(charactersIn: ", ")) }
-            for t in list.map({ $0.trimmed.removingPrefix("#") }) where !t.isEmpty { tags.insert(t.removingSuffix("/")) }
+            for t in list.map({ $0.trimmed.removingPrefix("#") }) where !t.isEmpty { addTag(t) }
         }
-        return Parsed(props: props, bodyLine: start, links: links, tags: tags, tasks: tasks, headings: heads, blocks: blocks)
+        return Parsed(props: props, bodyLine: start, links: links, tags: tags, tagOrder: tagOrder, tasks: tasks, headings: heads, blocks: blocks)
     }
 
     static func wikiLink(_ inner: String, _ embed: Bool, _ line: Int) -> VLink {

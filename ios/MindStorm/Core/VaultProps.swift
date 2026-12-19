@@ -124,7 +124,7 @@ enum Props {
 /// Ce se întâmplă automat la salvare, după opțiunile pornite. `old` = textul de dinainte (nil pentru o notă nouă).
 enum Hooks {
     static func beforeSave(_ path: String, _ text: String, _ old: String?, _ opts: Options, _ today: String) -> String {
-        if !path.hasSuffix(".md") { return text }
+        if !path.hasSuffix(".md") || path.hasPrefix(".") { return text }
         var t = text
         if opts.on("lint_save") { t = TextOps.lint(t) }
         if old == nil && opts.on("created") && Md.frontmatter(t).0["created"] == nil { t = Props.set(t, "created", today) }
