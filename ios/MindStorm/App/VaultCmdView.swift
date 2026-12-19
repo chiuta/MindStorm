@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import UniformTypeIdentifiers
 
 /// Lipiciul dintre comenzile din nucleu (Commands) și ecran: texte traduse, clipboard, aplicarea rezultatelor.
 enum VaultCmds {
@@ -22,6 +23,9 @@ enum VaultCmds {
     }
 
     static func clip() -> String { UIPasteboard.general.string ?? "" }
+
+    /// Comenzile care citesc un fișier ales de utilizator (importuri, BibTeX): textul lui ajunge în `Ctx.clip`.
+    static func takesFile(_ id: String) -> Bool { id.hasPrefix("import_") || id == "bib_import" }
     static func copy(_ s: String) { UIPasteboard.general.string = s }
 
     /// Pune octeții într-un fișier temporar pentru foaia de partajare.
@@ -71,18 +75,20 @@ struct PaletteView: View {
             .searchable(text: $q, placement: .navigationBarDrawer(displayMode: .always))
             .navigationTitle(t.t("v_commands")).navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $picked) { id in
-                if let c = Commands.find(id) { ParamsForm(cmd: c, ctx: ctx()) { args in run(c, args) } }
+                if let c = Commands.find(id) { ParamsForm(cmd: c, ctx: ctx(), takesFile: VaultCmds.takesFile(c.id)) { args, file in run(c, args, file) } }
             }
             .toolbar { ToolbarItem(placement: .topBarLeading) { Button(t.t("cancel")) { close() } } }
         }
     }
 
     private func choose(_ c: Cmd) {
-        if c.params(ctx()).isEmpty { run(c, [:]) } else { picked = c.id }
+        if c.params(ctx()).isEmpty && !VaultCmds.takesFile(c.id) { run(c, [:], nil) } else { picked = c.id }
     }
 
-    private func run(_ c: Cmd, _ args: [String: String]) {
-        let out = Commands.run(c.id, ctx(), args)
+    private func run(_ c: Cmd, _ args: [String: String], _ file: String?) {
+        var cx = ctx()
+        if let f = file { cx.clip = f }
+        let out = Commands.run(c.id, cx, args)
         close()
         onOut(out)
     }
@@ -92,25 +98,47 @@ private struct ParamsForm: View {
     @EnvironmentObject var t: I18n
     let cmd: Cmd
     let ctx: Ctx
-    let onRun: ([String: String]) -> Void
+    let takesFile: Bool
+    let onRun: ([String: String], String?) -> Void
     @State private var vals: [String: String] = [:]
+    @State private var fileText: String? = nil
+    @State private var fileName = ""
+    @State private var picking = false
 
     var body: some View {
         let ps = cmd.params(ctx)
         Form {
             ForEach(ps, id: \.key) { p in
                 if p.choices.isEmpty {
-                    TextField(t.t("p_" + p.key), text: bind(p.key, p.def))
+                    if p.key == "password" {
+                        SecureField(t.t("p_" + p.key), text: bind(p.key, p.def))
+                            .textInputAutocapitalization(.never).autocorrectionDisabled()
+                    } else {
+                        TextField(t.t("p_" + p.key), text: bind(p.key, p.def))
+                    }
                 } else {
                     Picker(t.t("p_" + p.key), selection: bind(p.key, p.def)) {
                         ForEach(p.choices, id: \.self) { ch in Text(VaultCmds.choice(t, ch)).tag(ch) }
                     }
                 }
             }
+            if takesFile {
+                Button(t.t("v_choose_file")) { picking = true }
+                if !fileName.isEmpty { Text(t.t("v_file_chosen", fileName)).foregroundStyle(.secondary) }
+            }
             Button(t.t("v_run")) {
                 var a: [String: String] = [:]
                 for p in ps { a[p.key] = vals[p.key] ?? p.def }
-                onRun(a)
+                onRun(a, fileText)
+            }
+        }
+        .fileImporter(isPresented: $picking, allowedContentTypes: [.item]) { res in
+            guard case .success(let url) = res else { return }
+            let ok = url.startAccessingSecurityScopedResource()
+            defer { if ok { url.stopAccessingSecurityScopedResource() } }
+            if let d = try? Data(contentsOf: url) {
+                fileText = String(data: d, encoding: .utf8) ?? String(decoding: d, as: UTF8.self)
+                fileName = url.lastPathComponent
             }
         }
         .navigationTitle(t.t("c_" + cmd.id)).navigationBarTitleDisplayMode(.inline)

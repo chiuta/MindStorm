@@ -64,6 +64,22 @@ enum VQuery {
         return QueryResult(kind: "table", columns: use, rows: paths.map { p in use.map { fieldStr(v, p, $0) } }, paths: paths)
     }
 
+    /// Notele alese de o expresie: gol = toate; `#etichetă`, `dosar` sau `"dosar"`, `[[Notă]]`;
+    /// urmată, dacă vrei, de `where <condiție>` (aceleași condiții ca în interogări).
+    static func scope(_ v: Vault, _ expr: String) -> [String] {
+        let re = RX("^(.*?)(?:" + KU.WS + "+where" + KU.WS + "+(.+))?$", [.caseInsensitive])
+        guard let m = re.full(" " + expr.trimmed) else { return v.paths }
+        let from = m[1].trimmed
+        let whereC = m[2].trimmed
+        var paths = v.paths
+        if !from.isEmpty {
+            let quoted = from.hasPrefix("#") || from.hasPrefix("[[") || from.hasPrefix("\"")
+            paths = fromFilter(v, quoted ? from : "\"" + OT.trimC(from, "/") + "\"")
+        }
+        if !whereC.isEmpty { paths = paths.filter { evalWhere(v, $0, whereC) } }
+        return paths
+    }
+
     static func fromFilter(_ v: Vault, _ f: String) -> [String] {
         let s = f.trimmed
         if s.hasPrefix("#") { return v.withTag(s) }

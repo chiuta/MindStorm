@@ -387,7 +387,7 @@ object VaultStore {
         val v = Vault()
         if (!dir.isDirectory) return v
         val root = dir.canonicalFile
-        root.walkTopDown().filter { it.isFile && it.extension.equals("md", true) && !it.relativeTo(root).path.startsWith(".") }.forEach {
+        root.walkTopDown().filter { it.isFile && it.extension.equals("md", true) && (!it.relativeTo(root).path.startsWith(".") || it.relativeTo(root).path.startsWith(".history")) }.forEach {
             v.put(it.relativeTo(root).path.replace(File.separatorChar, '/'), it.readText())
         }
         return v

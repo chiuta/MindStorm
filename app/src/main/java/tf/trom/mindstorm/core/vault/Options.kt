@@ -31,6 +31,24 @@ object Opts {
         Opt("view_gallery", "views"), Opt("view_timeline", "views"), Opt("view_chart", "views"), Opt("view_pivot", "views"),
         Opt("formulas", "views"), Opt("relations", "views"), Opt("view_saved", "views"), Opt("query", "views"),
         Opt("inline_fields", "views"), Opt("kanban_cmds", "views"), Opt("types", "views"),
+        // import, reparații și export
+        Opt("imp_enex", "io"), Opt("imp_opml", "io"), Opt("imp_csv", "io"), Opt("imp_html", "io"), Opt("imp_keep", "io"),
+        Opt("imp_todotxt", "io"), Opt("imp_ics", "io"), Opt("imp_vcard", "io"), Opt("imp_bookmarks", "io"), Opt("imp_dayone", "io"),
+        Opt("fix_notion", "io"), Opt("fix_roam", "io"), Opt("fix_logseq", "io"), Opt("fix_joplin", "io"), Opt("fix_bear", "io"),
+        Opt("fix_zettlr", "io"), Opt("fix_foam", "io"),
+        Opt("exp_opml", "io"), Opt("exp_html", "io"), Opt("exp_site", "io"), Opt("exp_slides", "io"), Opt("exp_docx", "io"),
+        Opt("exp_epub", "io"), Opt("exp_latex", "io"), Opt("exp_csv", "io"), Opt("exp_json", "io"), Opt("exp_ics", "io"),
+        Opt("exp_txt", "io"), Opt("exp_markdown", "io"), Opt("compile", "io"),
+        // istoric și protecție
+        Opt("hist_auto", "safety"), Opt("hist_list", "safety"), Opt("hist_snapshot", "safety"), Opt("hist_restore", "safety"),
+        Opt("hist_deleted", "safety"), Opt("hist_clear", "safety"), Opt("crypt", "safety"),
+        // cartonașe
+        Opt("srs_new", "learn"), Opt("srs_cards", "learn"), Opt("srs_review", "learn"), Opt("srs_stats", "learn"), Opt("srs_reset", "learn"),
+        // bibliografie
+        Opt("bib_import", "cite"), Opt("bib_cite", "cite"), Opt("bib_list", "cite"), Opt("bib_bibliography", "cite"), Opt("bib_export", "cite"), Opt("bib_check", "cite"),
+        // blocuri, captură, semne de carte, căutări, harta minții
+        Opt("block_id", "vault"), Opt("block_link", "vault"), Opt("block_check", "vault"), Opt("capture", "vault"),
+        Opt("bookmarks", "vault"), Opt("searches", "vault"), Opt("mindmap", "vault"),
     )
 
     val byId: Map<String, Opt> = all.associateBy { it.id }

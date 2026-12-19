@@ -16,9 +16,18 @@ class Vault {
     val paths: List<String> get() = src.keys.sorted()
     val size: Int get() = src.size
 
-    fun put(path: String, text: String) { src[path] = text; parsed[path] = Md.parse(text) }
-    fun remove(path: String) { src.remove(path); parsed.remove(path) }
-    fun text(path: String): String? = src[path]
+    /** Fișiere ascunse (cale care începe cu „.”, de ex. `.history/…`): nu sunt note, nu intră în index, dar se păstrează și pe disc. */
+    private val hid = LinkedHashMap<String, String>()
+
+    fun put(path: String, text: String) {
+        if (path.startsWith(".")) { hid[path] = text; return }
+        src[path] = text; parsed[path] = Md.parse(text)
+    }
+    fun remove(path: String) { if (path.startsWith(".")) hid.remove(path) else { src.remove(path); parsed.remove(path) } }
+    fun text(path: String): String? = if (path.startsWith(".")) hid[path] else src[path]
+
+    /** Căile fișierelor ascunse care încep cu [prefix], în ordine alfabetică. */
+    fun hidden(prefix: String = "."): List<String> = hid.keys.filter { it.startsWith(prefix) }.sorted()
     fun info(path: String): Parsed? = parsed[path]
     fun title(path: String): String = Md.baseName(path)
 
@@ -264,9 +273,17 @@ class Vault {
         val txt = src[path] ?: return null
         val ln = parsed[path]!!.blocks[id] ?: return null
         val lines = txt.split("\n")
+        val idRe = Regex("""\s\^$id\s*$""")
+        // element de listă: doar elementul și subelementele lui
+        Regex("""^(\s*)([-*+]|\d+[.)])\s""").find(lines[ln])?.let { m ->
+            val ind = m.groupValues[1].replace("\t", "    ").length
+            var e = ln
+            while (e + 1 < lines.size && lines[e + 1].isNotBlank() && lines[e + 1].takeWhile { it == ' ' || it == '\t' }.replace("\t", "    ").length > ind) e++
+            return (listOf(lines[ln].replace(idRe, "")) + lines.subList(ln + 1, e + 1)).joinToString("\n").trim()
+        }
         var s = ln
         while (s > 0 && lines[s - 1].isNotBlank()) s--
-        return lines.subList(s, ln + 1).joinToString("\n").replace(Regex("""\s\^$id\s*$"""), "").trim()
+        return lines.subList(s, ln + 1).joinToString("\n").replace(idRe, "").trim()
     }
 
     /** Textul unei încorporări ![[Notă#Titlu]] sau ![[Notă#^id]], cu o limită de adâncime contra ciclurilor. */

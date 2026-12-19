@@ -17,7 +17,10 @@ class Ctx(
     val clip: String = "",
     /** Traduce un text de raport (`@cheie|arg`); în teste e identitatea. */
     val tr: (String) -> String = { it },
-)
+) {
+    /** Aceeași situație, cu alt conținut al clipboardului (de ex. textul unui fișier ales pentru import). */
+    fun withClip(text: String): Ctx = Ctx(vault, path, this.text, s, e, today, time, lang, opts, text, tr)
+}
 
 /** Rezultatul unei comenzi; aplicarea lui (în editor, pe disc, în ecran) o face stratul de platformă. */
 sealed class Out {
@@ -50,6 +53,11 @@ object Commands {
         CmdOps.add(l)
         CmdAnalysis.add(l)
         CmdViews.add(l)
+        CmdIo.add(l)
+        CmdSafety.add(l)
+        CmdCite.add(l)
+        CmdLearn.add(l)
+        CmdNav.add(l)
         l
     }
 

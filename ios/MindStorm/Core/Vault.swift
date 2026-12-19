@@ -179,14 +179,43 @@ final class Vault {
         return changed
     }
 
-    private func rewrite(_ text: String, _ oldName: String, _ oldFull: String, _ newName: String, _ newFull: String, _ unique: Bool) -> String {
+    private func rewrite(_ text: String, _ oldName: String, _ oldFull: String, _ newName: String, _ newFull: String, _ unique: Bool,
+                         label: String? = nil, newUnique: Bool = true) -> String {
         RX(#"(!?\[\[)([^\[\]|#^\n]*)([^\[\]\n]*\]\])"#).replace(text) { g in
             let tgt = g[2].trimmed.removingSuffix(".md")
             let hit = tgt.lowercased() == oldFull.lowercased() || (unique && tgt.lowercased() == oldName.lowercased() && !tgt.contains("/"))
             if !hit { return g[0] }
-            let repl = (tgt.contains("/") || !unique) ? newFull : newName
-            return g[1] + repl + g[3]
+            let repl = (tgt.contains("/") || !unique || !newUnique) ? newFull : newName
+            var tail = g[3]
+            if let l = label, !g[1].hasPrefix("!"), !tail.contains("|") { tail = tail.removingSuffix("]]") + "|" + l + "]]" }
+            return g[1] + repl + tail
         }
+    }
+
+    /// Textele celorlalte note așa cum ar arăta dacă legăturile spre `old` ar duce la `new`; vault-ul rămâne neschimbat.
+    /// Cu `keepLabel`, `[[Vechi]]` devine `[[Nou|Vechi]]`, ca textul să se citească la fel. Întoarce (cale, text nou) în ordinea căilor.
+    func retarget(_ old: String, _ new: String, keepLabel: Bool = true) -> [(String, String)] {
+        let oldName = Md.baseName(old), newName = Md.baseName(new)
+        let oldFull = old.removingSuffix(".md")
+        let unique = src.keys.filter { Md.baseName($0) == oldName }.count == 1
+        let newUnique = src.keys.filter { Md.baseName($0) == newName && $0 != old }.count <= 1
+        var out: [(String, String)] = []
+        for p in paths where p != old {
+            let before = src[p]!
+            let after = rewrite(before, oldName, oldFull, newName, new.removingSuffix(".md"), unique,
+                                label: keepLabel && oldName != newName ? oldName : nil, newUnique: newUnique)
+            if after != before { out.append((p, after)) }
+        }
+        return out
+    }
+
+    /// Numele sub care legăturile duc la notă: calea fără .md, numele scurt dacă e unic și aliasurile.
+    func linkNames(_ path: String) -> Set<String> {
+        let n = Md.baseName(path)
+        var out: Set<String> = [path.removingSuffix(".md")]
+        if src.keys.filter({ Md.baseName($0) == n }).count == 1 { out.insert(n) }
+        for a in aliases(path) { out.insert(a) }
+        return out
     }
 
     // ---- zilnice, șabloane ----

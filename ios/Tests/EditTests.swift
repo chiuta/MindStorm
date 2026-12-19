@@ -232,7 +232,7 @@ final class EditTests: XCTestCase {
         XCTAssertTrue(csv?.text.hasPrefix("| a   | b   |") ?? false)
     }
 
-    /// Lista de comenzi trebuie să fie identică (ca număr, id-uri și ordine) cu cea din CmdEdit.kt: 68 de comenzi.
+    /// Primele 68 de comenzi trebuie să fie identice (ca număr, id-uri și ordine) cu cele din CmdEdit.kt.
     func testCommandListMatchesKotlin() {
         let kotlinIds: [String] = [
             "table_new", "table_format", "table_row_add", "table_row_del", "table_row_up", "table_row_down", "table_col_add", "table_col_del",
@@ -247,9 +247,10 @@ final class EditTests: XCTestCase {
             "snippet", "date_insert", "time_insert", "date_convert",
         ]
         XCTAssertEqual(kotlinIds.count, 68)
-        XCTAssertEqual(Commands.all.count, 68)
-        XCTAssertEqual(Commands.all.map { $0.id }, kotlinIds)
-        XCTAssertTrue(Commands.all.allSatisfy { Opts.byId[$0.opt] != nil && $0.needsNote })
+        let edit = Array(Commands.all.prefix(68))
+        XCTAssertEqual(edit.count, 68)
+        XCTAssertEqual(edit.map { $0.id }, kotlinIds)
+        XCTAssertTrue(edit.allSatisfy { Opts.byId[$0.opt] != nil && $0.needsNote })
     }
 }
 

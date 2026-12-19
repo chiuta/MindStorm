@@ -12,16 +12,29 @@ enum Opts {
         ids.map { Opt(id: $0, group: group, on: !off.contains($0)) }
     }
 
-    // Aceeași listă și aceeași ordine ca în Options.kt (starea de la 19.12.2026, 01:23).
-    static let all: [Opt] =
-        mk("edit", ["tables", "toc", "numhead", "footnotes", "callouts", "format", "lists", "linter", "lint_save", "smart_typo", "lines",
+    // Aceeași listă și aceeași ordine ca în Options.kt.
+    static let all: [Opt] = {
+        var l: [Opt] = []
+        l += mk("edit", ["tables", "toc", "numhead", "footnotes", "callouts", "format", "lists", "linter", "lint_save", "smart_typo", "lines",
                     "convert_links", "snippets", "dates", "modified", "created"], off: ["lint_save", "modified", "created"])
-        + mk("tasks", ["task_toggle", "task_dates", "task_priority", "task_recur", "task_done_date", "task_states", "task_logseq", "task_query",
-                       "agenda", "day_planner", "task_archive", "task_sort"])
-        + mk("periodic", ["periodic", "calendar", "on_this_day", "heatmap", "journal_feed", "date_links"])
-        + mk("vault", ["tag_ops", "tag_pane", "note_split", "note_extract", "note_merge", "note_ops", "zettel", "folder_notes", "bulk_props",
-                       "props_view", "bulk_rename", "headings_sync", "auto_link"])
-        + mk("analysis", ["health", "graph_stats", "similar", "stats", "goals"])
+        l += mk("tasks", ["task_toggle", "task_dates", "task_priority", "task_recur", "task_done_date", "task_states", "task_logseq",
+                    "task_query", "agenda", "day_planner", "task_archive", "task_sort"])
+        l += mk("periodic", ["periodic", "calendar", "on_this_day", "heatmap", "journal_feed", "date_links"])
+        l += mk("vault", ["tag_ops", "tag_pane", "note_split", "note_extract", "note_merge", "note_ops", "zettel", "folder_notes",
+                    "bulk_props", "props_view", "bulk_rename", "headings_sync", "auto_link"])
+        l += mk("analysis", ["health", "graph_stats", "similar", "stats", "goals"])
+        l += mk("views", ["view_table", "view_list", "view_board", "view_calendar", "view_gallery", "view_timeline", "view_chart",
+                    "view_pivot", "formulas", "relations", "view_saved", "query", "inline_fields", "kanban_cmds", "types"])
+        l += mk("io", ["imp_enex", "imp_opml", "imp_csv", "imp_html", "imp_keep", "imp_todotxt", "imp_ics", "imp_vcard", "imp_bookmarks",
+                    "imp_dayone", "fix_notion", "fix_roam", "fix_logseq", "fix_joplin", "fix_bear", "fix_zettlr", "fix_foam", "exp_opml",
+                    "exp_html", "exp_site", "exp_slides", "exp_docx", "exp_epub", "exp_latex", "exp_csv", "exp_json", "exp_ics",
+                    "exp_txt", "exp_markdown", "compile"])
+        l += mk("safety", ["hist_auto", "hist_list", "hist_snapshot", "hist_restore", "hist_deleted", "hist_clear", "crypt"])
+        l += mk("learn", ["srs_new", "srs_cards", "srs_review", "srs_stats", "srs_reset"])
+        l += mk("cite", ["bib_import", "bib_cite", "bib_list", "bib_bibliography", "bib_export", "bib_check"])
+        l += mk("vault", ["block_id", "block_link", "block_check", "capture", "bookmarks", "searches", "mindmap"])
+        return l
+    }()
 
     static let byId: [String: Opt] = {
         var d: [String: Opt] = [:]
@@ -69,6 +82,8 @@ struct Ctx {
     var lang: String = "en"
     var opts: Options
     var clip: String = ""
+    /// Traduce un text de raport (`@cheie|arg`); în teste e identitatea.
+    var tr: (String) -> String = { $0 }
 }
 
 /// Rezultatul unei comenzi; aplicarea lui (în editor, pe disc, în ecran) o face stratul de platformă.
@@ -93,10 +108,14 @@ struct Cmd {
 }
 
 enum Commands {
-    // În Kotlin, după CmdEdit.add urmează CmdTasks, CmdPeriodic, CmdOps, CmdAnalysis; aici se adaugă pe măsură ce sunt portate.
+    // Aceeași ordine ca în Commands.kt: CmdEdit, CmdTasks, CmdPeriodic, CmdOps, CmdAnalysis, CmdViews, CmdIo, CmdSafety, CmdCite, CmdLearn, CmdNav.
     private static let list: [Cmd] = {
         var l: [Cmd] = []
         CmdEdit.add(&l)
+        CmdTasks.add(&l)
+        CmdPeriodic.add(&l)
+        CmdOps.add(&l)
+        CmdAnalysis.add(&l)
         return l
     }()
 

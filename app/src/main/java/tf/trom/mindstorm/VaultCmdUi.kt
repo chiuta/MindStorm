@@ -6,6 +6,8 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -41,7 +44,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import tf.trom.mindstorm.core.vault.Act
 import tf.trom.mindstorm.core.vault.Cmd
@@ -71,6 +78,9 @@ object VaultCmds {
         val t = I18n.t(k)
         return if (t == k) ch else t
     }
+
+    /** Comenzile care citesc un text din afară (import): primesc și butonul „Alege un fișier”. */
+    fun takesFile(id: String): Boolean = id.startsWith("import_") || id == "bib_import"
 
     fun clip(c: Context): String = try {
         val cm = c.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -113,7 +123,11 @@ fun CommandPalette(ctx: () -> Ctx, hasNote: Boolean, onOut: (Out) -> Unit, onDis
     @Suppress("UNUSED_VARIABLE") val rev by VaultRepo.rev.collectAsState()
     val p = picked
     if (p != null) {
-        ParamsDialog(p, ctx(), onDismiss = { picked = null }, onRun = { args -> onDismiss(); onOut(Commands.run(p.id, ctx(), args)) })
+        ParamsDialog(p, ctx(), onDismiss = { picked = null }, onRun = { args, file ->
+            onDismiss()
+            val c0 = ctx()
+            onOut(Commands.run(p.id, if (file != null) c0.withClip(file) else c0, args))
+        })
         return
     }
     val list = Commands.available(VaultRepo.options, hasNote)
@@ -127,7 +141,7 @@ fun CommandPalette(ctx: () -> Ctx, hasNote: Boolean, onOut: (Out) -> Unit, onDis
                     Text(
                         I18n.t("c_" + c.id),
                         Modifier.fillMaxWidth().clickable {
-                            if (c.params(ctx()).isEmpty()) { onDismiss(); onOut(Commands.run(c.id, ctx(), emptyMap())) } else picked = c
+                            if (c.params(ctx()).isEmpty() && !VaultCmds.takesFile(c.id)) { onDismiss(); onOut(Commands.run(c.id, ctx(), emptyMap())) } else picked = c
                         }.padding(vertical = 12.dp),
                     )
                 }
@@ -138,17 +152,35 @@ fun CommandPalette(ctx: () -> Ctx, hasNote: Boolean, onOut: (Out) -> Unit, onDis
 }
 
 @Composable
-private fun ParamsDialog(cmd: Cmd, ctx: Ctx, onDismiss: () -> Unit, onRun: (Map<String, String>) -> Unit) {
+private fun ParamsDialog(cmd: Cmd, ctx: Ctx, onDismiss: () -> Unit, onRun: (Map<String, String>, String?) -> Unit) {
     val ps = cmd.params(ctx)
     val vals = remember { mutableStateMapOf<String, String>().also { m -> ps.forEach { m[it.key] = it.def } } }
+    val lc = LocalContext.current
+    var fileText by remember { mutableStateOf<String?>(null) }
+    var fileName by remember { mutableStateOf("") }
+    val chooser = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val txt = try { lc.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) } } catch (e: Exception) { null }
+            if (txt != null) { fileText = txt; fileName = uri.lastPathSegment?.substringAfterLast('/') ?: "" }
+        }
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(I18n.t("c_" + cmd.id)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.verticalScroll(rememberScrollState())) {
+                if (VaultCmds.takesFile(cmd.id)) {
+                    TextButton(onClick = { chooser.launch(arrayOf("*/*")) }) { Text(I18n.t("v_choose_file")) }
+                    if (fileText != null) Text(I18n.t("v_file_chosen", fileName), style = MaterialTheme.typography.bodySmall)
+                }
                 ps.forEach { p ->
                     if (p.choices.isEmpty()) {
-                        OutlinedTextField(vals[p.key] ?: "", { vals[p.key] = it }, label = { Text(I18n.t("p_" + p.key)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                        val secret = p.key == "password"
+                        OutlinedTextField(
+                            vals[p.key] ?: "", { vals[p.key] = it }, label = { Text(I18n.t("p_" + p.key)) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                            visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
+                            keyboardOptions = if (secret) KeyboardOptions(keyboardType = KeyboardType.Password) else KeyboardOptions.Default,
+                        )
                     } else {
                         Text(I18n.t("p_" + p.key), style = MaterialTheme.typography.bodySmall)
                         ScrollChips {
@@ -158,7 +190,7 @@ private fun ParamsDialog(cmd: Cmd, ctx: Ctx, onDismiss: () -> Unit, onRun: (Map<
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onRun(vals.toMap()) }) { Text(I18n.t("v_run")) } },
+        confirmButton = { TextButton(onClick = { onRun(vals.toMap(), fileText) }) { Text(I18n.t("v_run")) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(I18n.t("cancel")) } },
     )
 }

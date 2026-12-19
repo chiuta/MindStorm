@@ -85,7 +85,7 @@ object Props {
 /** Ce se întâmplă automat la salvare, după opțiunile pornite. `old` = textul de dinainte (null pentru o notă nouă). */
 object Hooks {
     fun beforeSave(path: String, text: String, old: String?, opts: Options, today: String): String {
-        if (!path.endsWith(".md")) return text
+        if (!path.endsWith(".md") || path.startsWith(".")) return text
         var t = text
         if (opts.on("lint_save")) t = TextOps.lint(t)
         if (old == null && opts.on("created") && !Md.frontmatter(t).first.containsKey("created")) t = Props.set(t, "created", today)
