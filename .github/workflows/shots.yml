@@ -128,9 +128,14 @@ jobs:
           for l in ${IOS_LANGS:-en ro fr it es pt de hu bg cs el hr mk pl ru sk sr uk tr sq hy eo la crh rmy rue yi}; do
             for s in home new live session importance speaker export settings settings2 vault vaultnote vaultgraph vaultopts vaultcmd vaultview; do
               xcrun simctl launch --terminate-running-process booted tf.trom.mindstorm -shot "$s" -lang "$l" > /dev/null
-              sleep 5
-              xcrun simctl io booted screenshot --type=png "shots-raw/$l-$s.png" > /dev/null 2>&1
-              cwebp -quiet -q 80 -resize 540 0 "shots-raw/$l-$s.png" -o "docs/shots/ios/$l-$s.webp"
+              sleep 6
+              # la primele lansări simulatorul e lent și apare ecranul alb de pornire (webp de ~2,5 KB): se reia captura
+              for try in 1 2 3 4 5; do
+                xcrun simctl io booted screenshot --type=png "shots-raw/$l-$s.png" > /dev/null 2>&1
+                cwebp -quiet -q 80 -resize 540 0 "shots-raw/$l-$s.png" -o "docs/shots/ios/$l-$s.webp"
+                [ "$(stat -f%z "docs/shots/ios/$l-$s.webp")" -gt 6000 ] && break
+                echo "captură goală $l-$s (încercarea $try)"; sleep 6
+              done
             done
             echo "$l ok"
           done
